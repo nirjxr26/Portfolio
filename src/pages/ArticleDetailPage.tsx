@@ -90,8 +90,11 @@ export function ArticleDetailPage({
   }, [article.slug])
 
   const handleCopyText = () => {
-    const fullText = [article.title, article.description, plainSectionsText].join("\n\n")
-    void copyText(fullText)
+    const parts = [article.title, article.description, plainSectionsText]
+    if (article.disclaimer) {
+      parts.push(`Disclaimer\n\n${article.disclaimer}`)
+    }
+    void copyText(parts.join("\n\n"))
   }
 
   return (
@@ -239,18 +242,30 @@ export function ArticleDetailPage({
                         )}
                       </div>
                     </section>
-                    {!isLast && <hr className="mt-10 border-hairline sm:mt-12" />}
+                    {(!isLast || Boolean(article.disclaimer)) && (
+                      <hr className="mt-10 border-hairline sm:mt-12" />
+                    )}
                   </div>
                 )
               })}
               {article.disclaimer ? (
-                <aside
-                  aria-label="Disclaimer"
-                  className="border-t border-hairline pt-6 text-[13px] leading-relaxed text-ink sm:text-sm"
-                >
-                  <p className="font-semibold">Disclaimer</p>
-                  <p className="mt-2">{article.disclaimer}</p>
-                </aside>
+                <section id="disclaimer" className="scroll-mt-28">
+                  <h2 className="t-section-title tracking-normal text-[#dc2626] dark:text-[#f87171] group flex items-center gap-2">
+                    <span>Disclaimer</span>
+                    <a
+                      href="#disclaimer"
+                      aria-label="Link to section: Disclaimer"
+                      className="text-[0.8em] font-normal text-muted no-underline opacity-0 transition-opacity hover:text-accent focus-visible:opacity-100 group-hover:opacity-100"
+                    >
+                      #
+                    </a>
+                  </h2>
+                  <div className="mt-6 space-y-4 t-body text-[15px] sm:text-[17px] leading-relaxed text-ink">
+                    {article.disclaimer.split(/\n\n+/).map((para, idx) => (
+                      <p key={idx}>{para}</p>
+                    ))}
+                  </div>
+                </section>
               ) : null}
             </div>
 
