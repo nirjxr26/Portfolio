@@ -39,34 +39,37 @@ export const ARTICLE_META: ArticleMeta[] = [
     slug: "all-in-one-vcredist-installer",
     title: "All-in-One VCRedist Installer",
     subhead:
-      "One folder and one batch script to install Visual C++ 2005–2022, DirectX, OpenAL, XNA, and .NET runtimes on Windows.",
+      "One folder of official Visual C++ 2005–2022, DirectX, OpenAL, XNA, and .NET runtime installers for Windows.",
     description:
-      "Fix missing MSVCP140.dll, d3dx9_43.dll, and VCRUNTIME140.dll errors in one run with 16 Windows gaming runtime installers.",
+      "Fix missing MSVCP140.dll, d3dx9_43.dll, and VCRUNTIME140.dll errors with 16 official Windows gaming runtime installers.",
     updated: "November 28, 2026",
     readTime: "2 min",
     category: "Practice",
     cardDate: "Nov 28, 2026",
     cardDesc:
-      "Fix missing MSVCP140.dll, d3dx9_43.dll, and VCRUNTIME140.dll errors in one run with 16 Windows gaming runtime installers.",
+      "Fix missing MSVCP140.dll, d3dx9_43.dll, and VCRUNTIME140.dll errors with 16 official Windows gaming runtime installers.",
     cardReadTime: "2 min read",
     keywords:
-      "VCRedist, Visual C++, DirectX, OpenAL, XNA, .NET, MSVCP140.dll, d3dx9_43.dll, VCRUNTIME140.dll, Windows, PC gaming, install-all.bat, batch script, redistributables",
+      "VCRedist, Visual C++, DirectX, OpenAL, XNA, .NET, MSVCP140.dll, d3dx9_43.dll, VCRUNTIME140.dll, Windows, PC gaming, redistributables",
     poster: {
       light: "/assets/content/articles/vcredist_white.svg",
       dark: "/assets/content/articles/vcredist_black.svg",
     },
-    disclaimer:
-      "Provided as-is, without warranty. The script makes system changes with administrator rights, so use it at your own risk and consider creating a restore point first. All bundled installers are original, unmodified redistributables from Microsoft and OpenAL, and all trademarks belong to their owners. Antivirus tools may flag batch scripts as suspicious; it's plain text, so you can read it in Notepad before running.",
+    disclaimer: `This is an independent, unofficial compilation, not affiliated with or endorsed by Microsoft, Creative Technology, or any other rights holder. All trademarks belong to their respective owners.
+
+The installers are intended to be the original, unmodified vendor packages. This archive contains no scripts or auto-run components, and nothing executes unless you open it yourself. Each installer is governed by its own license, which you accept when you run it. I claim no ownership of any bundled software. Verify files with the provided SHA-256 checksums, and download only from my official links.
+
+Everything is provided "as is," without warranty. To the maximum extent permitted by law, I'm not liable for any damage, data loss, or system issues resulting from its use. You use it at your own risk and are responsible for backing up your data first.`,
     projectCallout: {
       label: "Open Source",
       name: "All-in-One VCRedist Setup",
       description:
-        "16 runtime installers (Visual C++ 2005–2022, DirectX, OpenAL, XNA, .NET 8) plus .NET 3.5 in one batch script.",
+        "16 official runtime installers (Visual C++ 2005–2022, DirectX, OpenAL, XNA, and .NET 8) bundled in one folder.",
       href: "https://github.com/nirjxr26/vcredist-all-in-one-setup",
       icon: "/assets/content/articles/vcredist_icon.png",
       downloadHref:
-        "https://github.com/nirjxr26/vcredist-all-in-one-setup/releases/download/v1.0.0/Game-Redistributables.rar",
-      downloadLabel: "Download .RAR (284 MB)",
+        "https://github.com/nirjxr26/vcredist-all-in-one-setup/releases/download/v1.1.0/Game-Redistributables.rar",
+      downloadLabel: "Download .RAR (142 MB)",
     },
   },
   {
