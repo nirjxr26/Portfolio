@@ -1,37 +1,17 @@
 {
-  "name": "nirjar-portfolio",
-  "private": true,
+  "name": "portfolio-rewrite",
   "version": "0.1.0",
+  "private": true,
   "type": "module",
-  "engines": {
-    "node": "24.x"
-  },
   "scripts": {
-    "dev": "vite",
-    "build:rust": "node scripts/build/build-rust-assets.js",
-    "build": "tsc --noEmit && node scripts/build/sync-headers.js && node scripts/build/verify-csp.js && vite build && node scripts/build/prerender.js",
-    "build:with-rust": "npm run build:rust && npm run build",
-    "sync:headers": "node scripts/build/sync-headers.js",
-    "test": "vitest run",
-    "verify:site": "node scripts/verify/site.js",
-    "maintenance:on": "node scripts/maintenance.js on",
-    "maintenance:off": "node scripts/maintenance.js off",
-    "maintenance:status": "node scripts/maintenance.js status",
-    "preview": "vite preview"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
   },
   "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
-  "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.5",
-    "vitest": "^5.0.5"
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.13",
+    "typescript": "^6.0.3"
   }
 }

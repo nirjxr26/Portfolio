@@ -1,0 +1,56 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content"
+import BaseLayout from "../../layouts/BaseLayout.astro"
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles")
+  return articles.map((article) => ({
+    params: { id: article.id },
+    props: { article },
+  }))
+}
+
+interface Props {
+  article: CollectionEntry<"articles">
+}
+
+const { article } = Astro.props
+const { Content } = await render(article)
+---
+
+<BaseLayout title={`${article.data.title} — Nirjar Goswami`} description={article.data.description}>
+  <main>
+    <article>
+      <h1>{article.data.title}</h1>
+      <time datetime={article.data.pubDate.toISOString()}>
+        {article.data.pubDate.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        })}
+      </time>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+    <footer><a href="/">← Back</a></footer>
+  </main>
+</BaseLayout>
+
+<style>
+  .prose {
+    margin-top: 2.5rem;
+  }
+
+  .prose :global(h2) {
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .prose :global(pre) {
+    overflow-x: auto;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: var(--hairline);
+  }
+</style>
