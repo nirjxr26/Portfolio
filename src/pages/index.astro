@@ -1,7 +1,83 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import Section from "../components/Section.astro"
 ---
 
 <BaseLayout title="Nirjar Goswami" name="Nirjar Goswami">
   <h1 class="page-title">Nirjar Goswami</h1>
+
+  <Section title="Professional Career">
+    <p>
+      I have not worked anywhere yet, and I have not done an internship. So far it has been
+      studying and building things on my own, mostly in cloud, DevOps &amp; cybersecurity, with
+      enough backend and system design to see how the pieces fit together. The projects below are
+      what I have instead of a work history, so I have described them the way I would to a team:
+      what each one does and what it is built with.
+    </p>
+  </Section>
+
+  <Section title="Works & Projects">
+    <p>
+      Each of these started with a problem I ran into myself. Bastion is a self-hosted identity
+      &amp; access platform: auth, policy enforcement, MFA, session control and audit logging in one
+      stack, so user data does not have to go to a third party. Kost is a Go agent that finds
+      over-provisioned Kubernetes workloads and gives you the command to fix them. It runs as a
+      single pod, with no dashboard and no database.
+    </p>
+    <p>
+      HookDrop is a mock webhook receiver in Go: POST to a bucket URL and it catches, stores
+      &amp; streams the request live. The real work is the pipeline around it: ECR, hardening
+      &amp; GitOps. Two more: Canopy, a self-hosted alternative to Clerk with Argon2id password
+      hashing, encrypted MFA &amp; session control, and no per-user pricing; and SmartFlow, which
+      brings task workflows, approval pipelines &amp; system resource insights into one operations
+      dashboard.
+    </p>
+    <p>My other Works.</p>
+  </Section>
+
+  <Section title="Tools">
+    <p>
+      Trace is a local-first forensic tool for acquiring evidence and managing cases. Every action
+      goes into a tamper-evident audit trail, so you can verify afterwards that nothing was changed.
+      It has its own page, with the details.
+    </p>
+    <p>
+      The smaller ones: Parapet, a Rust tool that checks a built static site for broken anchors,
+      dead sitemap URLs &amp; CSP hash mismatches, without a browser; VaultLock, an offline password
+      manager (AES-256, no cloud sync, credentials stay on your machine); BlamLess, a GitHub Action
+      that works out whether a failed workflow was your code or GitHub's, and retries automatically
+      if it was GitHub's; and DeployLens, which puts GitHub Actions &amp; AWS CodeDeploy on one
+      timeline, so you can see what a commit did on both sides.
+    </p>
+    <p>
+      I also made Code Humanizer, a skill file for AI assistants. Instead of restating the code, it
+      explains why the code exists, what breaks it &amp; what the author was thinking.
+    </p>
+  </Section>
+
+  <Section title="Programming Languages">
+    <p>
+      Rust is what I spend most of my time on these days; Parapet is written in it. Go and Python
+      came along the way: Kost and HookDrop are in Go, and I use Python for scripts &amp;
+      automation. At university I learnt C, C++ &amp; C# (and a few others), so the fundamentals are
+      in place, which should make a new language mostly a matter of learning its idioms.
+    </p>
+  </Section>
+
+  <Section title="Education">
+    <p>I did a BCA at CHARUSAT (2023-2026, 9/10 CGPA), and I am now doing an MSc in cybersecurity at GLS (2026-2028).</p>
+  </Section>
+
+  <Section title="Articles">
+    <p>Notes &amp; articles, mostly about tools &amp; infrastructure:</p>
+    <ul class="article-list">
+      <li>All-in-One VCRedist Installer</li>
+      <li>Why I Switched to Zed IDE</li>
+      <li>Parapet: A 100ms Rust Site Checker</li>
+      <li>Coding Is Taught Wrong, and AI Exposed It</li>
+      <li>How to Allow Remote PostgreSQL Connections Securely</li>
+      <li>Making Technical Debt Visible with SonarQube</li>
+      <li>Rethinking My Git Workflow</li>
+    </ul>
+  </Section>
 </BaseLayout>
