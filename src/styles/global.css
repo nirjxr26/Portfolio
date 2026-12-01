@@ -97,7 +97,7 @@ pre {
   max-width: 44rem;
   margin: 0 0 2.5rem;
   color: var(--ink);
-  font-size: 1.0625rem;
+  font-size: inherit;
 }
 
 .section {
