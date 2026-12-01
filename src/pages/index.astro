@@ -1,7 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import EducationTimeline from "../components/EducationTimeline.astro"
 import Section from "../components/Section.astro"
 import TextLink from "../components/TextLink.astro"
+
+const education = [
+  {
+    badge: "ubc" as const,
+    text: "Master of Science in Cybersecurity, where I am currently learning Cyberlaw and enforcement, scripting, penetration testing and incident response.",
+    meta: "CHARUSAT",
+  },
+  {
+    badge: "charusat" as const,
+    text: "Bachelor of Computer Applications, where I learnt the fundamentals of CS, including programming, data structures & algorithms, computer networks, operating systems, databases and software engineering.",
+    meta: "GLS",
+  },
+]
 ---
 
 <BaseLayout title="Nirjar Goswami" name="Nirjar Goswami">
@@ -20,21 +34,35 @@ import TextLink from "../components/TextLink.astro"
 
   <Section title="Works & Projects">
     <p>
-      Each of these started with a problem I ran into myself.
-      <TextLink href="https://www.nirjar.me/works/bastion" external>Bastion</TextLink> is a
-      self-hosted identity &amp; access platform: auth, policy enforcement, MFA, session control and
-      audit logging in one stack, so user data does not have to go to a third party.
-      <TextLink href="https://www.nirjar.me/works/kost" external>Kost</TextLink> is a Go agent that
-      finds over-provisioned Kubernetes workloads and gives you the command to fix them. It runs as
-      a single pod, with no dashboard and no database.
+      Most of these are self-employed projects, created for myself to use.
+      <TextLink href="https://www.nirjar.me/works/bastion" external>Bastion</TextLink> was not one of
+      them; I specifically made this because I wanted to understand how an IAM system works. It is a
+      self-hosted identity &amp; access platform with auth, policy enforcement, MFA, session control
+      and audit logging in one stack, so user data does not have to go to a third party.
     </p>
     <p>
-      <TextLink href="https://www.nirjar.me/works/hookdrop" external>HookDrop</TextLink> is a mock
-      webhook receiver in Go: POST to a bucket URL and it catches, stores &amp; streams the request
-      live. The real work is the pipeline around it: ECR, hardening &amp; GitOps. Two more: Canopy,
-      a self-hosted alternative to Clerk with Argon2id password hashing, encrypted MFA &amp;
-      session control, and no per-user pricing; and SmartFlow, which brings task workflows,
-      approval pipelines &amp; system resource insights into one operations dashboard.
+      <TextLink href="https://www.nirjar.me/works/trace" external>Trace</TextLink> is a local-first
+      forensic tool for data imaging and retrieval, currently in development, and it is also my
+      master's project. Its purpose is to record who handled a forensic case, when, where and why.
+      When we started researching it, we found that no tool currently does all of this in one place,
+      with a tamper-evident audit trail.
+    </p>
+    <p>
+      <TextLink href="https://www.nirjar.me/works/hookdrop" external>HookDrop</TextLink> is built to
+      understand the integration of CI/CD pipelines, GitOps and AWS, and to get a small slice of
+      DevSecOps. It is a mock webhook receiver in Go, small on purpose.
+      <TextLink href="https://www.nirjar.me/works/kost" external>Kost</TextLink> was made to get
+      hands-on with Go and revise DevSecOps. It finds over-provisioned Kubernetes workloads and
+      gives you the command to fix them. It runs as a single pod, with no dashboard and no database.
+      Both projects use the same tooling: Trivy, Cosign &amp; Renovate on the security side, and
+      Prometheus, Grafana, Datadog &amp; the OpenTelemetry Collector for observability.
+    </p>
+    <p>
+      Two more: Canopy was made because I had a lot of tokens left in my summer vacation to waste,
+      so I built a self-hosted authentication platform with Argon2id password hashing, encrypted MFA
+      &amp; session control, and no per-user pricing. SmartFlow was my bachelor's last-semester
+      project, made with a fellow team member. It brings task workflows, approval pipelines &amp;
+      system resource insights into one operations dashboard.
     </p>
     <p>
       My other <TextLink href="https://www.nirjar.me/works" external>Works</TextLink>.
@@ -43,22 +71,13 @@ import TextLink from "../components/TextLink.astro"
 
   <Section title="Tools">
     <p>
-      <TextLink href="https://www.nirjar.me/works/trace" external>Trace</TextLink> is a local-first
-      forensic tool for acquiring evidence and managing cases. Every action goes into a
-      tamper-evident audit trail, so you can verify afterwards that nothing was changed. It has its
-      own page, with the details.
-    </p>
-    <p>
       The smaller ones:
-      <TextLink href="https://github.com/nirjxr26/parapet" external>Parapet</TextLink>, a Rust tool
-      that checks a built static site for broken anchors, dead sitemap URLs &amp; CSP hash
-      mismatches, without a browser;
-      <TextLink href="https://github.com/nirjxr26/VaultLock-Password-Manager" external>VaultLock</TextLink>,
-      an offline password manager (AES-256, no cloud sync, credentials stay on your machine);
-      <TextLink href="https://github.com/nirjxr26/Blamless" external>BlamLess</TextLink>, a GitHub
-      Action that works out whether a failed workflow was your code or GitHub's, and retries
-      automatically if it was GitHub's; and DeployLens, which puts GitHub Actions &amp; AWS
-      CodeDeploy on one timeline, so you can see what a commit did on both sides.
+      <TextLink href="https://github.com/nirjxr26/parapet" external>Parapet</TextLink> was built to
+      verify broken links, missing resources, outdated URLs and Content Security Policy (CSP)
+      inconsistencies for this website. It is written in Rust and needs no browser.
+      <TextLink href="https://github.com/nirjxr26/VaultLock-Password-Manager" external>VaultLock</TextLink>
+      is my first and foremost project, which took around 2 months to build: an offline password
+      manager (AES-256, no cloud sync, credentials stay on your machine).
     </p>
     <p>
       I also made
@@ -80,10 +99,7 @@ import TextLink from "../components/TextLink.astro"
   </Section>
 
   <Section title="Education">
-    <p>
-      I did a BCA at CHARUSAT (2023-2026, 9/10 CGPA), and I am now doing an MSc in cybersecurity at
-      GLS (2026-2028).
-    </p>
+    <EducationTimeline items={education} />
   </Section>
 
   <Section title="Articles">

@@ -1,0 +1,32 @@
+---
+import EducationBadge from "./EducationBadge.astro"
+
+export interface EducationEntry {
+  badge: "ubc" | "charusat"
+  text: string
+  meta?: string
+}
+
+interface Props {
+  items: EducationEntry[]
+}
+
+const { items } = Astro.props
+---
+
+<ol class="timeline">
+  {
+    items.map((item) => (
+      <li class="timeline-item">
+        <span class="timeline-dot" aria-hidden="true" />
+        <span class="timeline-badge">
+          <EducationBadge variant={item.badge} />
+        </span>
+        <div class="timeline-body">
+          <p class="timeline-copy">{item.text}</p>
+          {item.meta && <span class="timeline-meta">{item.meta}</span>}
+        </div>
+      </li>
+    ))
+  }
+</ol>
