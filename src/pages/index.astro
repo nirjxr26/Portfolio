@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import Section from "../components/Section.astro"
+import TextLink from "../components/TextLink.astro"
 ---
 
 <BaseLayout title="Nirjar Goswami" name="Nirjar Goswami">
@@ -18,54 +19,70 @@ import Section from "../components/Section.astro"
 
   <Section title="Works & Projects">
     <p>
-      Each of these started with a problem I ran into myself. Bastion is a self-hosted identity
-      &amp; access platform: auth, policy enforcement, MFA, session control and audit logging in one
-      stack, so user data does not have to go to a third party. Kost is a Go agent that finds
-      over-provisioned Kubernetes workloads and gives you the command to fix them. It runs as a
-      single pod, with no dashboard and no database.
+      Each of these started with a problem I ran into myself.
+      <TextLink href="https://www.nirjar.me/works/bastion" external>Bastion</TextLink> is a
+      self-hosted identity &amp; access platform: auth, policy enforcement, MFA, session control and
+      audit logging in one stack, so user data does not have to go to a third party.
+      <TextLink href="https://www.nirjar.me/works/kost" external>Kost</TextLink> is a Go agent that
+      finds over-provisioned Kubernetes workloads and gives you the command to fix them. It runs as
+      a single pod, with no dashboard and no database.
     </p>
     <p>
-      HookDrop is a mock webhook receiver in Go: POST to a bucket URL and it catches, stores
-      &amp; streams the request live. The real work is the pipeline around it: ECR, hardening
-      &amp; GitOps. Two more: Canopy, a self-hosted alternative to Clerk with Argon2id password
-      hashing, encrypted MFA &amp; session control, and no per-user pricing; and SmartFlow, which
-      brings task workflows, approval pipelines &amp; system resource insights into one operations
-      dashboard.
+      <TextLink href="https://www.nirjar.me/works/hookdrop" external>HookDrop</TextLink> is a mock
+      webhook receiver in Go: POST to a bucket URL and it catches, stores &amp; streams the request
+      live. The real work is the pipeline around it: ECR, hardening &amp; GitOps. Two more: Canopy,
+      a self-hosted alternative to Clerk with Argon2id password hashing, encrypted MFA &amp;
+      session control, and no per-user pricing; and SmartFlow, which brings task workflows,
+      approval pipelines &amp; system resource insights into one operations dashboard.
     </p>
-    <p>My other Works.</p>
+    <p>
+      My other <TextLink href="https://www.nirjar.me/works" external>Works</TextLink>.
+    </p>
   </Section>
 
   <Section title="Tools">
     <p>
-      Trace is a local-first forensic tool for acquiring evidence and managing cases. Every action
-      goes into a tamper-evident audit trail, so you can verify afterwards that nothing was changed.
-      It has its own page, with the details.
+      <TextLink href="https://www.nirjar.me/works/trace" external>Trace</TextLink> is a local-first
+      forensic tool for acquiring evidence and managing cases. Every action goes into a
+      tamper-evident audit trail, so you can verify afterwards that nothing was changed. It has its
+      own page, with the details.
     </p>
     <p>
-      The smaller ones: Parapet, a Rust tool that checks a built static site for broken anchors,
-      dead sitemap URLs &amp; CSP hash mismatches, without a browser; VaultLock, an offline password
-      manager (AES-256, no cloud sync, credentials stay on your machine); BlamLess, a GitHub Action
-      that works out whether a failed workflow was your code or GitHub's, and retries automatically
-      if it was GitHub's; and DeployLens, which puts GitHub Actions &amp; AWS CodeDeploy on one
-      timeline, so you can see what a commit did on both sides.
+      The smaller ones:
+      <TextLink href="https://github.com/nirjxr26/parapet" external>Parapet</TextLink>, a Rust tool
+      that checks a built static site for broken anchors, dead sitemap URLs &amp; CSP hash
+      mismatches, without a browser;
+      <TextLink href="https://github.com/nirjxr26/VaultLock-Password-Manager" external>VaultLock</TextLink>,
+      an offline password manager (AES-256, no cloud sync, credentials stay on your machine);
+      <TextLink href="https://github.com/nirjxr26/Blamless" external>BlamLess</TextLink>, a GitHub
+      Action that works out whether a failed workflow was your code or GitHub's, and retries
+      automatically if it was GitHub's; and DeployLens, which puts GitHub Actions &amp; AWS
+      CodeDeploy on one timeline, so you can see what a commit did on both sides.
     </p>
     <p>
-      I also made Code Humanizer, a skill file for AI assistants. Instead of restating the code, it
-      explains why the code exists, what breaks it &amp; what the author was thinking.
+      I also made
+      <TextLink href="https://github.com/nirjxr26/code-humanizer" external>Code Humanizer</TextLink>,
+      a skill file for AI assistants. Instead of restating the code, it explains why the code
+      exists, what breaks it &amp; what the author was thinking.
     </p>
   </Section>
 
   <Section title="Programming Languages">
     <p>
-      Rust is what I spend most of my time on these days; Parapet is written in it. Go and Python
-      came along the way: Kost and HookDrop are in Go, and I use Python for scripts &amp;
-      automation. At university I learnt C, C++ &amp; C# (and a few others), so the fundamentals are
-      in place, which should make a new language mostly a matter of learning its idioms.
+      Rust is what I spend most of my time on these days;
+      <TextLink href="https://github.com/nirjxr26/parapet" external>Parapet</TextLink> is written in
+      it. Go and Python came along the way: Kost and HookDrop are in Go, and I use Python for
+      scripts &amp; automation. At university I learnt C, C++ &amp; C# (and a few others), so the
+      fundamentals are in place, which should make a new language mostly a matter of learning its
+      idioms.
     </p>
   </Section>
 
   <Section title="Education">
-    <p>I did a BCA at CHARUSAT (2023-2026, 9/10 CGPA), and I am now doing an MSc in cybersecurity at GLS (2026-2028).</p>
+    <p>
+      I did a BCA at CHARUSAT (2023-2026, 9/10 CGPA), and I am now doing an MSc in cybersecurity at
+      GLS (2026-2028).
+    </p>
   </Section>
 
   <Section title="Articles">

@@ -102,6 +102,11 @@ pre {
 
 .section {
   margin-top: 2.75rem;
+  margin-bottom: 0;
+}
+
+.section + .section {
+  margin-top: 2.75rem;
 }
 
 .section h2 {

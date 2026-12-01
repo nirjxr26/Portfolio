@@ -1,0 +1,16 @@
+---
+interface Props {
+  href: string
+  external?: boolean
+}
+
+const { href, external = false } = Astro.props
+---
+
+<a
+  href={href}
+  class="text-link"
+  {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+>
+  <slot />
+</a>
