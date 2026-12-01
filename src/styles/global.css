@@ -103,7 +103,7 @@ pre {
 
 .lead {
   max-width: 44rem;
-  margin: 0 0 2.5rem;
+  margin: 1.25rem 0 0;
   color: var(--ink);
   font-size: inherit;
 }
