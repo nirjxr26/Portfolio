@@ -6,7 +6,7 @@ Minimal, content-first rebuild of nirjar.me.
 
 - Astro — static HTML, zero JS by default
 - TypeScript — content schema and typed pages
-- Markdown — articles in `src/content/articles`
+- Markdown — ready to add when content returns
 - Plain CSS with tokens — no UI framework
 - Rust — optional build-time tooling, added back only where needed
 
