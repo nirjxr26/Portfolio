@@ -7,7 +7,7 @@ Minimal, content-first rebuild of nirjar.me.
 - Astro — static HTML, zero JS by default
 - TypeScript — typed props and content-ready structure
 - Plain CSS with tokens — no UI framework
-- System sans (`Univers Next Variable`) and `TX-02` for mono
+- `Cursor Gothic` for body copy, `FoundryMonoline-Bold` for the title, `TX-02` for mono
 
 ## Structure
 
