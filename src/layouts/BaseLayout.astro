@@ -1,14 +1,17 @@
 ---
 import "../styles/global.css"
+import SideRail from "../components/SideRail.astro"
 
 interface Props {
   title: string
   description?: string
+  name?: string
 }
 
 const {
   title,
   description = "Nirjar Goswami — cloud, security, and systems engineering.",
+  name = "Nirjar Goswami",
 } = Astro.props
 ---
 
@@ -18,10 +21,15 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light" />
     <title>{title}</title>
   </head>
-  <body>
-    <slot />
+  <body id="top">
+    <div class="page-shell">
+      <SideRail name={name} />
+      <div class="sheet">
+        <slot />
+      </div>
+    </div>
   </body>
 </html>

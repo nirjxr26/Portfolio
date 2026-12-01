@@ -5,10 +5,15 @@ Minimal, content-first rebuild of nirjar.me.
 ## Stack
 
 - Astro — static HTML, zero JS by default
-- TypeScript — content schema and typed pages
-- Markdown — ready to add when content returns
+- TypeScript — typed props and content-ready structure
 - Plain CSS with tokens — no UI framework
-- Rust — optional build-time tooling, added back only where needed
+- System sans (`Univers Next Variable`) and `TX-02` for mono
+
+## Structure
+
+- `src/layouts/BaseLayout.astro` — page shell with rail and white sheet
+- `src/components/SideRail.astro` — vertical name rail
+- `src/pages/index.astro` — single landing page with the name only
 
 ## Commands
 
@@ -19,4 +24,4 @@ Minimal, content-first rebuild of nirjar.me.
 
 ## Isolation
 
-This directory is a git worktree on branch `rewrite/minimal`. Commits here do not touch `main` or the primary working tree.
+This directory is a git worktree on branch `rewrite/minimal`. Commits here do not touch `main` or the primary working tree. `AGENTS.md` is copied from the main site and applies here.

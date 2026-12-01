@@ -1,0 +1,11 @@
+---
+interface Props {
+  name: string
+}
+
+const { name } = Astro.props
+---
+
+<aside class="rail" aria-label="Name">
+  <span class="rail-name">{name}</span>
+</aside>
