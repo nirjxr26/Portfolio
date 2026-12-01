@@ -12,7 +12,7 @@
     Arial, sans-serif;
   --font-title: "FoundryMonoline-Bold", var(--font-sans);
   --font-mono: "TX-02", "TX-02-Data", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sheet-pad: clamp(1.5rem, 4vw, 3.5rem);
+  --sheet-pad: clamp(1rem, 2.5vw, 2rem);
 }
 
 *,
@@ -201,7 +201,7 @@ pre {
 
   .sheet {
     min-height: calc(100vh - 4.5rem);
-    padding: 2rem 1.25rem 3rem;
+    padding: 1.5rem 1rem 2rem;
     border-radius: 8px;
   }
 
