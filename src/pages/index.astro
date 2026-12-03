@@ -1,107 +1,193 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro"
-import EducationTimeline from "../components/EducationTimeline.astro"
-import Section from "../components/Section.astro"
-import TextLink from "../components/TextLink.astro"
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EducationTimeline from "../components/EducationTimeline.astro";
+import Section from "../components/Section.astro";
+import TextLink from "../components/TextLink.astro";
 
 const education = [
   {
-    badge: "charusat" as const,
-    text: "Master of Science in Cybersecurity, where I am currently learning Cyberlaw and enforcement, scripting, penetration testing and incident response.",
-    meta: "Charotar Science and Technology University (CHARUSAT)",
+    text: "Master of Science in Cybersecurity, where I am currently learning cyber law and enforcement, scripting, penetration testing and incident response.",
+    meta: "Gujarat Law Society University (GLSU)",
+    period: "2026–2028",
   },
   {
-    badge: "gls" as const,
-    text: "Bachelor of Computer Applications, where I learnt Computer Science fundamentals.",
-    meta: "Gujarat Law Society University (GLSU)",
+    text: "Bachelor of Computer Applications, where I learnt computer science fundamentals.",
+    meta: "Charotar Science and Technology University (CHARUSAT)",
+    period: "2023–2026",
   },
-]
+];
 ---
 
-<BaseLayout title="Nirjar Goswami" name="Nirjar Goswami">
+<BaseLayout title="Nirjar Goswami" name="Nirjar Goswami" description="Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and cybersecurity.">
   <h1 class="page-title">Nirjar Goswami</h1>
   <p class="lead">
-      Based in Ahmedabad, Gujarat, India, mostly working in DevOps, Cloud and in Cybersecurity. My interests are fairly broad, learning how these areas fit together rather than specializing in one of them.
+    Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and
+    cybersecurity. My interests are fairly broad: learning how these areas fit
+    together rather than specializing in one of them.
   </p>
 
-  <Section title="Projects">
+  <!-- <Section title="How I Work">
+    <ul class="principles-list">
+      <li>Every choice has a price. Write it down.</li>
+      <li>Fewer parts, fewer ways to fail.</li>
+      <li>Security is part of the design.</li>
+      <li>Test claims before trusting them, mine included.</li>
+      <li>Automate what repeats, and Plan the rollback before it's needed.</li>
+    </ul>
+  </Section> -->
+
+  <Section title="What I Work With">
+    <div class="experience-intro">
+      <img
+        class="experience-logo"
+        src="/assets/mixed.svg"
+        alt="AWS, MLflow, Grafana, Datadog and Ghidra"
+        width="163"
+        height="703"
+        loading="lazy"
+        decoding="async"
+      />
+      <p>
+        I've worked with DevOps tools such as Docker, Kubernetes, Terraform,
+        Argo CD, Jenkins, GitHub Actions, Ansible and Helm. I've used
+        Prometheus, Grafana, Datadog and OpenTelemetry for monitoring, the ELK
+        Stack and Loki for logging, and Cosign, Trivy and Renovate for supply
+        chain security. I've also worked with MLOps, using{" "}
+        <TextLink href="https://mlflow.org" external>
+          MLflow
+        </TextLink>{" "}
+        for model tracking and automated retraining.
+      </p>
+      <p>
+        I've spent months learning cloud architecture and security through{" "}
+        <TextLink href="https://skillbuilder.aws/" external>
+          AWS Skill Builder
+        </TextLink>
+        . I've worked with AWS services such as EC2, S3, RDS, Lambda,
+        CloudFront, CloudTrail, ECS and EKS through labs, Cloud Quest and
+        SimuLearn, and have integrated some of them into my own projects. I also
+        earned the{" "}
+        <TextLink
+          href="https://www.credly.com/badges/da431b74-61bf-487c-a622-1a707b65a80e/public_url"
+          external
+        >
+          AWS Cloud Quest: Cloud Practitioner
+        </TextLink>{" "}
+        badge.
+      </p>
+      <p>
+        I'm just getting started with cybersecurity and have worked across
+        reconnaissance, enumeration, VAPT, risk assessment and reporting, and
+        mainly cybersecurity laws, regulations and compliance. I'm currently
+        more interested in reverse engineering using{" "}
+        <TextLink href="https://ghidra-sre.org/" external>
+          Ghidra
+        </TextLink>
+        , and I'm getting familiar with{" "}
+        <TextLink href="https://x64dbg.com/" external>
+          x64dbg
+        </TextLink>{" "}
+        and{" "}
+        <TextLink href="https://sourceware.org/gdb/" external>
+          GDB
+        </TextLink>{" "}
+        for dynamic analysis of Windows binaries.
+      </p>
+      <p>
+        Given the areas I work in, I've become more comfortable with{" "}
+        <TextLink href="https://www.linux.org/" external>
+          Linux
+        </TextLink>
+        , and I'm familiar with the terminal, shell scripting, networking and
+        managing such environments.
+      </p>
+    </div>
+  </Section>
+
+  <Section title="Selected Projects">
     <p>
-      Most of mentioned below are personal projects, made to understand a tool or a technique.
-      <TextLink href="https://www.nirjar.me/works/bastion" external>Bastion</TextLink> was not one of
-      them; I specifically made this because I wanted to understand how an IAM system works. It is a
-      self-hosted identity &amp; access platform with auth, policy enforcement, MFA, session control
-      and audit logging in one stack, so user data does not have to go to a third party.
+      These are the two projects I put the most effort into and spent most of my
+      time on.
     </p>
     <p>
-      <TextLink href="https://www.nirjar.me/works/trace" external>Trace</TextLink> is a local-first
-      forensic tool for data imaging and retrieval, currently in development, and it is also my
-      master's project. Its purpose is to record who handled a forensic case, when, where and why.
-      When we started researching it, we found that no tool currently does all of this in one place,
-      with a tamper-evident audit trail.
+      <TextLink href="/projects#bastion">Bastion</TextLink> was specifically
+      made because I wanted to understand how an IAM system works. It is a
+      self-hosted identity &amp; access platform with auth, policy enforcement,
+      MFA, session control and audit logging, backed by an MLOps pipeline for
+      real-time threat detection and automated model retraining, alongside a
+      complete DevSecOps pipeline.
     </p>
     <p>
-      <TextLink href="https://www.nirjar.me/works/hookdrop" external>HookDrop</TextLink> is built to
-      understand the integration of CI/CD pipelines, GitOps and AWS, and to get a small slice of
-      DevSecOps. It is a mock webhook receiver in Go, small on purpose.
-      <TextLink href="https://www.nirjar.me/works/kost" external>Kost</TextLink> was made to get
-      hands-on with Go and revise DevSecOps. It finds over-provisioned Kubernetes workloads and
-      gives you the command to fix them. It runs as a single pod, with no dashboard and no database.
-      Both projects use the same tooling: Trivy, Cosign &amp; Renovate on the security side, and
-      Prometheus, Grafana, Datadog &amp; the OpenTelemetry Collector for observability.
+      <TextLink href="/projects#trace">Trace</TextLink> is a local-first TUI
+      forensic tool for data imaging and retrieval, currently in development,
+      and also my master's project. Evidence is only as useful as the record of
+      who handled it, when, where and why. In our research we did not find a
+      tool that keeps that record in one place with a tamper-evident audit
+      trail, and that is the gap we want to fill.
     </p>
     <p>
-      <TextLink href="https://github.com/nirjxr26/SmartFlow" external>SmartFlow</TextLink> which is my Bachelors last-semester project with one of my fellow team member. It brings task workflows, approval pipelines & system resource insights into one operations dashboard.
-    </p>
-    <p>
-     Read about several other <TextLink href="https://www.nirjar.me/works" external>Projects</TextLink> i made.
+      I have made several other projects. Each one uses a different set of tools
+      and technologies. If you are interested enough, the other ones are on the
+      <TextLink href="/projects">Projects</TextLink> page.
     </p>
   </Section>
 
   <Section title="Tools">
     <p>
       The smaller ones:
-      <TextLink href="https://github.com/nirjxr26/parapet" external>Parapet</TextLink> was built to
-      verify broken links, missing resources, outdated URLs and Content Security Policy (CSP)
-      inconsistencies for this website. It is written in Rust and needs no browser.
-      <TextLink href="https://github.com/nirjxr26/VaultLock-Password-Manager" external>VaultLock</TextLink>
-      is my first and foremost project, which took around 2 months to build: an offline password
-      manager (AES-256, no cloud sync, credentials stay on your machine).
+      <TextLink href="https://github.com/nirjxr26/parapet" external>
+        Parapet
+      </TextLink>{" "}
+      was built to verify broken links, missing resources, outdated URLs and
+      Content Security Policy (CSP) inconsistencies for this website. It is
+      written in Rust and needs no browser.
     </p>
     <p>
       I also made
-      <TextLink href="https://github.com/nirjxr26/code-humanizer" external>Code Humanizer</TextLink>,
-      a skill file for AI assistants. Instead of restating the code, it explains why the code
-      exists, what breaks it &amp; what the author was thinking.
+      <TextLink href="https://github.com/nirjxr26/code-humanizer" external>
+        Code Humanizer
+      </TextLink>
+      , a skill file for AI assistants. Instead of restating the code, it
+      explains why the code exists, what breaks it &amp; what the author was
+      thinking.
     </p>
   </Section>
 
-  <Section title="Programming Languages">
+  <Section title="Programming Languages" split>
     <p>
-      Recent works such as
-      <TextLink href="https://github.com/nirjxr26/parapet" external>Parapet</TextLink> center around
-      Rust, its the language i am learning from past a few days and got a halfway through it. Go was
-      also self learnt language.
+      I am learning Rust at the moment and am about halfway through it; recent
+      work such as
+      <TextLink href="https://github.com/nirjxr26/parapet" external>
+        Parapet
+      </TextLink>{" "}
+      is built around it. I taught myself Go and used it for my other projects
+      such as{" "}
+      <TextLink href="https://github.com/nirjxr26/Kost" external>
+        Kost
+      </TextLink>{" "}
+      and{" "}
+      <TextLink href="https://github.com/nirjxr26/HookDrop" external>
+        HookDrop
+      </TextLink>.
     </p>
     <p>
-      In my academics i learnt Python and Bash, for automation and scripting, along the way C, C++,
-      PHP, Java, and C# in my syllabus, so i have got hands on with those languages aswell.
+      At university I learnt Python and Bash for automation &amp; scripting, and
+      C, C++, PHP, Java &amp; C# were part of the bachelor syllabus, so I have
+      hands-on experience with all of them.
     </p>
+    <img
+      slot="aside"
+      class="languages-mark"
+      src="/assets/rust.svg"
+      alt="Rust logo"
+      width="224"
+      height="224"
+      loading="lazy"
+      decoding="async"
+    />
   </Section>
 
   <Section title="Education">
     <EducationTimeline items={education} />
-  </Section>
-
-  <Section title="Articles">
-    <p>Notes &amp; articles, mostly about tools &amp; infrastructure:</p>
-    <ul class="article-list">
-      <li>All-in-One VCRedist Installer</li>
-      <li>Why I Switched to Zed IDE</li>
-      <li>Parapet: A 100ms Rust Site Checker</li>
-      <li>Coding Is Taught Wrong, and AI Exposed It</li>
-      <li>How to Allow Remote PostgreSQL Connections Securely</li>
-      <li>Making Technical Debt Visible with SonarQube</li>
-      <li>Rethinking My Git Workflow</li>
-    </ul>
   </Section>
 </BaseLayout>

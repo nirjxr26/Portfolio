@@ -1,10 +1,8 @@
 ---
-import EducationBadge from "./EducationBadge.astro"
-
 export interface EducationEntry {
-  badge: "charusat" | "gls"
   text: string
   meta?: string
+  period?: string
 }
 
 interface Props {
@@ -19,12 +17,15 @@ const { items } = Astro.props
     items.map((item) => (
       <li class="timeline-item">
         <span class="timeline-dot" aria-hidden="true" />
-        <span class="timeline-badge">
-          <EducationBadge variant={item.badge} />
-        </span>
         <div class="timeline-body">
           <p class="timeline-copy">{item.text}</p>
-          {item.meta && <span class="timeline-meta">{item.meta}</span>}
+          {(item.meta || item.period) && (
+            <span class="timeline-meta">
+              {item.meta}
+              {item.meta && item.period && " | "}
+              {item.period && <span class="timeline-period">{item.period}</span>}
+            </span>
+          )}
         </div>
       </li>
     ))

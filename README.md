@@ -13,13 +13,15 @@ Minimal, content-first rebuild of nirjar.me.
 
 - `src/layouts/BaseLayout.astro` — page shell with rail and white sheet
 - `src/components/SideRail.astro` — vertical name rail
-- `src/pages/index.astro` — single landing page with the name only
+- `src/pages/index.astro` — landing page
+- `src/pages/projects.astro` — project catalogue
 
 ## Commands
 
 - `npm run dev` — local dev server
 - `npm run check` — type and Astro checks
 - `npm run build` — static output in `dist/`
+- `npm test` — build and check production page structure, security policy, and project links
 - `npm run preview` — preview the built site
 
 ## Isolation

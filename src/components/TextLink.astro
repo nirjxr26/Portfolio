@@ -2,14 +2,16 @@
 interface Props {
   href: string
   external?: boolean
+  label?: string
 }
 
-const { href, external = false } = Astro.props
+const { href, external = false, label } = Astro.props
 ---
 
 <a
   href={href}
   class="text-link"
+  aria-label={label}
   {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
 >
   <slot />

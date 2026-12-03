@@ -1,0 +1,16 @@
+/* TEAM */
+Developer & Designer: Nirjar Goswami
+Site: https://nirjar.me
+Contact: nirjargoswami2626@gmail.com
+Location: Ahmedabad, Gujarat, India
+GitHub: https://github.com/nirjxr26
+LinkedIn: https://www.linkedin.com/in/nirjxr
+
+/* THANKS */
+The open-source maintainers and communities behind Astro, Vite, TypeScript, Node.js and the tools used to build this site.
+
+/* SITE */
+Language: English
+Standards: HTML5, CSS3, Open Graph, RFC 9309
+Stack: Astro, TypeScript, CSS
+Source: https://github.com/nirjxr26/Portfolio
