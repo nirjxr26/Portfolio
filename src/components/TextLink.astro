@@ -1,0 +1,17 @@
+---
+interface Props {
+  href: string
+  external?: boolean
+  label?: string
+}
+
+const { href, external = false, label } = Astro.props
+---
+
+<a
+  href={href}
+  class="text-link"
+  aria-label={label}
+  data-url={href}
+  {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+><slot /></a>

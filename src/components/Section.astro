@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string
+  split?: boolean
+}
+
+const { title, split = false } = Astro.props
+---
+
+<section class:list={["section", split && "section-split"]}>
+  <h2>{title}</h2>
+  <div class="section-main">
+    {
+      split && (
+          <aside class="section-aside">
+            <slot name="aside" />
+          </aside>
+      )
+    }
+    <slot />
+  </div>
+</section>

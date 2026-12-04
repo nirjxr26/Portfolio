@@ -1,55 +1,8 @@
 {
-  "framework": "vite",
+  "framework": "astro",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "redirects": [
-    {
-      "source": "/security.txt",
-      "destination": "/.well-known/security.txt",
-      "permanent": true
-    },
-    {
-      "source": "/terms",
-      "destination": "/legal",
-      "permanent": true
-    },
-    {
-      "source": "/terms-of-use",
-      "destination": "/legal",
-      "permanent": true
-    },
-    {
-      "source": "/privacy",
-      "destination": "/legal",
-      "permanent": true
-    },
-    {
-      "source": "/privacy-policy",
-      "destination": "/legal",
-      "permanent": true
-    },
-    {
-      "source": "/articles/872-issues-30-days-sonarqube",
-      "destination": "/articles/making-technical-debt-visible-with-sonarqube",
-      "permanent": true
-    },
-    {
-      "source": "/articles/programming-is-taught-wrong-and-ai-made-it-obvious",
-      "destination": "/articles/coding-is-taught-wrong-and-ai-exposed-it",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/index.md",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/resume",
-      "destination": "/resume.pdf"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -100,16 +53,11 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; manifest-src 'self'; object-src 'none'; script-src 'self' 'sha256-PN9ASHoTfz3oCqEKzg0rY4Zv6vmu/3hacZ93Zln0s+c=' https://cloud.umami.is; style-src 'self' 'sha256-lHiMLmjfuO9j9OKjcc+DwKvV1QppXsBXyX4nTINLoCg='; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content"
-        }
-      ]
-    },
-    {
-      "source": "/_assets/(.*)",
-      "headers": [
+          "value": "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; script-src 'sha256-2gpTvAsySB23rxnfP0NdI6Ei0nOAFEYT89RRbd/Tm5w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; upgrade-insecure-requests; block-all-mixed-content"
+        },
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
@@ -123,113 +71,6 @@
       ]
     },
     {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/works",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/services",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/articles",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/sitemap",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/legal",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/works/:slug",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/articles/:slug",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/404.html",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/503",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/503.html",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
       "source": "/fonts/(.*)",
       "headers": [
         {
@@ -239,28 +80,20 @@
       ]
     },
     {
-      "source": "/.well-known/security.txt",
+      "source": "/_astro/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        },
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
     {
-      "source": "/humans.txt",
+      "source": "/(humans.txt|llms.txt|robots.txt|sitemap.xml)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
-        },
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
         }
       ]
     }

@@ -1,0 +1,46 @@
+---
+export interface EducationEntry {
+  text: string
+  meta?: string
+  metaHref?: string
+  period?: string
+}
+
+interface Props {
+  items: EducationEntry[]
+}
+
+const { items } = Astro.props
+---
+
+<ol class="timeline">
+  {
+    items.map((item) => (
+      <li class="timeline-item">
+        <span class="timeline-dot" aria-hidden="true" />
+        <div class="timeline-body">
+          <p class="timeline-copy">{item.text}</p>
+          {(item.meta || item.period) && (
+            <span class="timeline-meta">
+              {item.meta && (item.metaHref ? (
+                <a
+                  class="timeline-link"
+                  href={item.metaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-url={item.metaHref}
+                >
+                  {item.meta}
+                </a>
+              ) : (
+                item.meta
+              ))}
+              {item.meta && item.period && " | "}
+              {item.period && <span class="timeline-period">{item.period}</span>}
+            </span>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>
