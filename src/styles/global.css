@@ -164,14 +164,10 @@ body {
   text-transform: uppercase;
 }
 
-.section-split .section-main {
-  display: flow-root;
-}
-
 .section-split .section-aside {
   float: right;
-  width: min(5rem, 30%);
-  margin: 0 0 0.75rem 1rem;
+  width: min(3.6rem, 24%);
+  margin: 0 0 0 1rem;
 }
 
 .languages-mark {
@@ -275,11 +271,16 @@ body {
 }
 
 .footer {
-  margin-top: 4rem;
+  text-align: center;
+  margin-top: 2.75rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--hairline);
   color: var(--muted);
   font-size: 0.8125rem;
+}
+
+.footer-sep {
+  margin-inline: 0.4rem;
 }
 
 .article-list {
@@ -341,6 +342,60 @@ body {
   letter-spacing: 0.04em;
 }
 
+a[data-url] {
+  position: relative;
+}
+
+a[data-url]::after {
+  content: attr(data-url);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.35rem);
+  z-index: 10;
+  max-width: min(22rem, 75vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+a[data-url]:hover::after,
+a[data-url]:focus-visible::after {
+  opacity: 1;
+}
+
+.rail-socials a[data-url]::after {
+  left: calc(100% + 0.6rem);
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.timeline-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.timeline-link:hover,
+.timeline-link:focus-visible {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 2px;
+}
+
 .timeline-period {
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
@@ -351,12 +406,21 @@ body {
     --sheet-radius: 8px;
   }
 
+  body {
+    font-size: 14px;
+  }
+
   .section h2 {
     font-size: 20px;
   }
 
   .page-title {
     font-size: 30px;
+  }
+
+  .lead,
+  .section p {
+    hyphens: auto;
   }
 
   .experience-logo {
@@ -390,6 +454,20 @@ body {
     gap: 1rem;
     margin-top: 0;
     margin-left: auto;
+  }
+
+  .rail-socials a[data-url]::after {
+    left: auto;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    bottom: auto;
+    transform: none;
+  }
+
+  .rail-home[data-url]::after {
+    left: 0;
+    top: calc(100% + 0.35rem);
+    bottom: auto;
   }
 
   .rail-name {

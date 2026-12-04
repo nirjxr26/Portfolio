@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { readFile } from "node:fs/promises"
+import { access, readFile } from "node:fs/promises"
 import { createHash } from "node:crypto"
 
 const home = await readFile(new URL("../dist/index.html", import.meta.url), "utf8")
@@ -65,4 +65,27 @@ test("crawler rules, humans.txt and llms.txt reflect the built site", () => {
   assert.match(llms, /HOOKDROP/)
   assert.match(llms, /https:\/\/github\.com\/nirjxr26\/HookDrop/)
   assert.match(humans, /Stack: Astro, TypeScript, CSS/)
+})
+
+test("resume PDF is built and linked from the side rail and home footer", async () => {
+  await access(new URL("../dist/resume.pdf", import.meta.url))
+  assert.ok(home.includes('aria-label="Resume"'))
+  assert.ok(home.includes('href="/resume.pdf"'))
+  assert.ok(projects.includes('aria-label="Resume"'))
+})
+
+test("education entries link to official university websites", () => {
+  for (const url of ["https://www.glsuniversity.ac.in/", "https://www.charusat.ac.in/"]) {
+    assert.ok(home.includes(`href="${url}"`))
+    assert.ok(home.includes(`data-url="${url}"`))
+  }
+})
+
+test("all text and rail links include hover URL previews", () => {
+  assert.ok(home.includes('data-url="https://mlflow.org"'))
+  assert.ok(home.includes('data-url="/projects#bastion"'))
+  assert.ok(home.includes('data-url="https://github.com/nirjxr26"'))
+  assert.ok(home.includes('data-url="/resume.pdf"'))
+  assert.ok(projects.includes('data-url="https://github.com/nirjxr26/Bastion"'))
+  assert.ok(projects.includes('data-url="/"'))
 })

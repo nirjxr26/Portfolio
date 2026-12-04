@@ -2,6 +2,7 @@
 export interface EducationEntry {
   text: string
   meta?: string
+  metaHref?: string
   period?: string
 }
 
@@ -21,7 +22,19 @@ const { items } = Astro.props
           <p class="timeline-copy">{item.text}</p>
           {(item.meta || item.period) && (
             <span class="timeline-meta">
-              {item.meta}
+              {item.meta && (item.metaHref ? (
+                <a
+                  class="timeline-link"
+                  href={item.metaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-url={item.metaHref}
+                >
+                  {item.meta}
+                </a>
+              ) : (
+                item.meta
+              ))}
               {item.meta && item.period && " | "}
               {item.period && <span class="timeline-period">{item.period}</span>}
             </span>
