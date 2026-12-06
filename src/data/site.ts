@@ -1,3 +1,4 @@
+export const SITE_URL = "https://nirjar.me"
 export const SITE_NAME = "Nirjar Goswami"
 export const SITE_DESCRIPTION = "Nirjar Goswami — cloud, security, and systems engineering."
 

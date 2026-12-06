@@ -13,6 +13,7 @@ const note = notes[0]!;
   schemaType="BlogPosting"
   headline={note.title}
   datePublished={note.published}
+  dateModified={note.modified}
   breadcrumbs={[
     { label: "Home", href: "/" },
     { label: "Notes", href: "/notes" },
@@ -43,19 +44,8 @@ const note = notes[0]!;
       explain itself.
     </p>
     <p>
-      To be honest, I did the same thing with my own website. This is what my
-      old one looked like.
+      To be honest, I did the same thing with <TextLink href="https://nirjxr26.github.io/Portfolio/" external>my own website</TextLink>.
     </p>
-    <figure class="note-screenshot">
-      <img
-        src="/assets/images/notes/old-homepage.png"
-        alt="My old website's home page: a headline, two buttons and four service cards."
-        width="1461"
-        height="1243"
-        loading="lazy"
-        decoding="async"
-      />
-    </figure>
     <p>
       A big headline, a tagline, two buttons, then a row of service cards. Every
       card had a catchy line, "Find it before they do" or "Automate the boring",

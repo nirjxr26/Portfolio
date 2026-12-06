@@ -1,6 +1,11 @@
 import { createHash } from "node:crypto"
 import { SITE_NAME, SOCIAL_LINKS } from "../data/site"
 
+export interface BreadcrumbSchemaItem {
+  label: string
+  href?: string
+}
+
 export interface PageSchemaOptions {
   title: string
   description: string
@@ -8,6 +13,15 @@ export interface PageSchemaOptions {
   type?: string
   headline?: string
   datePublished?: string
+  dateModified?: string
+  breadcrumbs?: BreadcrumbSchemaItem[]
+}
+
+function breadcrumbUrl(item: BreadcrumbSchemaItem, pageUrl: string, siteURL: string): string {
+  if (!item.href) return pageUrl
+  const url = new URL(item.href, siteURL)
+  if (url.pathname !== "/" && !url.pathname.endsWith("/")) url.pathname = url.pathname + "/"
+  return url.href
 }
 
 export function createStructuredData(siteURL: string, page: PageSchemaOptions): string {
@@ -23,6 +37,7 @@ export function createStructuredData(siteURL: string, page: PageSchemaOptions): 
         description: page.description,
         url: page.url,
         datePublished: page.datePublished,
+        ...(page.dateModified ? { dateModified: page.dateModified } : {}),
         author: { "@id": personId },
         publisher: { "@id": personId },
         mainEntityOfPage: { "@type": "WebPage", "@id": pageId },
@@ -59,6 +74,18 @@ export function createStructuredData(siteURL: string, page: PageSchemaOptions): 
         inLanguage: "en",
       },
       pageNode,
+      ...(page.breadcrumbs?.length
+        ? [{
+            "@type": "BreadcrumbList",
+            "@id": page.url + "#breadcrumb",
+              itemListElement: page.breadcrumbs.map((item, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: item.label,
+                item: breadcrumbUrl(item, page.url, siteURL),
+              })),
+            }]
+        : []),
     ],
   }).replace(/</g, "\\u003c")
 }

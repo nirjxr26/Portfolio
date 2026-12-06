@@ -17,6 +17,8 @@ interface Props {
   schemaType?: string
   headline?: string
   datePublished?: string
+  dateModified?: string
+  robots?: string
 }
 
 const {
@@ -29,6 +31,8 @@ const {
   schemaType = "WebPage",
   headline,
   datePublished,
+  dateModified,
+  robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
 } = Astro.props
 const year = new Date().getFullYear()
 const isHome = Astro.url.pathname === "/"
@@ -41,6 +45,8 @@ const structuredData = createStructuredData(siteURL, {
   type: schemaType,
   headline,
   datePublished,
+  dateModified,
+  breadcrumbs: showRail ? breadcrumbs : undefined,
 })
 const structuredDataHashValue = structuredDataHash(structuredData)
 ---
@@ -52,7 +58,10 @@ const structuredDataHashValue = structuredDataHash(structuredData)
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="author" content={name} />
+    <meta name="robots" content={robots} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title={name} href="/rss.xml" />
+    <link rel="alternate" type="application/feed+json" title={name} href="/feed.json" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={name} />
@@ -92,6 +101,10 @@ const structuredDataHashValue = structuredDataHash(structuredData)
                 <TextLink href={SOCIAL_LINKS.resume} external>
                   Resume
                 </TextLink>
+                <span class="footer-sep" aria-hidden="true">
+                  |
+                </span>
+                <TextLink href="/rss.xml">RSS</TextLink>
               </div>
             </footer>
           )

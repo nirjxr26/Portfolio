@@ -15,16 +15,3 @@
 .note-article {
   margin-top: 2rem;
 }
-
-.note-screenshot {
-  max-width: 32rem;
-  margin: 0 auto 1rem;
-}
-
-.note-screenshot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--hairline);
-  border-radius: var(--sheet-radius);
-}

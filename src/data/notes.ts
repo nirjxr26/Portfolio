@@ -3,6 +3,7 @@ export interface Note {
   title: string
   description: string
   published: string
+  modified: string
 }
 
 export const notes: Note[] = [
@@ -11,6 +12,7 @@ export const notes: Note[] = [
     title: "Pretty Is Not the Same as Clear",
     description: "A note on why clarity matters more than visual appeal in website or portfolio.",
     published: "2026-12-03",
+    modified: "2026-12-06",
   },
 ]
 

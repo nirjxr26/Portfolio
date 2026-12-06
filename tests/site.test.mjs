@@ -13,6 +13,8 @@ const llms = await readFile(new URL("../dist/llms.txt", import.meta.url), "utf8"
 const indexMd = await readFile(new URL("../dist/index.md", import.meta.url), "utf8")
 const notFound = await readFile(new URL("../dist/404.html", import.meta.url), "utf8")
 const humans = await readFile(new URL("../dist/humans.txt", import.meta.url), "utf8")
+const rss = await readFile(new URL("../dist/rss.xml", import.meta.url), "utf8")
+const feedJson = JSON.parse(await readFile(new URL("../dist/feed.json", import.meta.url), "utf8"))
 const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"))
 const cssFiles = ["foundations.css", "layout.css", "components/section.css", "components/links.css", "components/rail.css", "components/breadcrumbs.css", "components/catalog.css", "components/timeline.css", "pages/home.css", "pages/notes.css", "pages/not-found.css"]
 const css = (await Promise.all(cssFiles.map((file) => readFile(new URL(`../src/styles/${file}`, import.meta.url), "utf8")))).join("\n")
@@ -132,8 +134,8 @@ test("home links to the standalone published note page", () => {
   assert.ok(note.includes('<h1 class="page-title">Notes</h1>'))
   assert.ok(note.includes('<h2 class="note-title">Pretty Is Not the Same as Clear</h2>'))
   assert.ok(note.includes('datetime="2026-12-03"'))
-  assert.ok(note.includes('src="/assets/images/notes/old-homepage.png"'))
-  assert.ok(note.includes("My old website's home page"))
+  assert.ok(note.includes('href="https://nirjxr26.github.io/Portfolio/"'))
+  assert.doesNotMatch(note, /old-homepage|This is what my old one looked like/)
   assert.ok(note.replace(/\s+/g, " ").includes("rather build something that answers their questions first"))
   assert.ok(sitemap.includes("<loc>https://nirjar.me/notes/pretty-is-not-the-same-as-clear/</loc>"))
   assert.ok(llms.includes("Pretty Is Not the Same as Clear"))
@@ -155,4 +157,67 @@ test("content pages show breadcrumbs above the shared footer separator", () => {
   }
   assert.ok(note.includes('href="/notes"'))
   assert.doesNotMatch(notFound, /breadcrumbs|footer-bar/)
+})
+
+test("pages expose robots meta, with noindex on the 404 page", () => {
+  for (const page of [home, projects, notesIndex, note]) {
+    assert.match(page, /<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">/)
+  }
+  assert.match(notFound, /<meta name="robots" content="noindex, nofollow">/)
+})
+
+test("content pages emit BreadcrumbList schema matching visible breadcrumbs", () => {
+  const cases = [
+    [home, [["Home", "https://nirjar.me/"]]],
+    [projects, [["Home", "https://nirjar.me/"], ["Projects", "https://nirjar.me/projects/"]]],
+    [notesIndex, [["Home", "https://nirjar.me/"], ["Notes", "https://nirjar.me/notes/"]]],
+    [note, [["Home", "https://nirjar.me/"], ["Notes", "https://nirjar.me/notes/"], ["Pretty Is Not the Same as Clear", "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/"]]],
+  ]
+  for (const [page, expected] of cases) {
+    const schema = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+    const list = schema["@graph"].find((item) => item["@type"] === "BreadcrumbList")
+    assert.ok(list)
+    assert.deepEqual(list.itemListElement.map((item) => [item.name, item.item]), expected)
+    assert.deepEqual(list.itemListElement.map((item) => item.position), expected.map((_, index) => index + 1))
+  }
+  const notFoundSchema = JSON.parse(notFound.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+  assert.ok(!notFoundSchema["@graph"].some((item) => item["@type"] === "BreadcrumbList"))
+})
+
+test("note BlogPosting schema includes dateModified", () => {
+  const schema = JSON.parse(note.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+  const posting = schema["@graph"].find((item) => item["@type"] === "BlogPosting")
+  assert.equal(posting.datePublished, "2026-12-03")
+  assert.equal(posting.dateModified, "2026-12-06")
+})
+
+test("pages advertise RSS and JSON feeds and the feeds list published notes", () => {
+  for (const page of [home, projects, notesIndex, note, notFound]) {
+    assert.ok(page.includes('<link rel="alternate" type="application/rss+xml" title="Nirjar Goswami" href="/rss.xml">'))
+    assert.ok(page.includes('<link rel="alternate" type="application/feed+json" title="Nirjar Goswami" href="/feed.json">'))
+  }
+  assert.match(rss, /<rss version="2.0"/)
+  assert.ok(rss.includes("<link>https://nirjar.me/notes/pretty-is-not-the-same-as-clear/</link>"))
+  assert.ok(rss.includes("<pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>"))
+  assert.ok(rss.includes("<lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>"))
+  assert.ok(rss.includes('<atom:link href="https://nirjar.me/rss.xml" rel="self" type="application/rss+xml" />'))
+  assert.equal(feedJson.version, "https://jsonfeed.org/version/1.1")
+  assert.equal(feedJson.feed_url, "https://nirjar.me/feed.json")
+  assert.equal(feedJson.items.length, 1)
+  assert.equal(feedJson.items[0].url, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/")
+  assert.equal(feedJson.items[0].date_published, "2026-12-03T00:00:00Z")
+  assert.equal(feedJson.items[0].date_modified, "2026-12-06T00:00:00Z")
+  assert.doesNotMatch(sitemap, /rss\.xml|feed\.json/)
+})
+
+test("footer mentions RSS right after Resume", () => {
+  for (const page of [home, projects, notesIndex, note]) {
+    const footer = page.slice(page.indexOf('class="footer-bar"'))
+    assert.ok(footer.length > 0)
+    const resume = footer.indexOf("Resume")
+    const rss = footer.indexOf("RSS")
+    assert.ok(resume >= 0)
+    assert.ok(rss > resume)
+    assert.ok(footer.includes('href="/rss.xml"'))
+  }
 })
