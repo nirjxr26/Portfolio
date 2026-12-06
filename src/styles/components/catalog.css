@@ -1,0 +1,17 @@
+.entry-list {
+  display: grid;
+  gap: 2rem;
+}
+
+.entry-item+.entry-item {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+}
+
+.section .entry-title {
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}

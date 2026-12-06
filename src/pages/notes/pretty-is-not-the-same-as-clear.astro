@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TextLink from "../../components/ui/TextLink.astro";
+import { notes } from "../../data/notes";
+import "../../styles/pages/notes.css";
+
+const note = notes[0]!;
+---
+
+<BaseLayout
+  title={`${note.title} | Nirjar Goswami`}
+  description={note.description}
+  schemaType="BlogPosting"
+  headline={note.title}
+  datePublished={note.published}
+  breadcrumbs={[
+    { label: "Home", href: "/" },
+    { label: "Notes", href: "/notes" },
+    { label: note.title },
+  ]}
+>
+  <h1 class="page-title">Notes</h1>
+  <h2 class="note-title">{note.title}</h2>
+  <p class="lead note-date">
+    Published on: <time datetime={note.published}>{note.published}</time>
+  </p>
+
+  <article class="section note-article">
+    <p>
+      UI and UX work today leans heavily towards visual design. There's nothing
+      wrong with that, since the things we use should look good. But when visual
+      appeal comes at the expense of information clarity, the design stops doing
+      its job, which is to help the person on the other end: the user, or
+      someone who came to see what you provide and what you can do.
+    </p>
+    <p>
+      I notice it most when an app or a website gets redesigned. The same things
+      happen every time: padding grows, corners get rounder, icons lose their
+      color, and everything starts to look like every other app. People who use
+      a tool every day for their work have learned where things are, so a layout
+      change breaks their muscle memory, even if the new design is much better.
+      A first-time visitor doesn't know where anything is, so the page has to
+      explain itself.
+    </p>
+    <p>
+      To be honest, I did the same thing with my own website. This is what my
+      old one looked like.
+    </p>
+    <figure class="note-screenshot">
+      <img
+        src="/assets/images/notes/old-homepage.png"
+        alt="My old website's home page: a headline, two buttons and four service cards."
+        width="1461"
+        height="1243"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+    <p>
+      A big headline, a tagline, two buttons, then a row of service cards. Every
+      card had a catchy line, "Find it before they do" or "Automate the boring",
+      and under it a description saying the same thing again in more words. I
+      liked how it looked. But most of the text was there to sound good, and a
+      visitor had to scroll through it to find out what I had actually built,
+      what I actually do and which stack I actually use.
+    </p>
+    <p>
+      So I rewrote the content first. The slogans and cards are gone, and I
+      replaced every catchy line with plainer, more personal text that says what
+      I work with and what I have built. I moved the site to <TextLink href="https://astro.build" external>at the same time, a framework designed for content-driven websites that generates static HTML and ships no client-side JavaScript by default.
+    </p>
+    <p>
+      The first thing visitors see now is my name and two sentences about what I
+      work on, followed by plain paragraphs about what I work with and what I
+      have built.
+    </p>
+    <p>
+      Spacing, color and type all matter. The problem starts when they replace
+      information instead of carrying it. A website can look impressive and
+      still leave its visitors wondering what they came there to find. I'd
+      rather build something that answers their questions first and looks good
+      second, without the scroll-jacking animations and the generic, AI-slop
+      designs, which makes every website feel the same.
+    </p>
+  </article>
+</BaseLayout>

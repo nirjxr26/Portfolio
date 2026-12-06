@@ -1,0 +1,30 @@
+.note-title {
+  margin: 1.5rem 0 0;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.note-date {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.note-article {
+  margin-top: 2rem;
+}
+
+.note-screenshot {
+  max-width: 32rem;
+  margin: 0 auto 1rem;
+}
+
+.note-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--sheet-radius);
+}

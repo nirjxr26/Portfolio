@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import TextLink from "../components/ui/TextLink.astro"
+import "../styles/pages/not-found.css"
+---
+
+<BaseLayout
+  title="Page not found | Nirjar Goswami"
+  description="The requested page could not be found on Nirjar Goswami's website."
+  showRail={false}
+>
+  <div class="not-found">
+    <h1 class="page-title">Page not found</h1>
+    <p class="lead">The page you requested does not exist or has moved.</p>
+    <p>
+      Go back to the <TextLink href="/">home page</TextLink> or browse the{" "}
+      <TextLink href="/projects">Projects</TextLink> page.
+    </p>
+  </div>
+</BaseLayout>

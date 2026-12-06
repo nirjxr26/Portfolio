@@ -1,10 +1,6 @@
 ---
-export interface EducationEntry {
-  text: string
-  meta?: string
-  metaHref?: string
-  period?: string
-}
+import type { EducationEntry } from "../../data/education"
+import "../../styles/components/timeline.css"
 
 interface Props {
   items: EducationEntry[]
@@ -28,7 +24,6 @@ const { items } = Astro.props
                   href={item.metaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-url={item.metaHref}
                 >
                   {item.meta}
                 </a>

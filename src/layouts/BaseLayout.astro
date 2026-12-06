@@ -1,43 +1,48 @@
 ---
 import "../styles/global.css"
-import SideRail from "../components/SideRail.astro"
-import { createHash } from "node:crypto"
+import SideRail from "../components/layout/SideRail.astro"
+import Breadcrumbs from "../components/layout/Breadcrumbs.astro"
+import type { BreadcrumbItem } from "../components/layout/Breadcrumbs.astro"
+import TextLink from "../components/ui/TextLink.astro"
+import { SITE_DESCRIPTION, SITE_NAME, SOCIAL_LINKS } from "../data/site"
+import { createStructuredData, structuredDataHash } from "../lib/structured-data"
 
 interface Props {
   title: string
   description?: string
   name?: string
+  showRail?: boolean
+  breadcrumbs?: BreadcrumbItem[]
+  stickyFooter?: boolean
+  schemaType?: string
+  headline?: string
+  datePublished?: string
 }
 
 const {
   title,
-  description = "Nirjar Goswami — cloud, security, and systems engineering.",
-  name = "Nirjar Goswami",
+  description = SITE_DESCRIPTION,
+  name = SITE_NAME,
+  showRail = true,
+  breadcrumbs = [{ label: "Home" }],
+  stickyFooter = false,
+  schemaType = "WebPage",
+  headline,
+  datePublished,
 } = Astro.props
+const year = new Date().getFullYear()
 const isHome = Astro.url.pathname === "/"
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const siteURL = new URL("/", Astro.site).href
-const structuredData = JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${siteURL}#person`,
-      name: "Nirjar Goswami",
-      url: siteURL,
-      sameAs: ["https://github.com/nirjxr26", "https://www.linkedin.com/in/nirjxr"],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteURL}#website`,
-      name: "Nirjar Goswami",
-      url: siteURL,
-      publisher: { "@id": `${siteURL}#person` },
-      inLanguage: "en",
-    },
-  ],
-}).replace(/</g, "\\u003c")
-const structuredDataHash = createHash("sha256").update(structuredData).digest("base64")
+const structuredData = createStructuredData(siteURL, {
+  title,
+  description,
+  url: canonicalURL.href,
+  type: schemaType,
+  headline,
+  datePublished,
+})
+const structuredDataHashValue = structuredDataHash(structuredData)
 ---
 
 <!doctype html>
@@ -46,8 +51,10 @@ const structuredDataHash = createHash("sha256").update(structuredData).digest("b
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="author" content={name} />
     <link rel="canonical" href={canonicalURL} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -61,7 +68,7 @@ const structuredDataHash = createHash("sha256").update(structuredData).digest("b
       import.meta.env.PROD && (
         <meta
           http-equiv="Content-Security-Policy"
-          content={`default-src 'self'; script-src 'sha256-${structuredDataHash}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`}
+          content={`default-src 'self'; script-src 'sha256-${structuredDataHashValue}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`}
         />
       )
     }
@@ -69,10 +76,26 @@ const structuredDataHash = createHash("sha256").update(structuredData).digest("b
     <script type="application/ld+json" is:inline set:html={structuredData} />
   </head>
   <body id="top">
-    <div class="page-shell">
-      <SideRail name={name} showHome={!isHome} />
-      <main class="sheet">
+    <div class:list={["page-shell", !showRail && "page-shell-single"]}>
+      {showRail && <SideRail showHome={!isHome} />}
+      <main class:list={["sheet", !showRail && "sheet-not-found", stickyFooter && "sheet-sticky-footer"]}>
         <slot />
+        {
+          showRail && (
+            <footer class="footer">
+              <Breadcrumbs items={breadcrumbs} />
+              <div class="footer-bar">
+                © {year} {name}. All rights reserved.
+                <span class="footer-sep" aria-hidden="true">
+                  |
+                </span>
+                <TextLink href={SOCIAL_LINKS.resume} external>
+                  Resume
+                </TextLink>
+              </div>
+            </footer>
+          )
+        }
       </main>
     </div>
   </body>

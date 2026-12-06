@@ -1,0 +1,42 @@
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.breadcrumbs-label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.breadcrumbs-trail {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.breadcrumb-prefix,
+.breadcrumb-sep {
+  color: var(--muted);
+}

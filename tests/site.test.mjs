@@ -5,14 +5,20 @@ import { createHash } from "node:crypto"
 
 const home = await readFile(new URL("../dist/index.html", import.meta.url), "utf8")
 const projects = await readFile(new URL("../dist/projects/index.html", import.meta.url), "utf8")
+const notesIndex = await readFile(new URL("../dist/notes/index.html", import.meta.url), "utf8")
+const note = await readFile(new URL("../dist/notes/pretty-is-not-the-same-as-clear/index.html", import.meta.url), "utf8")
 const sitemap = await readFile(new URL("../dist/sitemap.xml", import.meta.url), "utf8")
 const robots = await readFile(new URL("../dist/robots.txt", import.meta.url), "utf8")
 const llms = await readFile(new URL("../dist/llms.txt", import.meta.url), "utf8")
+const indexMd = await readFile(new URL("../dist/index.md", import.meta.url), "utf8")
+const notFound = await readFile(new URL("../dist/404.html", import.meta.url), "utf8")
 const humans = await readFile(new URL("../dist/humans.txt", import.meta.url), "utf8")
 const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"))
+const cssFiles = ["foundations.css", "layout.css", "components/section.css", "components/links.css", "components/rail.css", "components/breadcrumbs.css", "components/catalog.css", "components/timeline.css", "pages/home.css", "pages/notes.css", "pages/not-found.css"]
+const css = (await Promise.all(cssFiles.map((file) => readFile(new URL(`../src/styles/${file}`, import.meta.url), "utf8")))).join("\n")
 
 test("production pages keep their main landmark and restrictive policy", () => {
-  for (const page of [home, projects]) {
+  for (const [page, schemaType] of [[home, "ProfilePage"], [projects, "CollectionPage"], [notesIndex, "CollectionPage"], [note, "BlogPosting"], [notFound, "WebPage"]]) {
     assert.match(page, /<main\b/)
     assert.match(page, /http-equiv="Content-Security-Policy"/)
     const scripts = [...page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
@@ -21,12 +27,13 @@ test("production pages keep their main landmark and restrictive policy", () => {
     const hash = createHash("sha256").update(scripts[0][2]).digest("base64")
     assert.ok(page.includes(`script-src 'sha256-${hash}'`))
     const headerCSP = vercel.headers[0].headers.find((header) => header.key === "Content-Security-Policy").value
-    assert.ok(headerCSP.includes(`script-src 'sha256-${hash}'`))
+    assert.ok(headerCSP.includes(`'sha256-${hash}'`))
     assert.doesNotMatch(page, /<style\b|\sstyle=/i)
     const schema = JSON.parse(scripts[0][2])
     assert.equal(schema["@context"], "https://schema.org")
     assert.ok(schema["@graph"].some((item) => item["@type"] === "Person" && item.name === "Nirjar Goswami"))
     assert.ok(schema["@graph"].some((item) => item["@type"] === "WebSite" && item.url === "https://nirjar.me/"))
+    assert.ok(schema["@graph"].some((item) => item["@type"] === schemaType))
   }
 })
 
@@ -44,7 +51,7 @@ test("project source links have distinct accessible labels", () => {
 })
 
 test("SEO metadata and crawler files identify both pages", () => {
-  for (const [page, url] of [[home, "https://nirjar.me/"], [projects, "https://nirjar.me/projects/"]]) {
+  for (const [page, url] of [[home, "https://nirjar.me/"], [projects, "https://nirjar.me/projects/"], [notesIndex, "https://nirjar.me/notes/"], [note, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/"]]) {
     assert.ok(page.includes(`<link rel="canonical" href="${url}">`))
     assert.match(page, /<meta name="description" content="[^"]+"/)
     assert.match(page, /<meta property="og:title" content="[^"]+"/)
@@ -52,6 +59,12 @@ test("SEO metadata and crawler files identify both pages", () => {
     assert.ok(sitemap.includes(`<loc>${url}</loc>`))
   }
   assert.match(robots, /Sitemap: https:\/\/nirjar\.me\/sitemap\.xml/)
+  assert.doesNotMatch(sitemap, /404|index\.md|robots\.txt/)
+  assert.match(notFound, /Page not found/)
+  assert.ok(notFound.includes('href="/projects"'))
+  assert.doesNotMatch(notFound, /<aside class="rail"/)
+  assert.match(notFound, /class="[^"]*page-shell-single/)
+  assert.match(notFound, /class="sheet sheet-not-found"/)
 })
 
 test("crawler rules, humans.txt and llms.txt reflect the built site", () => {
@@ -64,6 +77,12 @@ test("crawler rules, humans.txt and llms.txt reflect the built site", () => {
   assert.match(llms, /Based in Ahmedabad/)
   assert.match(llms, /HOOKDROP/)
   assert.match(llms, /https:\/\/github\.com\/nirjxr26\/HookDrop/)
+  assert.match(indexMd, /^---\ntitle: "Nirjar Goswami"/m)
+  assert.match(indexMd, /## Tools/)
+  assert.match(indexMd, /\[Resume\]\(https:\/\/nirjar\.me\/resume\.pdf\)/)
+  assert.match(indexMd, /local-first TUI forensic tool/)
+  assert.match(projects, /local-first TUI forensic tool/)
+  assert.doesNotMatch(home, /Every choice has a price/)
   assert.match(humans, /Stack: Astro, TypeScript, CSS/)
 })
 
@@ -77,15 +96,63 @@ test("resume PDF is built and linked from the side rail and home footer", async 
 test("education entries link to official university websites", () => {
   for (const url of ["https://www.glsuniversity.ac.in/", "https://www.charusat.ac.in/"]) {
     assert.ok(home.includes(`href="${url}"`))
-    assert.ok(home.includes(`data-url="${url}"`))
   }
 })
 
-test("all text and rail links include hover URL previews", () => {
-  assert.ok(home.includes('data-url="https://mlflow.org"'))
-  assert.ok(home.includes('data-url="/projects#bastion"'))
-  assert.ok(home.includes('data-url="https://github.com/nirjxr26"'))
-  assert.ok(home.includes('data-url="/resume.pdf"'))
-  assert.ok(projects.includes('data-url="https://github.com/nirjxr26/Bastion"'))
-  assert.ok(projects.includes('data-url="/"'))
+test("unused fonts and university logos are not deployed", async () => {
+  for (const file of ["../dist/fonts/Teko-Bold.ttf", "../dist/fonts/Teko-SemiBold.ttf", "../dist/fonts/f-m100.woff2", "../dist/assets/education/charusat.png", "../dist/assets/education/gls.webp"]) {
+    await assert.rejects(access(new URL(file, import.meta.url)))
+  }
+})
+
+test("every page uses the index sheet width token", () => {
+  assert.match(css, /--sheet-width:\s*828px/)
+  assert.match(css, /grid-template-columns:\s*var\(--rail-width\) minmax\(0, var\(--sheet-width\)\)/)
+  assert.match(css, /grid-template-columns:\s*minmax\(0, var\(--sheet-width\)\)/)
+  assert.match(css, /\.sheet-not-found\s*{[^}]*height:\s*calc\(100dvh - 4rem\)/)
+})
+
+test("hover URL previews derive from href without duplicated data attributes", () => {
+  assert.ok(home.includes('href="https://mlflow.org"'))
+  assert.ok(home.includes('href="/projects#bastion"'))
+  assert.ok(home.includes('href="https://github.com/nirjxr26"'))
+  assert.ok(home.includes('href="/resume.pdf"'))
+  assert.ok(projects.includes('href="https://github.com/nirjxr26/Bastion"'))
+  assert.doesNotMatch(home, /data-url=/)
+  assert.doesNotMatch(projects, /data-url=/)
+  assert.match(css, /content:\s*attr\(href\)/)
+  assert.doesNotMatch(css, /data-url/)
+})
+
+test("home links to the standalone published note page", () => {
+  assert.match(home, /<h2>Notes<\/h2>/)
+  assert.ok(home.includes('href="/notes/pretty-is-not-the-same-as-clear"'))
+  assert.ok(home.includes("Pretty Is Not the Same as Clear"))
+  assert.doesNotMatch(home, /I'd rather build something that answers their questions first/)
+  assert.ok(note.includes('<h1 class="page-title">Notes</h1>'))
+  assert.ok(note.includes('<h2 class="note-title">Pretty Is Not the Same as Clear</h2>'))
+  assert.ok(note.includes('datetime="2026-12-03"'))
+  assert.ok(note.includes('src="/assets/images/notes/old-homepage.png"'))
+  assert.ok(note.includes("My old website's home page"))
+  assert.ok(note.replace(/\s+/g, " ").includes("rather build something that answers their questions first"))
+  assert.ok(sitemap.includes("<loc>https://nirjar.me/notes/pretty-is-not-the-same-as-clear/</loc>"))
+  assert.ok(llms.includes("Pretty Is Not the Same as Clear"))
+  assert.ok(notesIndex.includes('href="/notes/pretty-is-not-the-same-as-clear"'))
+  assert.ok(notesIndex.includes('sheet-sticky-footer'))
+  assert.doesNotMatch(notesIndex, /Short notes on design/)
+  assert.doesNotMatch(notesIndex, /Published on:/)
+})
+
+test("content pages show breadcrumbs above the shared footer separator", () => {
+  for (const page of [home, projects, notesIndex, note]) {
+    const breadcrumbs = page.indexOf('class="breadcrumbs"')
+    const footerBar = page.indexOf('class="footer-bar"')
+    assert.ok(breadcrumbs >= 0)
+    assert.ok(footerBar > breadcrumbs)
+    assert.ok(page.includes('aria-label="Breadcrumb"'))
+    assert.ok(page.includes('<span class="breadcrumbs-label">Navigation</span>'))
+    assert.ok(page.includes('<span class="breadcrumb-prefix" aria-hidden="true">~ /</span>'))
+  }
+  assert.ok(note.includes('href="/notes"'))
+  assert.doesNotMatch(notFound, /breadcrumbs|footer-bar/)
 })
