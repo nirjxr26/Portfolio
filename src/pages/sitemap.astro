@@ -1,9 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
-import TextLink from "../components/ui/TextLink.astro"
-import Connect from "../components/layout/Connect.astro"
 import { noteHref, notes } from "../data/notes"
-import { SOCIAL_LINKS } from "../data/site"
 import "../styles/pages/sitemap.css"
 
 interface TreeLine {
@@ -42,21 +39,4 @@ const tree: TreeLine[] = [
     place.
   </p>
   <pre class="sitemap-tree" aria-label="Site map tree">{tree.map((line) => (<span>{line.prefix}{line.href ? (<a class="sitemap-link" href={line.href}>{line.label}</a>) : (line.label)}{line.suffix && (<> <a class="text-link" href={line.suffix.href}>{line.suffix.text}</a></>)}{"\n"}</span>))}</pre>
-  <p class="sitemap-disclaimer">
-    Disclaimer: All links below navigate to external repositories and services.
-  </p>
-  <ul class="sitemap-external">
-    <li>
-      <TextLink href={SOCIAL_LINKS.github} external>GitHub</TextLink>
-    </li>
-    <li>
-      <TextLink href={SOCIAL_LINKS.linkedin} external>LinkedIn</TextLink>
-    </li>
-    <li>
-      <TextLink href={SOCIAL_LINKS.x} external>X</TextLink>
-    </li>
-  </ul>
-  <div class="sitemap-connect">
-    <Connect />
-  </div>
 </BaseLayout>
