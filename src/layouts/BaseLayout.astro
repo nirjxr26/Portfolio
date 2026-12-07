@@ -13,7 +13,6 @@ interface Props {
   name?: string
   showFooter?: boolean
   breadcrumbs?: BreadcrumbItem[]
-  stickyFooter?: boolean
   schemaType?: string
   headline?: string
   datePublished?: string
@@ -27,7 +26,6 @@ const {
   name = SITE_NAME,
   showFooter = true,
   breadcrumbs = [{ label: "Home" }],
-  stickyFooter = false,
   schemaType = "WebPage",
   headline,
   datePublished,
@@ -101,8 +99,8 @@ const structuredDataHashValue = structuredDataHash(structuredData)
   </head>
   <body id="top">
     <div class="page-shell">
-      <main class:list={["sheet", !showFooter && "sheet-not-found", stickyFooter && "sheet-sticky-footer"]}>
-        <slot />
+      <main class:list={["sheet", !showFooter && "sheet-not-found"]}>
+        <div class="sheet-body"><slot /></div>
         {
           showFooter && (
             <footer class="footer">

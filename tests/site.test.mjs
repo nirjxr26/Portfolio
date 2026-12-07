@@ -24,6 +24,7 @@ const css = (await Promise.all(cssFiles.map((file) => readFile(new URL(`../src/s
 test("production pages keep their main landmark and restrictive policy", () => {
   for (const [page, schemaType] of [[home, "ProfilePage"], [projects, "CollectionPage"], [notesIndex, "CollectionPage"], [note, "BlogPosting"], [notFound, "WebPage"], [resumePage, "WebPage"], [sitemapPage, "WebPage"]]) {
     assert.match(page, /<main\b/)
+    assert.ok(page.includes('class="sheet-body"'))
     assert.match(page, /http-equiv="Content-Security-Policy"/)
     const scripts = [...page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     const ldScripts = scripts.filter((script) => /type="application\/ld\+json"/.test(script[1]))
@@ -147,7 +148,7 @@ test("home links to the standalone published note page", () => {
   assert.ok(sitemap.includes("<loc>https://nirjar.me/notes/pretty-is-not-the-same-as-clear/</loc>"))
   assert.ok(llms.includes("Pretty Is Not the Same as Clear"))
   assert.ok(notesIndex.includes('href="/notes/pretty-is-not-the-same-as-clear"'))
-  assert.ok(notesIndex.includes('sheet-sticky-footer'))
+  assert.ok(notesIndex.includes('class="sheet-body"'))
   assert.doesNotMatch(notesIndex, /Short notes on design/)
   assert.doesNotMatch(notesIndex, /Published on:/)
 })
@@ -317,6 +318,7 @@ test("machine services match old-site artefacts", async () => {
 test("sitemap page shows tree of pages, subpages and others", () => {
   assert.ok(sitemapPage.replace(/\s+/g, " ").includes("An index of all public pages and external links available on this website, in one place."))
   assert.match(css, /font-family: "PortfolioMono"/)
+  assert.match(css, /\.sitemap-tree \{[^}]*font-weight: 700;[^}]*color: var\(--ink\);/)
   for (const label of ["nirjar.me/", "index.md/", "[ Agent view ]", "projects/", "notes/", "pretty-is-not-the-same-as-clear/", "resume/", "sitemap/"]) {
     assert.ok(sitemapPage.includes(label), label)
   }
