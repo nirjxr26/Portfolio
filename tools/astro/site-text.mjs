@@ -112,7 +112,7 @@ ${asMarkdown(homeHtml).trim()}
           "- Website: " + SITE_URL,
           "- GitHub: https://github.com/nirjxr26",
           "- LinkedIn: https://www.linkedin.com/in/nirjxr",
-          "- X (Twitter): https://x.com/nirjxrgoswami",
+          "- X (Twitter): https://x.com/nirjxr",
           "- Email: nirjargoswami2626@gmail.com",
           "- RSS feed: " + SITE_URL + "/rss.xml",
           "",

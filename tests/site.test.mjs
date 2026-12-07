@@ -240,10 +240,10 @@ test("Connect section sits below the navigation breadcrumbs with all icons", () 
     assert.ok(footerBar > connect)
     const section = page.slice(connect, footerBar)
     assert.ok(section.includes(">Connect<"))
-    for (const href of ["mailto:nirjargoswami2626@gmail.com", "https://x.com/nirjxrgoswami", "https://github.com/nirjxr26", "https://www.linkedin.com/in/nirjxr", "/rss.xml"]) {
+    for (const href of ["mailto:nirjargoswami2626@gmail.com", "https://x.com/nirjxr", "https://github.com/nirjxr26", "https://www.linkedin.com/in/nirjxr", "/rss.xml"]) {
       assert.ok(section.includes('href="' + href + '"'), href)
     }
-    for (const label of ["Email", "nirjxr", "GitHub", "LinkedIn", "RSS"]) {
+    for (const label of ["Email", "X", "GitHub", "LinkedIn", "RSS"]) {
       assert.ok(section.includes(">" + label + "<"), label)
     }
     assert.equal(section.match(/<svg\b/g).length, 5)
@@ -304,7 +304,7 @@ test("machine services match old-site artefacts", async () => {
   assert.ok(home.includes('<link rel="manifest" href="/site.webmanifest">'))
   assert.ok(home.includes('<meta property="og:image" content="https://nirjar.me/og-image.webp">'))
   assert.ok(home.includes('<meta name="twitter:card" content="summary_large_image">'))
-  assert.ok(home.includes('<meta name="twitter:site" content="@nirjxrgoswami">'))
+  assert.ok(home.includes('<meta name="twitter:site" content="@nirjxr">'))
   assert.ok(home.includes('src="/register-sw.js"'))
   assert.ok(home.includes("script-src 'self'"))
 })

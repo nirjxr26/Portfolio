@@ -4,7 +4,7 @@ export const SITE_DESCRIPTION = "Nirjar Goswami — cloud, security, and systems
 
 export const SOCIAL_LINKS = {
   email: "mailto:nirjargoswami2626@gmail.com",
-  x: "https://x.com/nirjxrgoswami",
+  x: "https://x.com/nirjxr",
   github: "https://github.com/nirjxr26",
   linkedin: "https://www.linkedin.com/in/nirjxr",
   resume: "/resume.pdf",
