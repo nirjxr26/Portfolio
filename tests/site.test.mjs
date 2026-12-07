@@ -318,7 +318,8 @@ test("machine services match old-site artefacts", async () => {
 test("sitemap page shows tree of pages, subpages and others", () => {
   assert.ok(sitemapPage.replace(/\s+/g, " ").includes("An index of all public pages and external links available on this website, in one place."))
   assert.match(css, /font-family: "PortfolioMono"/)
-  assert.match(css, /\.sitemap-tree \{[^}]*font-weight: 700;[^}]*color: var\(--ink\);/)
+  assert.doesNotMatch(css, /\.sitemap-tree \{[^}]*font-weight:/)
+  assert.match(css, /\.sitemap-tree \{[^}]*color: var\(--ink\);/)
   for (const label of ["nirjar.me/", "index.md/", "[ Agent view ]", "projects/", "notes/", "pretty-is-not-the-same-as-clear/", "resume/", "sitemap/"]) {
     assert.ok(sitemapPage.includes(label), label)
   }
