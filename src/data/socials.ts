@@ -38,15 +38,4 @@ export const socialIcons: SocialIcon[] = [
     external: true,
     paths: ["M5.2 3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.3 9h3.8v12H3.3V9Zm6.1 0H13v1.6h.1A4 4 0 0 1 16.7 8.7c3.9 0 4.6 2.5 4.6 5.7V21h-3.8v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.4V9Z"],
   },
-  {
-    href: SOCIAL_LINKS.resume,
-    label: "Resume",
-    text: "Resume",
-    external: true,
-    outline: true,
-    paths: [
-      "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z",
-      "M14 3v5h5M9 13h6M9 17h4",
-    ],
-  },
 ]

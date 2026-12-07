@@ -91,11 +91,10 @@ test("crawler rules, humans.txt and llms.txt reflect the built site", () => {
   assert.match(humans, /Stack: Astro, TypeScript, CSS/)
 })
 
-test("resume PDF is built and linked from the Connect section and home footer", async () => {
+test("resume PDF is built and linked from the sheet footer", async () => {
   await access(new URL("../dist/resume.pdf", import.meta.url))
-  assert.ok(home.includes('aria-label="Resume"'))
   assert.ok(home.includes('href="/resume.pdf"'))
-  assert.ok(projects.includes('aria-label="Resume"'))
+  assert.ok(projects.includes('href="/resume.pdf"'))
 })
 
 test("education entries link to official university websites", () => {
@@ -236,13 +235,14 @@ test("Connect section sits below the navigation breadcrumbs with all icons", () 
     assert.ok(footerBar > connect)
     const section = page.slice(connect, footerBar)
     assert.ok(section.includes(">Connect<"))
-    for (const href of ["mailto:nirjargoswami2626@gmail.com", "https://x.com/nirjxrgoswami", "https://github.com/nirjxr26", "https://www.linkedin.com/in/nirjxr", "/resume.pdf"]) {
+    for (const href of ["mailto:nirjargoswami2626@gmail.com", "https://x.com/nirjxrgoswami", "https://github.com/nirjxr26", "https://www.linkedin.com/in/nirjxr"]) {
       assert.ok(section.includes('href="' + href + '"'), href)
     }
-    for (const label of ["Email", "X", "GitHub", "LinkedIn", "Resume"]) {
+    for (const label of ["Email", "X", "GitHub", "LinkedIn"]) {
       assert.ok(section.includes(">" + label + "<"), label)
     }
-    assert.equal(section.match(/<svg\b/g).length, 5)
+    assert.equal(section.match(/<svg\b/g).length, 4)
+    assert.doesNotMatch(section, /resume\.pdf/)
   }
   assert.doesNotMatch(notFound, /class="connect"/)
 })
