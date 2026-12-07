@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import TextLink from "../components/ui/TextLink.astro"
+import { noteHref, notes } from "../data/notes"
+import { SOCIAL_LINKS } from "../data/site"
+import "../styles/pages/sitemap.css"
+
+interface TreeLine {
+  prefix: string
+  label: string
+  href?: string
+  suffix?: { href: string; text: string }
+}
+
+const tree: TreeLine[] = [
+  { prefix: "", label: "nirjar.me/", href: "/" },
+  { prefix: "\u251c\u2500 ", label: "index.md/", suffix: { href: "/index.md", text: "[ Agent view ]" } },
+  { prefix: "\u251c\u2500 ", label: "projects/", href: "/projects/" },
+  { prefix: "\u251c\u2500 ", label: "notes/", href: "/notes/" },
+  ...notes.map((note, index) => ({
+    prefix: "\u2502  " + (index === notes.length - 1 ? "\u2514\u2500 " : "\u251c\u2500 "),
+    label: note.slug + "/",
+    href: noteHref(note) + "/",
+  })),
+  { prefix: "\u251c\u2500 ", label: "resume/", href: "/resume/" },
+  { prefix: "\u2514\u2500 ", label: "sitemap/", href: "/sitemap/" },
+]
+---
+
+<BaseLayout
+  title="Sitemap | Nirjar Goswami"
+  description="Complete directory of pages, notes, projects, and feeds on nirjar.me."
+  breadcrumbs={[
+    { label: "Home", href: "/" },
+    { label: "Sitemap" },
+  ]}
+>
+  <h1 class="page-title">Sitemap</h1>
+  <p class="lead">
+    An index of all public pages and external links available on this website, in one
+    place.
+  </p>
+  <pre class="sitemap-tree" aria-label="Site map tree">{tree.map((line) => (<span>{line.prefix}{line.href ? (<a class="sitemap-link" href={line.href}>{line.label}</a>) : (line.label)}{line.suffix && (<> <a class="text-link" href={line.suffix.href}>{line.suffix.text}</a></>)}{"\n"}</span>))}</pre>
+  <p class="sitemap-disclaimer">
+    Disclaimer: All links below navigate to external repositories and services.
+  </p>
+  <ul class="sitemap-external">
+    <li>
+      <TextLink href={SOCIAL_LINKS.github} external>GitHub</TextLink>
+    </li>
+    <li>
+      <TextLink href={SOCIAL_LINKS.linkedin} external>LinkedIn</TextLink>
+    </li>
+    <li>
+      <TextLink href={SOCIAL_LINKS.x} external>X</TextLink>
+    </li>
+  </ul>
+</BaseLayout>

@@ -13,15 +13,16 @@ const llms = await readFile(new URL("../dist/llms.txt", import.meta.url), "utf8"
 const indexMd = await readFile(new URL("../dist/index.md", import.meta.url), "utf8")
 const notFound = await readFile(new URL("../dist/404.html", import.meta.url), "utf8")
 const resumePage = await readFile(new URL("../dist/resume/index.html", import.meta.url), "utf8")
+const sitemapPage = await readFile(new URL("../dist/sitemap/index.html", import.meta.url), "utf8")
 const humans = await readFile(new URL("../dist/humans.txt", import.meta.url), "utf8")
 const rss = await readFile(new URL("../dist/rss.xml", import.meta.url), "utf8")
 const feedJson = JSON.parse(await readFile(new URL("../dist/feed.json", import.meta.url), "utf8"))
 const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"))
-const cssFiles = ["foundations.css", "layout.css", "components/section.css", "components/links.css", "components/breadcrumbs.css", "components/connect.css", "components/catalog.css", "components/timeline.css", "pages/home.css", "pages/notes.css", "pages/not-found.css", "pages/resume.css"]
+const cssFiles = ["foundations.css", "layout.css", "components/section.css", "components/links.css", "components/breadcrumbs.css", "components/connect.css", "components/catalog.css", "components/timeline.css", "pages/home.css", "pages/notes.css", "pages/not-found.css", "pages/resume.css", "pages/sitemap.css"]
 const css = (await Promise.all(cssFiles.map((file) => readFile(new URL(`../src/styles/${file}`, import.meta.url), "utf8")))).join("\n")
 
 test("production pages keep their main landmark and restrictive policy", () => {
-  for (const [page, schemaType] of [[home, "ProfilePage"], [projects, "CollectionPage"], [notesIndex, "CollectionPage"], [note, "BlogPosting"], [notFound, "WebPage"], [resumePage, "WebPage"]]) {
+  for (const [page, schemaType] of [[home, "ProfilePage"], [projects, "CollectionPage"], [notesIndex, "CollectionPage"], [note, "BlogPosting"], [notFound, "WebPage"], [resumePage, "WebPage"], [sitemapPage, "WebPage"]]) {
     assert.match(page, /<main\b/)
     assert.match(page, /http-equiv="Content-Security-Policy"/)
     const scripts = [...page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
@@ -54,7 +55,7 @@ test("project source links have distinct accessible labels", () => {
 })
 
 test("SEO metadata and crawler files identify both pages", () => {
-  for (const [page, url] of [[home, "https://nirjar.me/"], [projects, "https://nirjar.me/projects/"], [notesIndex, "https://nirjar.me/notes/"], [note, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/"]]) {
+  for (const [page, url] of [[home, "https://nirjar.me/"], [projects, "https://nirjar.me/projects/"], [notesIndex, "https://nirjar.me/notes/"], [note, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/"], [sitemapPage, "https://nirjar.me/sitemap/"]]) {
     assert.ok(page.includes(`<link rel="canonical" href="${url}">`))
     assert.match(page, /<meta name="description" content="[^"]+"/)
     assert.match(page, /<meta property="og:title" content="[^"]+"/)
@@ -107,7 +108,7 @@ test("education entries link to official university websites", () => {
 })
 
 test("unused fonts and university logos are not deployed", async () => {
-  for (const file of ["../dist/fonts/Teko-Bold.ttf", "../dist/fonts/Teko-SemiBold.ttf", "../dist/fonts/f-m100.woff2", "../dist/assets/education/charusat.png", "../dist/assets/education/gls.webp"]) {
+  for (const file of ["../dist/fonts/Teko-Bold.ttf", "../dist/fonts/Teko-SemiBold.ttf", "../dist/assets/education/charusat.png", "../dist/assets/education/gls.webp"]) {
     await assert.rejects(access(new URL(file, import.meta.url)))
   }
 })
@@ -166,7 +167,7 @@ test("content pages show breadcrumbs above the shared footer separator", () => {
 })
 
 test("pages expose robots meta, with noindex on the 404 page", () => {
-  for (const page of [home, projects, notesIndex, note, resumePage]) {
+  for (const page of [home, projects, notesIndex, note, resumePage, sitemapPage]) {
     assert.match(page, /<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">/)
   }
   assert.match(notFound, /<meta name="robots" content="noindex, nofollow">/)
@@ -179,6 +180,7 @@ test("content pages emit BreadcrumbList schema matching visible breadcrumbs", ()
     [notesIndex, [["Home", "https://nirjar.me/"], ["Notes", "https://nirjar.me/notes/"]]],
     [note, [["Home", "https://nirjar.me/"], ["Notes", "https://nirjar.me/notes/"], ["Pretty Is Not the Same as Clear", "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/"]]],
     [resumePage, [["Home", "https://nirjar.me/"], ["Resume", "https://nirjar.me/resume/"]]],
+    [sitemapPage, [["Home", "https://nirjar.me/"], ["Sitemap", "https://nirjar.me/sitemap/"]]],
   ]
   for (const [page, expected] of cases) {
     const schema = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
@@ -199,7 +201,7 @@ test("note BlogPosting schema includes dateModified", () => {
 })
 
 test("pages advertise RSS and JSON feeds and the feeds list published notes", () => {
-  for (const page of [home, projects, notesIndex, note, resumePage, notFound]) {
+  for (const page of [home, projects, notesIndex, note, resumePage, sitemapPage, notFound]) {
     assert.ok(page.includes('<link rel="alternate" type="application/rss+xml" title="Nirjar Goswami" href="/rss.xml">'))
     assert.ok(page.includes('<link rel="alternate" type="application/feed+json" title="Nirjar Goswami" href="/feed.json">'))
   }
@@ -300,7 +302,7 @@ test("machine services match old-site artefacts", async () => {
   assert.ok(vercel.headers.indexOf(pdfHeaders) > vercel.headers.findIndex((header) => header.source === "/(.*)"))
   const securityHeaders = vercel.headers.find((header) => header.source === "/.well-known/security.txt")
   assert.ok(securityHeaders.headers.some((header) => header.key === "Content-Type" && header.value.includes("text/plain")))
-  for (const file of ["site.webmanifest", "sw.js", "register-sw.js", "og-image.webp", "assets/brand/favicon.svg", "assets/brand/apple-touch-icon.svg"]) {
+  for (const file of ["site.webmanifest", "sw.js", "register-sw.js", "og-image.webp", "assets/brand/favicon.svg", "assets/brand/apple-touch-icon.svg", "fonts/f-m100.woff2"]) {
     await access(new URL("../dist/" + file, import.meta.url))
   }
   assert.ok(home.includes('<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">'))
@@ -310,4 +312,23 @@ test("machine services match old-site artefacts", async () => {
   assert.ok(home.includes('<meta name="twitter:site" content="@nirjxr">'))
   assert.ok(home.includes('src="/register-sw.js"'))
   assert.ok(home.includes("script-src 'self'"))
+})
+
+test("sitemap page shows tree of pages, subpages and others", () => {
+  assert.ok(sitemapPage.replace(/\s+/g, " ").includes("An index of all public pages and external links available on this website, in one place."))
+  assert.match(css, /font-family: "PortfolioMono"/)
+  for (const label of ["nirjar.me/", "index.md/", "[ Agent view ]", "projects/", "notes/", "pretty-is-not-the-same-as-clear/", "resume/", "sitemap/"]) {
+    assert.ok(sitemapPage.includes(label), label)
+  }
+  for (const href of ["/index.md", "/projects/", "/notes/", "/notes/pretty-is-not-the-same-as-clear/", "/resume/", "/sitemap/"]) {
+    assert.ok(sitemapPage.includes('href="' + href + '"'), href)
+  }
+  assert.doesNotMatch(sitemapPage, />api\//)
+  assert.doesNotMatch(sitemapPage, />Others</)
+  assert.doesNotMatch(sitemapPage, /humans\.txt/)
+  assert.doesNotMatch(sitemapPage, />bastion\//)
+  assert.ok(sitemapPage.includes("Disclaimer: All links below navigate to external repositories and services."))
+  assert.ok(sitemapPage.includes('href="https://github.com/nirjxr26"'))
+  assert.ok(sitemapPage.includes('href="https://x.com/nirjxr"'))
+  assert.ok(sitemap.includes("<loc>https://nirjar.me/sitemap/</loc>"))
 })

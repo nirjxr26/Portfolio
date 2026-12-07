@@ -78,6 +78,7 @@ ${asMarkdown(homeHtml).trim()}
           "/": { changefreq: "weekly", priority: "1.0" },
           "/notes/": { changefreq: "weekly", priority: "0.9" },
           "/projects/": { changefreq: "monthly", priority: "0.9" },
+          "/sitemap/": { changefreq: "weekly", priority: "0.7" },
         }
         const sitemapEntries = [
           ...paths.map((path) => ({
