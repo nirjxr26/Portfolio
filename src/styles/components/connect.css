@@ -25,7 +25,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--ink);
+  color: var(--link);
   text-decoration: none;
 }
 
