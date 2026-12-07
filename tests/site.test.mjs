@@ -240,13 +240,14 @@ test("Connect section sits below the navigation breadcrumbs with all icons", () 
     assert.ok(footerBar > connect)
     const section = page.slice(connect, footerBar)
     assert.ok(section.includes(">Connect<"))
-    for (const href of ["mailto:nirjargoswami2626@gmail.com", "https://x.com/nirjxr", "https://github.com/nirjxr26", "https://www.linkedin.com/in/nirjxr", "/rss.xml"]) {
+    for (const href of ["mailto:nirjargoswami2626@gmail.com", "https://x.com/nirjxr", "https://github.com/nirjxr26", "https://www.linkedin.com/in/nirjxr"]) {
       assert.ok(section.includes('href="' + href + '"'), href)
     }
-    for (const label of ["Email", "X", "GitHub", "LinkedIn", "RSS"]) {
+    for (const label of ["Email", "X", "GitHub", "LinkedIn"]) {
       assert.ok(section.includes(">" + label + "<"), label)
     }
-    assert.equal(section.match(/<svg\b/g).length, 5)
+    assert.equal(section.match(/<svg\b/g).length, 4)
+    assert.doesNotMatch(section, /href="\/rss\.xml"/)
     assert.doesNotMatch(section, /resume\.pdf/)
   }
   assert.doesNotMatch(notFound, /class="connect"/)

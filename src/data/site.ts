@@ -8,5 +8,4 @@ export const SOCIAL_LINKS = {
   github: "https://github.com/nirjxr26",
   linkedin: "https://www.linkedin.com/in/nirjxr",
   resume: "/resume.pdf",
-  rss: "/rss.xml",
 } as const
