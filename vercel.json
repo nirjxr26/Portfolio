@@ -30,12 +30,6 @@
       "permanent": true
     }
   ],
-  "rewrites": [
-    {
-      "source": "/resume",
-      "destination": "/resume.pdf"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -86,7 +80,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'sha256-wQaQUIHo8Flcwxgxpj4VFNm+Ck/dCHJOHEMUj8Jqjgo=' 'sha256-IvIC/LRkh1tDrbaZ3fLkev2/Hk2SnSFTCGsd7KKt+oc=' 'sha256-HJHE8mcoT3Z/ijLoHVR6PTxIbu7SZyK16Zg8afeGThY=' 'sha256-5O/3GFARaFkt5jThmDxANTk3CDG3d6qaBHlmE6Bdsww=' 'sha256-/hUOSxQlAV2Qwk7dXsN5n4sRh0Vot/uoFdLNuMFYv38='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; upgrade-insecure-requests; block-all-mixed-content"
+          "value": "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'sha256-wQaQUIHo8Flcwxgxpj4VFNm+Ck/dCHJOHEMUj8Jqjgo=' 'sha256-IvIC/LRkh1tDrbaZ3fLkev2/Hk2SnSFTCGsd7KKt+oc=' 'sha256-HJHE8mcoT3Z/ijLoHVR6PTxIbu7SZyK16Zg8afeGThY=' 'sha256-5O/3GFARaFkt5jThmDxANTk3CDG3d6qaBHlmE6Bdsww=' 'sha256-/hUOSxQlAV2Qwk7dXsN5n4sRh0Vot/uoFdLNuMFYv38=' 'sha256-aUnw1OvPvmHd49HEYqGb+gzM6yLMR6MjN/1CQjebTyk='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; upgrade-insecure-requests; block-all-mixed-content"
         },
         {
           "key": "Cache-Control",
@@ -140,6 +134,19 @@
         {
           "key": "Content-Type",
           "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/resume.pdf",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
         }
       ]
     }

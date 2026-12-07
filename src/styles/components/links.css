@@ -7,7 +7,6 @@
 
 .text-link:hover,
 .text-link:focus-visible {
-  color: #0b3d75;
   text-decoration-color: currentColor;
 }
 
@@ -63,7 +62,6 @@
 
 .timeline-link:hover,
 .timeline-link:focus-visible {
-  color: var(--link);
   text-decoration: underline;
   text-decoration-color: currentColor;
   text-underline-offset: 2px;

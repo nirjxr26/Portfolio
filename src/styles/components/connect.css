@@ -47,7 +47,6 @@
 
 .connect-link:hover,
 .connect-link:focus-visible {
-  color: var(--link);
   text-decoration: underline;
   text-decoration-color: currentColor;
   text-underline-offset: 2px;

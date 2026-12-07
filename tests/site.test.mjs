@@ -12,15 +12,16 @@ const robots = await readFile(new URL("../dist/robots.txt", import.meta.url), "u
 const llms = await readFile(new URL("../dist/llms.txt", import.meta.url), "utf8")
 const indexMd = await readFile(new URL("../dist/index.md", import.meta.url), "utf8")
 const notFound = await readFile(new URL("../dist/404.html", import.meta.url), "utf8")
+const resumePage = await readFile(new URL("../dist/resume/index.html", import.meta.url), "utf8")
 const humans = await readFile(new URL("../dist/humans.txt", import.meta.url), "utf8")
 const rss = await readFile(new URL("../dist/rss.xml", import.meta.url), "utf8")
 const feedJson = JSON.parse(await readFile(new URL("../dist/feed.json", import.meta.url), "utf8"))
 const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"))
-const cssFiles = ["foundations.css", "layout.css", "components/section.css", "components/links.css", "components/breadcrumbs.css", "components/connect.css", "components/catalog.css", "components/timeline.css", "pages/home.css", "pages/notes.css", "pages/not-found.css"]
+const cssFiles = ["foundations.css", "layout.css", "components/section.css", "components/links.css", "components/breadcrumbs.css", "components/connect.css", "components/catalog.css", "components/timeline.css", "pages/home.css", "pages/notes.css", "pages/not-found.css", "pages/resume.css"]
 const css = (await Promise.all(cssFiles.map((file) => readFile(new URL(`../src/styles/${file}`, import.meta.url), "utf8")))).join("\n")
 
 test("production pages keep their main landmark and restrictive policy", () => {
-  for (const [page, schemaType] of [[home, "ProfilePage"], [projects, "CollectionPage"], [notesIndex, "CollectionPage"], [note, "BlogPosting"], [notFound, "WebPage"]]) {
+  for (const [page, schemaType] of [[home, "ProfilePage"], [projects, "CollectionPage"], [notesIndex, "CollectionPage"], [note, "BlogPosting"], [notFound, "WebPage"], [resumePage, "WebPage"]]) {
     assert.match(page, /<main\b/)
     assert.match(page, /http-equiv="Content-Security-Policy"/)
     const scripts = [...page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
@@ -84,17 +85,19 @@ test("crawler rules, humans.txt and llms.txt reflect the built site", () => {
   assert.match(llms, /https:\/\/github\.com\/nirjxr26\/HookDrop/)
   assert.match(indexMd, /^---\ntitle: "Nirjar Goswami"/m)
   assert.match(indexMd, /## Tools/)
-  assert.match(indexMd, /\[Resume\]\(https:\/\/nirjar\.me\/resume\.pdf\)/)
+  assert.match(indexMd, /\[Resume\]\(https:\/\/nirjar\.me\/resume\)/)
   assert.match(indexMd, /local-first TUI forensic tool/)
   assert.match(projects, /local-first TUI forensic tool/)
   assert.doesNotMatch(home, /Every choice has a price/)
   assert.match(humans, /Stack: Astro, TypeScript, CSS/)
 })
 
-test("resume PDF is built and linked from the sheet footer", async () => {
+test("resume PDF is built, shown inline on the resume page, and linked from the sheet footer", async () => {
   await access(new URL("../dist/resume.pdf", import.meta.url))
-  assert.ok(home.includes('href="/resume.pdf"'))
-  assert.ok(projects.includes('href="/resume.pdf"'))
+  assert.ok(home.includes('href="/resume"'))
+  assert.ok(projects.includes('href="/resume"'))
+  assert.ok(resumePage.includes('data="/resume.pdf"'))
+  assert.ok(resumePage.includes('href="/resume.pdf"'))
 })
 
 test("education entries link to official university websites", () => {
@@ -120,8 +123,9 @@ test("hover URL previews derive from href without duplicated data attributes", (
   assert.ok(home.includes('href="https://mlflow.org"'))
   assert.ok(home.includes('href="/projects#bastion"'))
   assert.ok(home.includes('href="https://github.com/nirjxr26"'))
-  assert.ok(home.includes('href="/resume.pdf"'))
+  assert.ok(home.includes('href="/resume"'))
   assert.ok(projects.includes('href="https://github.com/nirjxr26/Bastion"'))
+  assert.doesNotMatch(css, /#0b3d75/)
   assert.doesNotMatch(home, /data-url=/)
   assert.doesNotMatch(projects, /data-url=/)
   assert.match(css, /content:\s*attr\(href\)/)
@@ -162,7 +166,7 @@ test("content pages show breadcrumbs above the shared footer separator", () => {
 })
 
 test("pages expose robots meta, with noindex on the 404 page", () => {
-  for (const page of [home, projects, notesIndex, note]) {
+  for (const page of [home, projects, notesIndex, note, resumePage]) {
     assert.match(page, /<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">/)
   }
   assert.match(notFound, /<meta name="robots" content="noindex, nofollow">/)
@@ -174,6 +178,7 @@ test("content pages emit BreadcrumbList schema matching visible breadcrumbs", ()
     [projects, [["Home", "https://nirjar.me/"], ["Projects", "https://nirjar.me/projects/"]]],
     [notesIndex, [["Home", "https://nirjar.me/"], ["Notes", "https://nirjar.me/notes/"]]],
     [note, [["Home", "https://nirjar.me/"], ["Notes", "https://nirjar.me/notes/"], ["Pretty Is Not the Same as Clear", "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/"]]],
+    [resumePage, [["Home", "https://nirjar.me/"], ["Resume", "https://nirjar.me/resume/"]]],
   ]
   for (const [page, expected] of cases) {
     const schema = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
@@ -194,7 +199,7 @@ test("note BlogPosting schema includes dateModified", () => {
 })
 
 test("pages advertise RSS and JSON feeds and the feeds list published notes", () => {
-  for (const page of [home, projects, notesIndex, note, notFound]) {
+  for (const page of [home, projects, notesIndex, note, resumePage, notFound]) {
     assert.ok(page.includes('<link rel="alternate" type="application/rss+xml" title="Nirjar Goswami" href="/rss.xml">'))
     assert.ok(page.includes('<link rel="alternate" type="application/feed+json" title="Nirjar Goswami" href="/feed.json">'))
   }
@@ -238,7 +243,7 @@ test("Connect section sits below the navigation breadcrumbs with all icons", () 
     for (const href of ["mailto:nirjargoswami2626@gmail.com", "https://x.com/nirjxrgoswami", "https://github.com/nirjxr26", "https://www.linkedin.com/in/nirjxr"]) {
       assert.ok(section.includes('href="' + href + '"'), href)
     }
-    for (const label of ["Email", "X", "GitHub", "LinkedIn"]) {
+    for (const label of ["Email", "nirjxr", "GitHub", "LinkedIn"]) {
       assert.ok(section.includes(">" + label + "<"), label)
     }
     assert.equal(section.match(/<svg\b/g).length, 4)
@@ -248,7 +253,7 @@ test("Connect section sits below the navigation breadcrumbs with all icons", () 
 })
 
 test("machine services match old-site artefacts", async () => {
-  for (const url of ["https://nirjar.me/feed.json", "https://nirjar.me/resume.json", "https://nirjar.me/api/status", "https://nirjar.me/api/projects"]) {
+  for (const url of ["https://nirjar.me/resume/", "https://nirjar.me/feed.json", "https://nirjar.me/resume.json", "https://nirjar.me/api/status", "https://nirjar.me/api/projects"]) {
     assert.ok(sitemap.includes("<loc>" + url + "</loc>"), url)
   }
   assert.match(sitemap, /<lastmod>2026-12-06<\/lastmod>\s*<changefreq>hourly<\/changefreq>\s*<priority>0\.5<\/priority>/)
@@ -279,7 +284,11 @@ test("machine services match old-site artefacts", async () => {
   assert.match(security, /^Expires: /m)
   assert.ok(security.includes("Canonical: https://nirjar.me/.well-known/security.txt"))
   assert.ok(vercel.redirects.some((redirect) => redirect.source === "/security.txt" && redirect.destination === "/.well-known/security.txt" && redirect.permanent))
-  assert.ok(vercel.rewrites.some((rewrite) => rewrite.source === "/resume" && rewrite.destination === "/resume.pdf"))
+  assert.ok(!vercel.rewrites?.some((rewrite) => rewrite.source === "/resume"))
+  const pdfHeaders = vercel.headers.find((header) => header.source === "/resume.pdf")
+  assert.ok(pdfHeaders)
+  assert.ok(pdfHeaders.headers.some((header) => header.key === "X-Frame-Options" && header.value === "SAMEORIGIN"))
+  assert.ok(vercel.headers.indexOf(pdfHeaders) > vercel.headers.findIndex((header) => header.source === "/(.*)"))
   const securityHeaders = vercel.headers.find((header) => header.source === "/.well-known/security.txt")
   assert.ok(securityHeaders.headers.some((header) => header.key === "Content-Type" && header.value.includes("text/plain")))
   for (const file of ["site.webmanifest", "sw.js", "register-sw.js", "og-image.webp", "assets/brand/favicon.svg", "assets/brand/apple-touch-icon.svg"]) {

@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import TextLink from "../components/ui/TextLink.astro"
+import { SOCIAL_LINKS } from "../data/site"
+import "../styles/pages/resume.css"
+---
+
+<BaseLayout
+  title="Resume | Nirjar Goswami"
+  description="Resume of Nirjar Goswami."
+  breadcrumbs={[
+    { label: "Home", href: "/" },
+    { label: "Resume" },
+  ]}
+>
+  <h1 class="page-title">Resume</h1>
+  <p class="lead">
+    <TextLink href={SOCIAL_LINKS.resume} external>
+      Download PDF
+    </TextLink>
+  </p>
+  <object class="resume-embed" data="/resume.pdf" type="application/pdf">
+    <iframe class="resume-frame" src="/resume.pdf" title="Resume of Nirjar Goswami">
+      <p>
+        Your browser cannot display the PDF inline. <TextLink href={SOCIAL_LINKS.resume} external>Download the resume</TextLink>.
+      </p>
+    </iframe>
+  </object>
+</BaseLayout>
