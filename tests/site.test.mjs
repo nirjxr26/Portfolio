@@ -333,4 +333,6 @@ test("sitemap page shows tree of pages, subpages and others", () => {
   assert.ok(sitemapPage.includes('href="https://github.com/nirjxr26"'))
   assert.ok(sitemapPage.includes('href="https://x.com/nirjxr"'))
   assert.ok(sitemap.includes("<loc>https://nirjar.me/sitemap/</loc>"))
+  assert.ok(home.includes(">Site Map<"))
+  assert.ok(home.includes('href="/sitemap"'))
 })
