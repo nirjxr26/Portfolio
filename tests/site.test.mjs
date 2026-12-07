@@ -214,7 +214,7 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
   assert.equal(feedJson.items[0].url, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/")
   assert.equal(feedJson.items[0].date_published, "2026-12-03T00:00:00Z")
   assert.equal(feedJson.items[0].date_modified, "2026-12-06T00:00:00Z")
-  assert.doesNotMatch(sitemap, /rss\.xml/)
+  assert.ok(sitemap.includes("<loc>https://nirjar.me/rss.xml</loc>"))
   assert.ok(sitemap.includes("<loc>https://nirjar.me/feed.json</loc>"))
 })
 
@@ -240,20 +240,20 @@ test("Connect section sits below the navigation breadcrumbs with all icons", () 
     assert.ok(footerBar > connect)
     const section = page.slice(connect, footerBar)
     assert.ok(section.includes(">Connect<"))
-    for (const href of ["mailto:nirjargoswami2626@gmail.com", "https://x.com/nirjxrgoswami", "https://github.com/nirjxr26", "https://www.linkedin.com/in/nirjxr"]) {
+    for (const href of ["mailto:nirjargoswami2626@gmail.com", "https://x.com/nirjxrgoswami", "https://github.com/nirjxr26", "https://www.linkedin.com/in/nirjxr", "/rss.xml"]) {
       assert.ok(section.includes('href="' + href + '"'), href)
     }
-    for (const label of ["Email", "nirjxr", "GitHub", "LinkedIn"]) {
+    for (const label of ["Email", "nirjxr", "GitHub", "LinkedIn", "RSS"]) {
       assert.ok(section.includes(">" + label + "<"), label)
     }
-    assert.equal(section.match(/<svg\b/g).length, 4)
+    assert.equal(section.match(/<svg\b/g).length, 5)
     assert.doesNotMatch(section, /resume\.pdf/)
   }
   assert.doesNotMatch(notFound, /class="connect"/)
 })
 
 test("machine services match old-site artefacts", async () => {
-  for (const url of ["https://nirjar.me/resume/", "https://nirjar.me/feed.json", "https://nirjar.me/resume.json", "https://nirjar.me/api/status", "https://nirjar.me/api/projects"]) {
+  for (const url of ["https://nirjar.me/resume/", "https://nirjar.me/feed.json", "https://nirjar.me/rss.xml", "https://nirjar.me/resume.json", "https://nirjar.me/api/status", "https://nirjar.me/api/projects"]) {
     assert.ok(sitemap.includes("<loc>" + url + "</loc>"), url)
   }
   assert.match(sitemap, /<lastmod>2026-12-06<\/lastmod>\s*<changefreq>hourly<\/changefreq>\s*<priority>0\.5<\/priority>/)
@@ -263,6 +263,12 @@ test("machine services match old-site artefacts", async () => {
   assert.deepEqual(feedJson.items[0].tags, ["Design"])
   assert.ok(llms.startsWith("# Nirjar Goswami\n"))
   assert.ok(llms.includes("- Email: nirjargoswami2626@gmail.com"))
+  assert.ok(llms.includes("- RSS feed: https://nirjar.me/rss.xml"))
+  assert.ok(indexMd.includes('rss: "https://nirjar.me/rss.xml"'))
+  const rssHeaders = vercel.headers.find((header) => header.source === "/rss.xml")
+  assert.ok(rssHeaders.headers.some((header) => header.key === "Content-Type" && header.value.includes("application/rss+xml")))
+  const feedHeaders = vercel.headers.find((header) => header.source === "/feed.json")
+  assert.ok(feedHeaders.headers.some((header) => header.key === "Content-Type" && header.value.includes("application/feed+json")))
   assert.match(humans, /RFC 9116/)
   assert.ok(humans.includes("Security policy: https://nirjar.me/.well-known/security.txt"))
   assert.ok(humans.includes("RSS feed: https://nirjar.me/rss.xml"))

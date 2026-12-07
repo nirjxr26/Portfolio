@@ -67,6 +67,7 @@ title: "Nirjar Goswami"
 description: "Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and cybersecurity."
 canonical: "${SITE_URL}/"
 llms: "${SITE_URL}/llms.txt"
+rss: "${SITE_URL}/rss.xml"
 ---
 
 ${asMarkdown(homeHtml).trim()}
@@ -85,6 +86,7 @@ ${asMarkdown(homeHtml).trim()}
             ...(pageSitemapMeta[path] ?? { changefreq: "monthly", priority: "0.8" }),
           })),
           { loc: SITE_URL + "/feed.json", lastmod: latestModified, changefreq: "weekly", priority: "0.6" },
+          { loc: SITE_URL + "/rss.xml", lastmod: latestModified, changefreq: "weekly", priority: "0.6" },
           { loc: SITE_URL + "/resume.json", lastmod: latestModified, changefreq: "monthly", priority: "0.6" },
           { loc: SITE_URL + "/api/status", lastmod: latestModified, changefreq: "hourly", priority: "0.5" },
           { loc: SITE_URL + "/api/projects", lastmod: latestModified, changefreq: "weekly", priority: "0.6" },
@@ -112,6 +114,7 @@ ${asMarkdown(homeHtml).trim()}
           "- LinkedIn: https://www.linkedin.com/in/nirjxr",
           "- X (Twitter): https://x.com/nirjxrgoswami",
           "- Email: nirjargoswami2626@gmail.com",
+          "- RSS feed: " + SITE_URL + "/rss.xml",
           "",
           "",
         ].join("\n")
