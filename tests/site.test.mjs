@@ -16,7 +16,7 @@ const humans = await readFile(new URL("../dist/humans.txt", import.meta.url), "u
 const rss = await readFile(new URL("../dist/rss.xml", import.meta.url), "utf8")
 const feedJson = JSON.parse(await readFile(new URL("../dist/feed.json", import.meta.url), "utf8"))
 const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"))
-const cssFiles = ["foundations.css", "layout.css", "components/section.css", "components/links.css", "components/rail.css", "components/breadcrumbs.css", "components/catalog.css", "components/timeline.css", "pages/home.css", "pages/notes.css", "pages/not-found.css"]
+const cssFiles = ["foundations.css", "layout.css", "components/section.css", "components/links.css", "components/rail.css", "components/breadcrumbs.css", "components/connect.css", "components/catalog.css", "components/timeline.css", "pages/home.css", "pages/notes.css", "pages/not-found.css"]
 const css = (await Promise.all(cssFiles.map((file) => readFile(new URL(`../src/styles/${file}`, import.meta.url), "utf8")))).join("\n")
 
 test("production pages keep their main landmark and restrictive policy", () => {
@@ -220,4 +220,25 @@ test("footer mentions RSS right after Resume", () => {
     assert.ok(rss > resume)
     assert.ok(footer.includes('href="/rss.xml"'))
   }
+})
+
+test("Connect section sits below the navigation breadcrumbs with all icons", () => {
+  for (const page of [home, projects, notesIndex, note]) {
+    const nav = page.indexOf('class="breadcrumbs"')
+    const connect = page.indexOf('class="connect"')
+    const footerBar = page.indexOf('class="footer-bar"')
+    assert.ok(nav >= 0)
+    assert.ok(connect > nav)
+    assert.ok(footerBar > connect)
+    const section = page.slice(connect, footerBar)
+    assert.ok(section.includes(">Connect<"))
+    for (const href of ["mailto:nirjargoswami2626@gmail.com", "https://x.com/nirjxrgoswami", "https://github.com/nirjxr26", "https://www.linkedin.com/in/nirjxr", "/resume.pdf"]) {
+      assert.ok(section.includes('href="' + href + '"'), href)
+    }
+    for (const label of ["Email", "X", "GitHub", "LinkedIn", "Resume"]) {
+      assert.ok(section.includes(">" + label + "<"), label)
+    }
+    assert.equal(section.match(/<svg\b/g).length, 5)
+  }
+  assert.doesNotMatch(notFound, /class="connect"/)
 })

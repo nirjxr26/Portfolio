@@ -2,6 +2,7 @@
 import "../styles/global.css"
 import SideRail from "../components/layout/SideRail.astro"
 import Breadcrumbs from "../components/layout/Breadcrumbs.astro"
+import Connect from "../components/layout/Connect.astro"
 import type { BreadcrumbItem } from "../components/layout/Breadcrumbs.astro"
 import TextLink from "../components/ui/TextLink.astro"
 import { SITE_DESCRIPTION, SITE_NAME, SOCIAL_LINKS } from "../data/site"
@@ -93,6 +94,7 @@ const structuredDataHashValue = structuredDataHash(structuredData)
           showRail && (
             <footer class="footer">
               <Breadcrumbs items={breadcrumbs} />
+              <Connect />
               <div class="footer-bar">
                 © {year} {name}. All rights reserved.
                 <span class="footer-sep" aria-hidden="true">
