@@ -32,6 +32,10 @@
   border-radius: 2px;
 }
 
+.sitemap-connect {
+  margin-top: 2rem;
+}
+
 .sitemap-disclaimer {
   margin: 2rem 0 0;
   color: var(--muted);
