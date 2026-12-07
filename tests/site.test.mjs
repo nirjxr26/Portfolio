@@ -16,7 +16,7 @@ const humans = await readFile(new URL("../dist/humans.txt", import.meta.url), "u
 const rss = await readFile(new URL("../dist/rss.xml", import.meta.url), "utf8")
 const feedJson = JSON.parse(await readFile(new URL("../dist/feed.json", import.meta.url), "utf8"))
 const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"))
-const cssFiles = ["foundations.css", "layout.css", "components/section.css", "components/links.css", "components/rail.css", "components/breadcrumbs.css", "components/connect.css", "components/catalog.css", "components/timeline.css", "pages/home.css", "pages/notes.css", "pages/not-found.css"]
+const cssFiles = ["foundations.css", "layout.css", "components/section.css", "components/links.css", "components/breadcrumbs.css", "components/connect.css", "components/catalog.css", "components/timeline.css", "pages/home.css", "pages/notes.css", "pages/not-found.css"]
 const css = (await Promise.all(cssFiles.map((file) => readFile(new URL(`../src/styles/${file}`, import.meta.url), "utf8")))).join("\n")
 
 test("production pages keep their main landmark and restrictive policy", () => {
@@ -65,7 +65,10 @@ test("SEO metadata and crawler files identify both pages", () => {
   assert.match(notFound, /Page not found/)
   assert.ok(notFound.includes('href="/projects"'))
   assert.doesNotMatch(notFound, /<aside class="rail"/)
-  assert.match(notFound, /class="[^"]*page-shell-single/)
+  assert.doesNotMatch(home, /rail-socials|<aside class="rail"/)
+  assert.doesNotMatch(projects, /rail-socials|<aside class="rail"/)
+  assert.match(notFound, /class="page-shell"/)
+  assert.doesNotMatch(notFound, /page-shell-single/)
   assert.match(notFound, /class="sheet sheet-not-found"/)
 })
 
@@ -88,7 +91,7 @@ test("crawler rules, humans.txt and llms.txt reflect the built site", () => {
   assert.match(humans, /Stack: Astro, TypeScript, CSS/)
 })
 
-test("resume PDF is built and linked from the side rail and home footer", async () => {
+test("resume PDF is built and linked from the Connect section and home footer", async () => {
   await access(new URL("../dist/resume.pdf", import.meta.url))
   assert.ok(home.includes('aria-label="Resume"'))
   assert.ok(home.includes('href="/resume.pdf"'))
@@ -109,7 +112,7 @@ test("unused fonts and university logos are not deployed", async () => {
 
 test("every page uses the index sheet width token", () => {
   assert.match(css, /--sheet-width:\s*828px/)
-  assert.match(css, /grid-template-columns:\s*var\(--rail-width\) minmax\(0, var\(--sheet-width\)\)/)
+  assert.match(css, /\.page-shell\s*{[^}]*grid-template-columns:\s*minmax\(0, var\(--sheet-width\)\)/)
   assert.match(css, /grid-template-columns:\s*minmax\(0, var\(--sheet-width\)\)/)
   assert.match(css, /\.sheet-not-found\s*{[^}]*height:\s*calc\(100dvh - 4rem\)/)
 })

@@ -1,6 +1,5 @@
 ---
 import "../styles/global.css"
-import SideRail from "../components/layout/SideRail.astro"
 import Breadcrumbs from "../components/layout/Breadcrumbs.astro"
 import Connect from "../components/layout/Connect.astro"
 import type { BreadcrumbItem } from "../components/layout/Breadcrumbs.astro"
@@ -12,7 +11,7 @@ interface Props {
   title: string
   description?: string
   name?: string
-  showRail?: boolean
+  showFooter?: boolean
   breadcrumbs?: BreadcrumbItem[]
   stickyFooter?: boolean
   schemaType?: string
@@ -26,7 +25,7 @@ const {
   title,
   description = SITE_DESCRIPTION,
   name = SITE_NAME,
-  showRail = true,
+  showFooter = true,
   breadcrumbs = [{ label: "Home" }],
   stickyFooter = false,
   schemaType = "WebPage",
@@ -36,7 +35,6 @@ const {
   robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
 } = Astro.props
 const year = new Date().getFullYear()
-const isHome = Astro.url.pathname === "/"
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const siteURL = new URL("/", Astro.site).href
 const structuredData = createStructuredData(siteURL, {
@@ -47,7 +45,7 @@ const structuredData = createStructuredData(siteURL, {
   headline,
   datePublished,
   dateModified,
-  breadcrumbs: showRail ? breadcrumbs : undefined,
+  breadcrumbs: showFooter ? breadcrumbs : undefined,
 })
 const structuredDataHashValue = structuredDataHash(structuredData)
 ---
@@ -86,12 +84,11 @@ const structuredDataHashValue = structuredDataHash(structuredData)
     <script type="application/ld+json" is:inline set:html={structuredData} />
   </head>
   <body id="top">
-    <div class:list={["page-shell", !showRail && "page-shell-single"]}>
-      {showRail && <SideRail showHome={!isHome} />}
-      <main class:list={["sheet", !showRail && "sheet-not-found", stickyFooter && "sheet-sticky-footer"]}>
+    <div class="page-shell">
+      <main class:list={["sheet", !showFooter && "sheet-not-found", stickyFooter && "sheet-sticky-footer"]}>
         <slot />
         {
-          showRail && (
+          showFooter && (
             <footer class="footer">
               <Breadcrumbs items={breadcrumbs} />
               <Connect />
