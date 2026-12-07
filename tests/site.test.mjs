@@ -250,7 +250,8 @@ test("Connect section sits below the navigation breadcrumbs with all icons", () 
     assert.doesNotMatch(section, /href="\/rss\.xml"/)
     assert.doesNotMatch(section, /resume\.pdf/)
   }
-  assert.match(css, /\.connect-link \{[^}]*color: var\(--link\);/)
+  assert.match(css, /\.connect-link \{[^}]*color: var\(--muted\);[^}]*text-decoration: underline;/)
+  assert.doesNotMatch(css, /\.connect-link \{[^}]*color: var\(--link\)/)
   assert.doesNotMatch(notFound, /class="connect"/)
 })
 
