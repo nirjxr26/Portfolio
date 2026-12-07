@@ -10,6 +10,7 @@ export async function GET() {
     feed_url: SITE_URL + "/feed.json",
     description: SITE_DESCRIPTION,
     language: "en",
+    favicon: SITE_URL + "/assets/brand/favicon.svg",
     authors: [{ name: SITE_NAME, url: SITE_URL + "/" }],
     items: sorted.map((note) => {
       const url = new URL(noteHref(note) + "/", SITE_URL).href
@@ -19,6 +20,7 @@ export async function GET() {
         title: note.title,
         content_text: note.description,
         summary: note.description,
+        ...(note.category ? { tags: [note.category] } : {}),
         date_published: note.published + "T00:00:00Z",
         date_modified: note.modified + "T00:00:00Z",
         authors: [{ name: SITE_NAME, url: SITE_URL + "/" }],

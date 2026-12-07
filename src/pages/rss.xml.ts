@@ -19,6 +19,9 @@ export async function GET() {
       "      <link>" + escapeXml(url) + "</link>",
       "      <guid isPermaLink=\"true\">" + escapeXml(url) + "</guid>",
       "      <description>" + escapeXml(note.description) + "</description>",
+      ...(note.category
+        ? ["      <category>" + escapeXml(note.category) + "</category>"]
+        : []),
       "      <pubDate>" + pubDate + "</pubDate>",
       "    </item>",
     ].join("\n")
@@ -34,6 +37,7 @@ export async function GET() {
     ...(lastBuild
       ? ["    <lastBuildDate>" + new Date(lastBuild + "T00:00:00Z").toUTCString() + "</lastBuildDate>"]
       : []),
+    "    <generator>nirjar.me prerender</generator>",
     '    <atom:link href="' + escapeXml(SITE_URL + "/rss.xml") + '" rel="self" type="application/rss+xml" />',
     ...items,
     "  </channel>",

@@ -3,6 +3,39 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/security.txt",
+      "destination": "/.well-known/security.txt",
+      "permanent": true
+    },
+    {
+      "source": "/favicon-16x16.svg",
+      "destination": "/assets/brand/favicons/favicon-16x16.svg",
+      "permanent": true
+    },
+    {
+      "source": "/favicon-32x32.svg",
+      "destination": "/assets/brand/favicons/favicon-32x32.svg",
+      "permanent": true
+    },
+    {
+      "source": "/favicon-192x192.svg",
+      "destination": "/assets/brand/favicons/favicon-192x192.svg",
+      "permanent": true
+    },
+    {
+      "source": "/favicon-512x512.svg",
+      "destination": "/assets/brand/favicons/favicon-512x512.svg",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/resume",
+      "destination": "/resume.pdf"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -53,7 +86,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; script-src 'sha256-wQaQUIHo8Flcwxgxpj4VFNm+Ck/dCHJOHEMUj8Jqjgo=' 'sha256-IvIC/LRkh1tDrbaZ3fLkev2/Hk2SnSFTCGsd7KKt+oc=' 'sha256-HJHE8mcoT3Z/ijLoHVR6PTxIbu7SZyK16Zg8afeGThY=' 'sha256-5O/3GFARaFkt5jThmDxANTk3CDG3d6qaBHlmE6Bdsww=' 'sha256-/hUOSxQlAV2Qwk7dXsN5n4sRh0Vot/uoFdLNuMFYv38='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; upgrade-insecure-requests; block-all-mixed-content"
+          "value": "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'sha256-wQaQUIHo8Flcwxgxpj4VFNm+Ck/dCHJOHEMUj8Jqjgo=' 'sha256-IvIC/LRkh1tDrbaZ3fLkev2/Hk2SnSFTCGsd7KKt+oc=' 'sha256-HJHE8mcoT3Z/ijLoHVR6PTxIbu7SZyK16Zg8afeGThY=' 'sha256-5O/3GFARaFkt5jThmDxANTk3CDG3d6qaBHlmE6Bdsww=' 'sha256-/hUOSxQlAV2Qwk7dXsN5n4sRh0Vot/uoFdLNuMFYv38='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; upgrade-insecure-requests; block-all-mixed-content"
         },
         {
           "key": "Cache-Control",
@@ -94,6 +127,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/security.txt",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
         }
       ]
     }

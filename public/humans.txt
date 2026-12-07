@@ -11,6 +11,9 @@ The open-source maintainers and communities behind Astro, Vite, TypeScript, Node
 
 /* SITE */
 Language: English
-Standards: HTML5, CSS3, Open Graph, RFC 9309
+Standards: HTML5, CSS3, JSON-LD, Open Graph, RSS 2.0, RFC 9116, RFC 9309
 Stack: Astro, TypeScript, CSS
 Source: https://github.com/nirjxr26/Portfolio
+Hosting: Vercel
+Security policy: https://nirjar.me/.well-known/security.txt
+RSS feed: https://nirjar.me/rss.xml

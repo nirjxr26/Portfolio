@@ -71,10 +71,52 @@ llms: "${SITE_URL}/llms.txt"
 
 ${asMarkdown(homeHtml).trim()}
 `
-        const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((path) => `  <url><loc>${escapeXml(new URL(path, SITE_URL).href)}</loc></url>`).join("\n")}\n</urlset>\n`
+        // Keep lastmod in sync with src/data/notes.ts `modified` dates.
+        const latestModified = "2026-12-06"
+        const pageSitemapMeta = {
+          "/": { changefreq: "weekly", priority: "1.0" },
+          "/notes/": { changefreq: "weekly", priority: "0.9" },
+          "/projects/": { changefreq: "monthly", priority: "0.9" },
+        }
+        const sitemapEntries = [
+          ...paths.map((path) => ({
+            loc: new URL(path, SITE_URL).href,
+            lastmod: latestModified,
+            ...(pageSitemapMeta[path] ?? { changefreq: "monthly", priority: "0.8" }),
+          })),
+          { loc: SITE_URL + "/feed.json", lastmod: latestModified, changefreq: "weekly", priority: "0.6" },
+          { loc: SITE_URL + "/resume.json", lastmod: latestModified, changefreq: "monthly", priority: "0.6" },
+          { loc: SITE_URL + "/api/status", lastmod: latestModified, changefreq: "hourly", priority: "0.5" },
+          { loc: SITE_URL + "/api/projects", lastmod: latestModified, changefreq: "weekly", priority: "0.6" },
+        ]
+        const sitemapEntry = (entry) =>
+          "  <url>\n" +
+          "    <loc>" + escapeXml(entry.loc) + "</loc>\n" +
+          "    <lastmod>" + entry.lastmod + "</lastmod>\n" +
+          "    <changefreq>" + entry.changefreq + "</changefreq>\n" +
+          "    <priority>" + entry.priority + "</priority>\n" +
+          "  </url>"
+        const sitemap =
+          '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+          sitemapEntries.map(sitemapEntry).join("\n") +
+          "\n</urlset>\n"
 
+        const llmsHeader = [
+          "# Nirjar Goswami",
+          "",
+          "> Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and cybersecurity.",
+          "> Raw structured Markdown view available on site: " + SITE_URL + "/index.md",
+          "",
+          "- Website: " + SITE_URL,
+          "- GitHub: https://github.com/nirjxr26",
+          "- LinkedIn: https://www.linkedin.com/in/nirjxr",
+          "- X (Twitter): https://x.com/nirjxrgoswami",
+          "- Email: nirjargoswami2626@gmail.com",
+          "",
+          "",
+        ].join("\n")
         await Promise.all([
-          writeFile(new URL("llms.txt", dir), contents.join("\n\n---\n\n") + "\n"),
+          writeFile(new URL("llms.txt", dir), llmsHeader + contents.join("\n\n---\n\n") + "\n"),
           writeFile(new URL("index.md", dir), indexMarkdown),
           writeFile(new URL("sitemap.xml", dir), sitemap),
         ])
