@@ -32,3 +32,8 @@
     margin-bottom: 1rem;
   }
 }
+
+.linux-logo {
+  clear: right;
+  width: min(3.4rem, 22%);
+}
