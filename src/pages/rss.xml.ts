@@ -1,17 +1,14 @@
-import { notes, noteHref } from "../data/notes"
+import { latestModified, noteUrl, sortedNotes } from "../lib/notes-feed"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../data/site"
 
 const escapeXml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 
 export async function GET() {
-  const sorted = [...notes].sort((a, b) => b.published.localeCompare(a.published))
-  const lastBuild = sorted
-    .map((note) => note.modified)
-    .sort()
-    .at(-1)
+  const sorted = sortedNotes()
+  const lastBuild = latestModified()
   const items = sorted.map((note) => {
-    const url = new URL(noteHref(note) + "/", SITE_URL).href
+    const url = noteUrl(note)
     const pubDate = new Date(note.published + "T00:00:00Z").toUTCString()
     return [
       "    <item>",

@@ -1,27 +1,40 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import TreeList from "../components/ui/TreeList.astro"
+import type { TreeLine } from "../lib/tree"
 import { noteHref, notes } from "../data/notes"
+import { SOCIAL_LINKS } from "../data/site"
 import "../styles/pages/sitemap.css"
 
-interface TreeLine {
-  prefix: string
-  label: string
-  href?: string
-  suffix?: { href: string; text: string }
-}
-
 const tree: TreeLine[] = [
-  { prefix: "", label: "nirjar.me/", href: "/" },
-  { prefix: "\u251c\u2500 ", label: "index.md/", suffix: { href: "/index.md", text: "[ Agent view ]" } },
-  { prefix: "\u251c\u2500 ", label: "projects/", href: "/projects/" },
-  { prefix: "\u251c\u2500 ", label: "notes/", href: "/notes/" },
+  { prefix: "", label: "nirjar.me/", href: "/", strong: true },
+  { prefix: "\u251c\u2500 ", label: "index.md/", strong: true, suffix: { href: "/index.md", text: "[ Agent view ]" } },
+  { prefix: "\u251c\u2500 ", label: "projects/", href: "/projects/", strong: true },
+  { prefix: "\u251c\u2500 ", label: "notes/", href: "/notes/", strong: true },
   ...notes.map((note, index) => ({
     prefix: "\u2502  " + (index === notes.length - 1 ? "\u2514\u2500 " : "\u251c\u2500 "),
     label: note.slug + "/",
     href: noteHref(note) + "/",
   })),
-  { prefix: "\u251c\u2500 ", label: "resume/", href: "/resume/" },
-  { prefix: "\u2514\u2500 ", label: "sitemap/", href: "/sitemap/" },
+  { prefix: "\u251c\u2500 ", label: "resume/", href: "/resume/", strong: true },
+  { prefix: "\u2514\u2500 ", label: "sitemap/", href: "/sitemap/", strong: true },
+]
+
+const connectHrefs = [
+  SOCIAL_LINKS.github,
+  SOCIAL_LINKS.linkedin,
+  SOCIAL_LINKS.x,
+  SOCIAL_LINKS.instagram,
+  SOCIAL_LINKS.email,
+]
+
+const connectTree: TreeLine[] = [
+  { prefix: "", label: "connect/", strong: true },
+  ...connectHrefs.map((href, index) => ({
+    prefix: index === connectHrefs.length - 1 ? "\u2514\u2500 " : "\u251c\u2500 ",
+    label: href.replace(/^https?:\/\//, "").replace(/^www\./, ""),
+    href,
+  })),
 ]
 ---
 
@@ -38,5 +51,10 @@ const tree: TreeLine[] = [
     An index of all public pages and external links available on this website, in one
     place.
   </p>
-  <pre class="sitemap-tree" aria-label="Site map tree">{tree.map((line) => (<span>{line.prefix}{line.href ? (<a class="sitemap-link" href={line.href}>{line.label}</a>) : (line.label)}{line.suffix && (<> <a class="text-link" href={line.suffix.href}>{line.suffix.text}</a></>)}{"\n"}</span>))}</pre>
+  <div class="sitemap-panel">
+    <TreeList lines={tree} label="Site map tree" />
+  </div>
+  <div class="sitemap-panel sitemap-connect-panel">
+    <TreeList lines={connectTree} label="Connect tree" />
+  </div>
 </BaseLayout>

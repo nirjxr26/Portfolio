@@ -1,7 +1,19 @@
 import { readFile, writeFile } from "node:fs/promises"
+import siteData from "../../src/data/site.json" with { type: "json" }
 import { convert } from "html-to-text"
 
-export const SITE_URL = "https://nirjar.me"
+export const SITE_URL = siteData.url
+
+const HOME_DESCRIPTION =
+  "Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and cybersecurity."
+const CONTACT_LINES = [
+  "- Website: " + SITE_URL,
+  "- GitHub: " + siteData.socials.github,
+  "- LinkedIn: " + siteData.socials.linkedin,
+  "- X (Twitter): " + siteData.socials.x,
+  "- Email: " + siteData.socials.email.replace(/^mailto:/, ""),
+  "- RSS feed: " + SITE_URL + "/rss.xml",
+]
 
 const projectRoot = new URL("../../", import.meta.url)
 const textSelectors = [
@@ -64,7 +76,7 @@ export function siteTextIntegration() {
         const homeHtml = await readFile(new URL("index.html", dir), "utf8")
         const indexMarkdown = `---
 title: "Nirjar Goswami"
-description: "Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and cybersecurity."
+description: "${HOME_DESCRIPTION}"
 canonical: "${SITE_URL}/"
 llms: "${SITE_URL}/llms.txt"
 rss: "${SITE_URL}/rss.xml"
@@ -107,15 +119,10 @@ ${asMarkdown(homeHtml).trim()}
         const llmsHeader = [
           "# Nirjar Goswami",
           "",
-          "> Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and cybersecurity.",
+          "> " + HOME_DESCRIPTION,
           "> Raw structured Markdown view available on site: " + SITE_URL + "/index.md",
           "",
-          "- Website: " + SITE_URL,
-          "- GitHub: https://github.com/nirjxr26",
-          "- LinkedIn: https://www.linkedin.com/in/nirjxr",
-          "- X (Twitter): https://x.com/nirjxr",
-          "- Email: nirjargoswami2626@gmail.com",
-          "- RSS feed: " + SITE_URL + "/rss.xml",
+          ...CONTACT_LINES,
           "",
           "",
         ].join("\n")

@@ -21,7 +21,7 @@
   grid-template-columns: 14px minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-entry);
 }
 
 .timeline-item:last-child {
@@ -33,7 +33,7 @@
   height: 10px;
   margin: 8px 0 0 1.5px;
   border-radius: 50%;
-  background: #c7c7cb;
+  background: var(--dot);
 }
 
 .section .timeline-copy {
@@ -42,7 +42,7 @@
 
 .timeline-meta {
   display: block;
-  margin-top: 0.35rem;
+  margin-top: var(--space-tight);
   color: var(--muted);
   font-size: 0.8125rem;
   letter-spacing: 0.04em;

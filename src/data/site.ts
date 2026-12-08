@@ -1,11 +1,6 @@
-export const SITE_URL = "https://nirjar.me"
-export const SITE_NAME = "Nirjar Goswami"
-export const SITE_DESCRIPTION = "Nirjar Goswami — cloud, security, and systems engineering."
+import siteData from "./site.json"
 
-export const SOCIAL_LINKS = {
-  email: "mailto:nirjargoswami2626@gmail.com",
-  x: "https://x.com/nirjxr",
-  github: "https://github.com/nirjxr26",
-  linkedin: "https://www.linkedin.com/in/nirjxr",
-  resume: "/resume.pdf",
-} as const
+export const SITE_URL = siteData.url
+export const SITE_NAME = siteData.name
+export const SITE_DESCRIPTION = siteData.description
+export const SOCIAL_LINKS = siteData.socials

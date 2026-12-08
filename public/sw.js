@@ -10,11 +10,14 @@ const PRECACHE_ASSETS = [
 self.addEventListener("install", (event) => {
   self.skipWaiting()
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_ASSETS).catch(() => {
+    (async () => {
+      const cache = await caches.open(CACHE_NAME)
+      try {
+        await cache.addAll(PRECACHE_ASSETS)
+      } catch {
         // Tolerant to individual route failure during pre-caching
-      })
-    }),
+      }
+    })(),
   )
 })
 
@@ -50,17 +53,18 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/assets/")
   ) {
     event.respondWith(
-      caches.match(request).then((cached) => {
+      (async () => {
+        const cached = await caches.match(request)
         if (cached) return cached
-        return fetch(request).then((networkResponse) => {
-          const noStore = (networkResponse?.headers.get("cache-control") || "").includes("no-store")
-          if (networkResponse?.status === 200 && networkResponse.type === "basic" && !noStore) {
-            const clone = networkResponse.clone()
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone))
-          }
-          return networkResponse
-        })
-      }),
+        const networkResponse = await fetch(request)
+        const noStore = (networkResponse?.headers.get("cache-control") || "").includes("no-store")
+        if (networkResponse?.status === 200 && networkResponse.type === "basic" && !noStore) {
+          const clone = networkResponse.clone()
+          const cache = await caches.open(CACHE_NAME)
+          await cache.put(request, clone)
+        }
+        return networkResponse
+      })(),
     )
     return
   }
@@ -68,8 +72,9 @@ self.addEventListener("fetch", (event) => {
   // HTML navigation & articles: Stale-While-Revalidate with offline fallback
   if (request.mode === "navigate" || request.headers.get("accept")?.includes("text/html")) {
     event.respondWith(
-      fetch(request)
-        .then((networkResponse) => {
+      (async () => {
+        try {
+          const networkResponse = await fetch(request)
           const contentType = networkResponse?.headers.get("content-type") || ""
           const noStore = (networkResponse?.headers.get("cache-control") || "").includes("no-store")
           if (
@@ -79,28 +84,34 @@ self.addEventListener("fetch", (event) => {
             !noStore
           ) {
             const clone = networkResponse.clone()
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone))
+            const cache = await caches.open(CACHE_NAME)
+            await cache.put(request, clone)
           }
           return networkResponse
-        })
-        .catch(() => {
-          return caches.match(request).then((cached) => cached || caches.match("/"))
-        }),
+        } catch {
+          const cached = await caches.match(request)
+          return cached || caches.match("/")
+        }
+      })(),
     )
     return
   }
 
   // Generic assets: Network first, fallback to cache
   event.respondWith(
-    fetch(request)
-      .then((networkResponse) => {
+    (async () => {
+      try {
+        const networkResponse = await fetch(request)
         const noStore = (networkResponse?.headers.get("cache-control") || "").includes("no-store")
         if (networkResponse?.status === 200 && networkResponse.type === "basic" && !noStore) {
           const clone = networkResponse.clone()
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone))
+          const cache = await caches.open(CACHE_NAME)
+          await cache.put(request, clone)
         }
         return networkResponse
-      })
-      .catch(() => caches.match(request)),
+      } catch {
+        return caches.match(request)
+      }
+    })(),
   )
 })

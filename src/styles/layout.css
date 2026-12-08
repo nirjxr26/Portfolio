@@ -1,9 +1,9 @@
 .page-shell {
   display: grid;
-  grid-template-columns: minmax(0, var(--sheet-width));
-  justify-content: center;
-  width: min(100% - 2rem, var(--sheet-width));
-  margin: 2rem auto;
+  grid-template-columns: var(--rail-width) minmax(0, var(--sheet-width));
+  width: min(100% - 2rem, calc(var(--rail-width) + var(--sheet-width)));
+  margin: 0 auto;
+  padding-bottom: 2rem;
   align-items: start;
 }
 
@@ -14,6 +14,7 @@
   min-height: calc(100dvh - 4rem);
   background: var(--paper);
   padding: var(--sheet-pad);
+  padding-bottom: var(--sheet-pad);
   border-radius: var(--sheet-radius);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
 }
@@ -36,20 +37,27 @@
 }
 
 .lead {
-  margin: 1.25rem 0 0;
+  margin: var(--space-block) 0 0;
   color: var(--ink);
   font-size: inherit;
   text-align: justify;
 }
 
+.lead,
+.section p,
+.timeline-copy {
+  font-family: var(--font-sans);
+  font-size: calc(1em - 1px);
+}
+
 .footer {
-  margin-top: 2.75rem;
+  margin-top: var(--space-section);
   color: var(--muted);
   font-size: 0.8125rem;
 }
 
 .footer-bar {
-  padding-top: 1.25rem;
+  padding-top: var(--space-block);
   border-top: 1px solid var(--hairline);
   text-align: center;
 }
@@ -74,8 +82,8 @@
 
   .sheet {
     width: 100%;
-    min-height: 100dvh;
-    padding: 1.5rem 1rem 2rem;
+    min-height: calc(100dvh - 5.125rem);
+    padding: var(--sheet-pad);
     border-radius: var(--sheet-radius);
   }
 }

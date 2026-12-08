@@ -23,7 +23,7 @@
 
 @media (max-width: 800px) {
   .sheet-not-found {
-    height: 100dvh;
+    height: calc(100dvh - 2rem);
     min-height: 0;
   }
 }

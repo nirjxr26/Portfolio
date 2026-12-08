@@ -1,0 +1,13 @@
+---
+import type { TreeLine } from "../../lib/tree"
+
+interface Props {
+  lines: TreeLine[]
+  label: string
+  className?: string
+}
+
+const { lines, label, className } = Astro.props
+---
+
+<pre class:list={["tree-list", className]} aria-label={label}>{lines.map((line) => (<span class={line.strong ? "tree-strong" : "tree-medium"}><span class="tree-branch">{line.prefix}</span>{line.href ? (<a class="sitemap-link" href={line.href} {...(line.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{line.label}</a>) : (line.label)}{line.suffix && (<> <a class="text-link" href={line.suffix.href}>{line.suffix.text}</a></>)}{"\n"}</span>))}</pre>
