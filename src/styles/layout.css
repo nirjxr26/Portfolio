@@ -45,7 +45,8 @@
 
 .lead,
 .section p,
-.timeline-copy {
+.timeline-copy,
+.compare-table {
   font-family: var(--font-sans);
   font-size: calc(1em - 1px);
 }

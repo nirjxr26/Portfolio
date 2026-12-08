@@ -418,7 +418,7 @@ test("footer bar ends at Site Map with no connect links row", () => {
   assert.doesNotMatch(css, /\.footer-links/)
   assert.match(
     css,
-    /\.lead,\s*\.section p,\s*\.timeline-copy \{[^}]*font-family: var\(--font-sans\);[^}]*font-size: calc\(1em - 1px\);/,
+    /\.lead,\s*\.section p,\s*\.timeline-copy,\s*\.compare-table \{[^}]*font-family: var\(--font-sans\);[^}]*font-size: calc\(1em - 1px\);/,
   )
   assert.match(css, /\.rail-home \{[^}]*display: block/)
   assert.match(css, /@media \(max-width: 800px\) \{[\s\S]*?width: 1\.125rem/)

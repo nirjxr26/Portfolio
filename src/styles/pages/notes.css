@@ -98,13 +98,12 @@
   border-collapse: collapse;
   width: 100%;
   min-width: 30rem;
-  font-size: calc(1em - 1px);
-  line-height: 1.4;
 }
 
 .compare-table th,
 .compare-table td {
   padding: 0.6rem 0.8rem;
+  font-size: inherit;
   text-align: center;
   vertical-align: top;
   border-bottom: 1px solid var(--hairline);
