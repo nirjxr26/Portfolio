@@ -694,8 +694,9 @@ test("built css guards against horizontal overflow", () => {
   assert.match(css, /\.tree-list \{[^}]*overflow-x: auto;/)
   assert.match(css, /\.experience-logo \{[^}]*width: min\([^)]*\);/)
   assert.doesNotMatch(css, /100vw/)
-  assert.match(css, /\.linux-logo \{[^}]*clear: right;/)
-  assert.ok(home.includes('src="/assets/images/logos/mixed-photo.webp"'))
+  assert.doesNotMatch(css, /\.linux-logo/)
+  assert.ok(home.includes('height="842"'))
+  assert.doesNotMatch(home, /mixed-photo/)
 })
 
 test("dist stays within size budgets", async () => {
