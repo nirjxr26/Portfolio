@@ -1,11 +1,7 @@
 // Service Worker for nirjar.me - Offline Reading & Performance
-const CACHE_NAME = "nirjar-portfolio-v3"
+const CACHE_NAME = "nirjar-portfolio-v4"
 
-const PRECACHE_ASSETS = [
-  "/",
-  "/site.webmanifest",
-  "/assets/brand/favicon.svg",
-]
+const PRECACHE_ASSETS = ["/", "/site.webmanifest", "/assets/brand/favicon.svg"]
 
 self.addEventListener("install", (event) => {
   self.skipWaiting()
@@ -25,13 +21,11 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     Promise.all([
       self.clients.claim(),
-      caches.keys().then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key)),
+      caches
+        .keys()
+        .then((keys) =>
+          Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))),
         ),
-      ),
     ]),
   )
 })
@@ -46,12 +40,10 @@ self.addEventListener("fetch", (event) => {
   // Skip external analytics, edge APIs, and non-same-origin calls
   if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return
 
-  // Cache-First for static hashed assets, fonts, and images
-  if (
-    url.pathname.startsWith("/_assets/") ||
-    url.pathname.startsWith("/fonts/") ||
-    url.pathname.startsWith("/assets/")
-  ) {
+  // Cache-first only for hashed bundles and versioned fonts.
+  // Images under /assets/ fall through to the network-first branch
+  // below so updated images are never served stale from this cache.
+  if (url.pathname.startsWith("/_astro/") || url.pathname.startsWith("/fonts/")) {
     event.respondWith(
       (async () => {
         const cached = await caches.match(request)

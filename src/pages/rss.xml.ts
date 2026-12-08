@@ -14,11 +14,9 @@ export async function GET() {
       "    <item>",
       "      <title>" + escapeXml(note.title) + "</title>",
       "      <link>" + escapeXml(url) + "</link>",
-      "      <guid isPermaLink=\"true\">" + escapeXml(url) + "</guid>",
+      '      <guid isPermaLink="true">' + escapeXml(url) + "</guid>",
       "      <description>" + escapeXml(note.description) + "</description>",
-      ...(note.category
-        ? ["      <category>" + escapeXml(note.category) + "</category>"]
-        : []),
+      ...(note.category ? ["      <category>" + escapeXml(note.category) + "</category>"] : []),
       "      <pubDate>" + pubDate + "</pubDate>",
       "    </item>",
     ].join("\n")
@@ -32,10 +30,16 @@ export async function GET() {
     "    <description>" + escapeXml(SITE_DESCRIPTION) + "</description>",
     "    <language>en</language>",
     ...(lastBuild
-      ? ["    <lastBuildDate>" + new Date(lastBuild + "T00:00:00Z").toUTCString() + "</lastBuildDate>"]
+      ? [
+          "    <lastBuildDate>" +
+            new Date(lastBuild + "T00:00:00Z").toUTCString() +
+            "</lastBuildDate>",
+        ]
       : []),
     "    <generator>nirjar.me prerender</generator>",
-    '    <atom:link href="' + escapeXml(SITE_URL + "/rss.xml") + '" rel="self" type="application/rss+xml" />',
+    '    <atom:link href="' +
+      escapeXml(SITE_URL + "/rss.xml") +
+      '" rel="self" type="application/rss+xml" />',
     ...items,
     "  </channel>",
     "</rss>",

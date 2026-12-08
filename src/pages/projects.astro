@@ -1,24 +1,20 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import TextLink from "../components/ui/TextLink.astro";
-import { projects } from "../data/projects";
-import "../styles/components/catalog.css";
+import BaseLayout from "../layouts/BaseLayout.astro"
+import TextLink from "../components/ui/TextLink.astro"
+import { projects } from "../data/projects"
+import "../styles/components/catalog.css"
 ---
 
 <BaseLayout
   title="Projects | Nirjar Goswami"
   description="Personal projects, made to understand a tool or a technique that I wanted to learn, by building a working version of it."
   schemaType="CollectionPage"
-  breadcrumbs={[
-    { label: "Home", href: "/" },
-    { label: "Projects" },
-  ]}
+  breadcrumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]}
 >
   <h1 class="page-title">Projects</h1>
   <p class="lead">
-    Most of the projects mentioned below are personal projects, made to
-    understand a tool or a technique that I wanted to learn, by building a
-    working version of it.
+    Most of the projects mentioned below are personal projects, made to understand a tool or a
+    technique that I wanted to learn, by building a working version of it.
   </p>
   <section class="section" aria-label="Other projects">
     <div class="entry-list">
@@ -27,11 +23,7 @@ import "../styles/components/catalog.css";
           <div>
             <h2 class="entry-title">{project.title}</h2>
             <p>{project.description}</p>
-            <TextLink
-              href={project.href}
-              label={`View source code: ${project.title}`}
-              external
-            >
+            <TextLink href={project.href} label={`View source code: ${project.title}`} external>
               View source code
             </TextLink>
           </div>

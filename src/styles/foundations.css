@@ -1,6 +1,9 @@
 @font-face {
   font-family: "Stilu";
-  src: local("Stilu"), local("Stilu-Regular"), url("/fonts/Stilu-Regular.woff2") format("woff2"), url("/fonts/Stilu-Regular.otf") format("opentype");
+  src:
+    local("Stilu"),
+    local("Stilu-Regular"),
+    url("/fonts/Stilu-Regular.woff2?v=1") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +11,7 @@
 
 @font-face {
   font-family: "TX-02 Data";
-  src: url("/fonts/tx02-data-regular.woff2") format("woff2");
+  src: url("/fonts/tx02-data-regular.woff2?v=1") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -16,7 +19,7 @@
 
 @font-face {
   font-family: "TX-02 Data";
-  src: url("/fonts/tx02-data-bold.woff2") format("woff2");
+  src: url("/fonts/tx02-data-bold.woff2?v=1") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -27,7 +30,7 @@
   --page: #484848;
   --paper: #ffffff;
   --ink: #1d1d1f;
-  --rail-ink: #D0D2D4;
+  --rail-ink: #d0d2d4;
   --muted: #5f6368;
   --hairline: #d8d8dc;
   --accent: #d97706;
@@ -89,7 +92,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {

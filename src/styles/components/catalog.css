@@ -3,7 +3,7 @@
   gap: 0;
 }
 
-.entry-item+.entry-item {
+.entry-item + .entry-item {
   padding-top: var(--space-entry);
   border-top: 1px solid var(--ink-12);
 }

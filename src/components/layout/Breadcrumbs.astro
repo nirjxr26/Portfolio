@@ -17,27 +17,27 @@ const { items } = Astro.props
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <span class="breadcrumbs-label">Navigation</span>
   <div class="breadcrumbs-trail">
-    <span class="breadcrumb-prefix" aria-hidden="true">~ /</span>
+    <span class="breadcrumb-prefix" aria-hidden="true">
+      ~ /
+    </span>
     <ol>
-      {
-        items.map((item, index) => {
-          const isLast = index === items.length - 1
-          return (
-            <li>
-              {index > 0 && (
-                <span class="breadcrumb-sep" aria-hidden="true">
-                  /
-                </span>
-              )}
-              {item.href && !isLast ? (
-                <TextLink href={item.href}>{item.label}</TextLink>
-              ) : (
-                <span aria-current={isLast ? "page" : undefined}>{item.label}</span>
-              )}
-            </li>
-          )
-        })
-      }
+      {items.map((item, index) => {
+        const isLast = index === items.length - 1
+        return (
+          <li>
+            {index > 0 && (
+              <span class="breadcrumb-sep" aria-hidden="true">
+                /
+              </span>
+            )}
+            {item.href && !isLast ? (
+              <TextLink href={item.href}>{item.label}</TextLink>
+            ) : (
+              <span aria-current={isLast ? "page" : undefined}>{item.label}</span>
+            )}
+          </li>
+        )
+      })}
     </ol>
   </div>
 </nav>

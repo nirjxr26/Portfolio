@@ -20,11 +20,12 @@ const textSelectors = [
   { selector: "a", options: { baseUrl: SITE_URL } },
   { selector: "img", format: "skip" },
 ]
-const asSiteText = (html) => convert(html, {
-  baseElements: { selectors: ["main"], returnDomByDefault: false },
-  selectors: textSelectors,
-  wordwrap: false,
-})
+export const asSiteText = (html) =>
+  convert(html, {
+    baseElements: { selectors: ["main"], returnDomByDefault: false },
+    selectors: textSelectors,
+    wordwrap: false,
+  })
 const markdownLink = (elem, walk, builder) => {
   const href = elem.attribs?.href ?? ""
   const url = href.startsWith("/") ? `${SITE_URL}${href}` : href
@@ -38,41 +39,49 @@ const markdownHeading = (level) => (elem, walk, builder) => {
   walk(elem.children, builder)
   builder.closeBlock({ trailingLineBreaks: 1 })
 }
-const asMarkdown = (html) => convert(html, {
-  baseElements: { selectors: ["main"], returnDomByDefault: false },
-  formatters: {
-    markdownLink,
-    markdownH1: markdownHeading(1),
-    markdownH2: markdownHeading(2),
-  },
-  selectors: [
-    { selector: "a", format: "markdownLink" },
-    { selector: "img", format: "skip" },
-    { selector: "h1", format: "markdownH1" },
-    { selector: "h2", format: "markdownH2" },
-  ],
-  wordwrap: false,
-})
-  .replace(/\[ +/g, "[")
-  .replace(/ +\](?=\()/g, "]")
-  .replace(/ +([.,])/g, "$1")
-const escapeXml = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+export const asMarkdown = (html) =>
+  convert(html, {
+    baseElements: { selectors: ["main"], returnDomByDefault: false },
+    formatters: {
+      markdownLink,
+      markdownH1: markdownHeading(1),
+      markdownH2: markdownHeading(2),
+    },
+    selectors: [
+      { selector: "a", format: "markdownLink" },
+      { selector: "img", format: "skip" },
+      { selector: "h1", format: "markdownH1" },
+      { selector: "h2", format: "markdownH2" },
+    ],
+    wordwrap: false,
+  })
+    .replace(/\[ +/g, "[")
+    .replace(/ +\](?=\()/g, "]")
+    .replace(/ +([.,])/g, "$1")
+export const escapeXml = (value) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 
 export function siteTextIntegration() {
   return {
     name: "site-text",
     hooks: {
       "astro:build:done": async ({ dir, pages }) => {
-        const paths = [...new Set(pages.map(({ pathname }) => pathname.startsWith("/") ? pathname : `/${pathname}`))]
+        const paths = [
+          ...new Set(
+            pages.map(({ pathname }) => (pathname.startsWith("/") ? pathname : `/${pathname}`)),
+          ),
+        ]
           .filter((path) => !/\.(html|md|txt|xml)$/.test(path) || path === "/404.html")
           .filter((path) => path !== "/404" && path !== "/404/" && path !== "/404.html")
           .filter((path) => !path.endsWith("/404"))
           .map((path) => (path.endsWith("/") ? path : `${path}/`))
           .sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b)))
-        const pageFiles = paths.map((path) => path === "/" ? "index.html" : `${path.slice(1)}index.html`)
-        const contents = await Promise.all(pageFiles.map(async (page) =>
-          asSiteText(await readFile(new URL(page, dir), "utf8")),
-        ))
+        const pageFiles = paths.map((path) =>
+          path === "/" ? "index.html" : `${path.slice(1)}index.html`,
+        )
+        const contents = await Promise.all(
+          pageFiles.map(async (page) => asSiteText(await readFile(new URL(page, dir), "utf8"))),
+        )
         const homeHtml = await readFile(new URL("index.html", dir), "utf8")
         const indexMarkdown = `---
 title: "Nirjar Goswami"
@@ -98,18 +107,51 @@ ${asMarkdown(homeHtml).trim()}
             lastmod: latestModified,
             ...(pageSitemapMeta[path] ?? { changefreq: "monthly", priority: "0.8" }),
           })),
-          { loc: SITE_URL + "/feed.json", lastmod: latestModified, changefreq: "weekly", priority: "0.6" },
-          { loc: SITE_URL + "/rss.xml", lastmod: latestModified, changefreq: "weekly", priority: "0.6" },
-          { loc: SITE_URL + "/resume.json", lastmod: latestModified, changefreq: "monthly", priority: "0.6" },
-          { loc: SITE_URL + "/api/status", lastmod: latestModified, changefreq: "hourly", priority: "0.5" },
-          { loc: SITE_URL + "/api/projects", lastmod: latestModified, changefreq: "weekly", priority: "0.6" },
+          {
+            loc: SITE_URL + "/feed.json",
+            lastmod: latestModified,
+            changefreq: "weekly",
+            priority: "0.6",
+          },
+          {
+            loc: SITE_URL + "/rss.xml",
+            lastmod: latestModified,
+            changefreq: "weekly",
+            priority: "0.6",
+          },
+          {
+            loc: SITE_URL + "/resume.json",
+            lastmod: latestModified,
+            changefreq: "monthly",
+            priority: "0.6",
+          },
+          {
+            loc: SITE_URL + "/api/status",
+            lastmod: latestModified,
+            changefreq: "hourly",
+            priority: "0.5",
+          },
+          {
+            loc: SITE_URL + "/api/projects",
+            lastmod: latestModified,
+            changefreq: "weekly",
+            priority: "0.6",
+          },
         ]
         const sitemapEntry = (entry) =>
           "  <url>\n" +
-          "    <loc>" + escapeXml(entry.loc) + "</loc>\n" +
-          "    <lastmod>" + entry.lastmod + "</lastmod>\n" +
-          "    <changefreq>" + entry.changefreq + "</changefreq>\n" +
-          "    <priority>" + entry.priority + "</priority>\n" +
+          "    <loc>" +
+          escapeXml(entry.loc) +
+          "</loc>\n" +
+          "    <lastmod>" +
+          entry.lastmod +
+          "</lastmod>\n" +
+          "    <changefreq>" +
+          entry.changefreq +
+          "</changefreq>\n" +
+          "    <priority>" +
+          entry.priority +
+          "</priority>\n" +
           "  </url>"
         const sitemap =
           '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -147,7 +189,10 @@ export function siteTextDevPlugin() {
           if (request.method !== "GET" && request.method !== "HEAD") return next()
           try {
             const contents = await readFile(new URL(`dist/${file}`, projectRoot), "utf8")
-            response.setHeader("Content-Type", path.endsWith(".md") ? "text/markdown; charset=utf-8" : "text/plain; charset=utf-8")
+            response.setHeader(
+              "Content-Type",
+              path.endsWith(".md") ? "text/markdown; charset=utf-8" : "text/plain; charset=utf-8",
+            )
             response.end(request.method === "HEAD" ? undefined : contents)
           } catch (error) {
             next(error)

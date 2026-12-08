@@ -1,10 +1,10 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import EducationTimeline from "../components/home/EducationTimeline.astro";
-import Section from "../components/ui/Section.astro";
-import TextLink from "../components/ui/TextLink.astro";
-import { education } from "../data/education";
-import "../styles/pages/home.css";
+import BaseLayout from "../layouts/BaseLayout.astro"
+import EducationTimeline from "../components/home/EducationTimeline.astro"
+import Section from "../components/ui/Section.astro"
+import TextLink from "../components/ui/TextLink.astro"
+import { education } from "../data/education"
+import "../styles/pages/home.css"
 ---
 
 <BaseLayout
@@ -14,9 +14,9 @@ import "../styles/pages/home.css";
 >
   <h1 class="page-title">Nirjar Goswami</h1>
   <p class="lead">
-    Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and
-    cybersecurity. My interests are fairly broad: learning how these areas fit
-    together rather than specializing in one of them.
+    Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and cybersecurity. My
+    interests are fairly broad: learning how these areas fit together rather than specializing in
+    one of them.
   </p>
 
   <Section title="What I Work With">
@@ -31,11 +31,10 @@ import "../styles/pages/home.css";
         decoding="async"
       />
       <p>
-        I've worked with DevOps tools such as Docker, Kubernetes, Terraform,
-        Argo CD, Jenkins, GitHub Actions, Ansible and Helm. I've used
-        Prometheus, Grafana, Datadog and OpenTelemetry for monitoring, the ELK
-        Stack and Loki for logging, and Cosign, Trivy and Renovate for supply
-        chain security. I've also worked with MLOps, using{" "}
+        I've worked with DevOps tools such as Docker, Kubernetes, Terraform, Argo CD, Jenkins,
+        GitHub Actions, Ansible and Helm. I've used Prometheus, Grafana, Datadog and OpenTelemetry
+        for monitoring, the ELK Stack and Loki for logging, and Cosign, Trivy and Renovate for
+        supply chain security. I've also worked with MLOps, using{" "}
         <TextLink href="https://mlflow.org" external>
           MLflow
         </TextLink>{" "}
@@ -46,10 +45,9 @@ import "../styles/pages/home.css";
         <TextLink href="https://skillbuilder.aws/" external>
           AWS Skill Builder
         </TextLink>
-        . I've worked with AWS services such as EC2, S3, RDS, Lambda,
-        CloudFront, CloudTrail, ECS and EKS through labs, Cloud Quest and
-        SimuLearn, and have integrated some of them into my own projects. I also
-        earned the{" "}
+        . I've worked with AWS services such as EC2, S3, RDS, Lambda, CloudFront, CloudTrail, ECS
+        and EKS through labs, Cloud Quest and SimuLearn, and have integrated some of them into my
+        own projects. I also earned the{" "}
         <TextLink
           href="https://www.credly.com/badges/da431b74-61bf-487c-a622-1a707b65a80e/public_url"
           external
@@ -59,10 +57,9 @@ import "../styles/pages/home.css";
         badge.
       </p>
       <p>
-        I'm just getting started with cybersecurity and have worked across
-        reconnaissance, enumeration, VAPT, risk assessment and reporting, and
-        mainly cybersecurity laws, regulations and compliance. I'm currently
-        more interested in reverse engineering using{" "}
+        I'm just getting started with cybersecurity and have worked across reconnaissance,
+        enumeration, VAPT, risk assessment and reporting, and mainly cybersecurity laws, regulations
+        and compliance. I'm currently more interested in reverse engineering using{" "}
         <TextLink href="https://ghidra-sre.org/" external>
           Ghidra
         </TextLink>
@@ -77,33 +74,27 @@ import "../styles/pages/home.css";
         for dynamic analysis of Windows binaries.
       </p>
       <p>
-        Given the areas I work in, I've become more comfortable with Linux, and
-        I'm familiar with the terminal, shell scripting, networking and managing
-        such environments.
+        Given the areas I work in, I've become more comfortable with Linux, and I'm familiar with
+        the terminal, shell scripting, networking and managing such environments.
       </p>
     </div>
   </Section>
 
   <Section title="Selected Projects">
+    <p>These are the two projects I put the most effort into and spent most of my time on.</p>
     <p>
-      These are the two projects I put the most effort into and spent most of my
-      time on.
+      <TextLink href="/projects#bastion">Bastion</TextLink> was specifically made because I wanted
+      to understand how an IAM system works. It is a self-hosted identity &amp; access platform with
+      auth, policy enforcement, MFA, session control and audit logging, backed by an MLOps pipeline
+      for real-time threat detection and automated model retraining, alongside a complete DevSecOps
+      pipeline.
     </p>
     <p>
-      <TextLink href="/projects#bastion">Bastion</TextLink> was specifically
-      made because I wanted to understand how an IAM system works. It is a
-      self-hosted identity &amp; access platform with auth, policy enforcement,
-      MFA, session control and audit logging, backed by an MLOps pipeline for
-      real-time threat detection and automated model retraining, alongside a
-      complete DevSecOps pipeline.
-    </p>
-    <p>
-      <TextLink href="/projects#trace">Trace</TextLink> is a local-first TUI
-      forensic tool for data imaging and retrieval, currently in development,
-      and also my master's project. Evidence is only as useful as the record of
-      who handled it, when, where and why. In our research we did not find a
-      tool that keeps that record in one place with a tamper-evident audit
-      trail, and that is the gap we want to fill.
+      <TextLink href="/projects#trace">Trace</TextLink> is a local-first TUI forensic tool for data
+      imaging and retrieval, currently in development, and also my master's project. Evidence is
+      only as useful as the record of who handled it, when, where and why. In our research we did
+      not find a tool that keeps that record in one place with a tamper-evident audit trail, and
+      that is the gap we want to fill.
     </p>
     <p>
       I've worked on several more projects. You can find more of my work on{" "}
@@ -116,13 +107,11 @@ import "../styles/pages/home.css";
 
   <Section title="Programming Languages" split>
     <p>
-      I am learning Rust at the moment and am about halfway through it; recent
-      work such as{" "}
+      I am learning Rust at the moment and am about halfway through it; recent work such as{" "}
       <TextLink href="https://github.com/nirjxr26/parapet" external>
         Parapet
       </TextLink>{" "}
-      is built around it. I taught myself Go and used it for my other projects
-      such as{" "}
+      is built around it. I taught myself Go and used it for my other projects such as{" "}
       <TextLink href="https://github.com/nirjxr26/Kost" external>
         Kost
       </TextLink>{" "}
@@ -133,14 +122,14 @@ import "../styles/pages/home.css";
       .
     </p>
     <p>
-      At university I learnt Python for automation &amp; scripting, and I used
-      it in <TextLink href="/projects#bastion">Bastion</TextLink>, where a
-      FastAPI service scores every login with an Isolation Forest model, and
-      MLflow tracks the daily retraining on recent audit logs.
+      At university I learnt Python for automation &amp; scripting, and I used it in{" "}
+      <TextLink href="/projects#bastion">Bastion</TextLink>, where a FastAPI service scores every
+      login with an Isolation Forest model, and MLflow tracks the daily retraining on recent audit
+      logs.
     </p>
     <p>
-      I also learnt Bash for scripting, and C, C++, PHP, Java &amp; C# were part
-      of the bachelor syllabus, so I have hands-on experience with all of them.
+      I also learnt Bash for scripting, and C, C++, PHP, Java &amp; C# were part of the bachelor
+      syllabus, so I have hands-on experience with all of them.
     </p>
     <img
       slot="aside"
@@ -164,21 +153,21 @@ import "../styles/pages/home.css";
       <TextLink href="https://www.anthropic.com/claude-code" external>
         Claude Code
       </TextLink>
-      , for everyday work like maintaining and updating my projects and doing
-      research, along with Dots and sometimes OpenCode.
+      , for everyday work like maintaining and updating my projects and doing research, along with
+      Dots and sometimes OpenCode.
     </p>
     <p>
       For IDEs and debugging I mainly use VS Code, and{" "}
       <TextLink href="https://zed.dev/" external>
         Zed
       </TextLink>{" "}
-      for practising a language or working on smaller projects, since it's
-      faster and more efficient for smaller tasks. I occasionally use Cursor
-      when I want to try other themes or snippet colors.
+      for practising a language or working on smaller projects, since it's faster and more efficient
+      for smaller tasks. I occasionally use Cursor when I want to try other themes or snippet
+      colors.
     </p>
     <p>
-      For design work I use Figma, which I've used for several months, so I'm
-      fairly experienced with it.
+      For design work I use Figma, which I've used for several months, so I'm fairly experienced
+      with it.
     </p>
     <img
       slot="aside"

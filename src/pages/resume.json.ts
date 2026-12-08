@@ -4,7 +4,10 @@ import { projects } from "../data/projects"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "../data/site"
 
 export async function GET() {
-  const lastModified = notes.map((note) => note.modified).sort().at(-1)
+  const lastModified = notes
+    .map((note) => note.modified)
+    .sort()
+    .at(-1)
   const resume = {
     $schema: "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
     meta: {

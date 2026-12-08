@@ -13,4 +13,6 @@ const { href, external = false, label } = Astro.props
   class="text-link"
   aria-label={label}
   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-><slot /></a>
+>
+  <slot />
+</a>

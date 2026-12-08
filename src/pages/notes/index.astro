@@ -10,25 +10,20 @@ import "../../styles/pages/notes.css"
   title="Notes | Nirjar Goswami"
   description="Personal notes on things I find interesting"
   schemaType="CollectionPage"
-  breadcrumbs={[
-    { label: "Home", href: "/" },
-    { label: "Notes" },
-  ]}
+  breadcrumbs={[{ label: "Home", href: "/" }, { label: "Notes" }]}
 >
   <h1 class="page-title">Notes</h1>
 
   <section class="section" aria-label="Notes list">
     <div class="entry-list">
-      {
-        notes.map((note) => (
-          <article class="entry-item">
-            <h2 class="entry-title">
-              <TextLink href={noteHref(note)}>{note.title}</TextLink>
-            </h2>
-            <p>{note.description}</p>
-          </article>
-        ))
-      }
+      {notes.map((note) => (
+        <article class="entry-item">
+          <h2 class="entry-title">
+            <TextLink href={noteHref(note)}>{note.title}</TextLink>
+          </h2>
+          <p>{note.description}</p>
+        </article>
+      ))}
     </div>
   </section>
 </BaseLayout>

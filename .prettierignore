@@ -1,0 +1,5 @@
+dist
+.astro
+tools/parapet
+package-lock.json
+AGENTS.md

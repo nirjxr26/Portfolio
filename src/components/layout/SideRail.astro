@@ -1,7 +1,6 @@
 ---
 import { socialIcons } from "../../data/socials"
 import "../../styles/components/rail.css"
-
 ---
 
 <aside class="rail" aria-label="Name">
@@ -11,21 +10,19 @@ import "../../styles/components/rail.css"
     </svg>
   </a>
   <nav class="rail-socials" aria-label="Social links">
-    {
-      socialIcons.map((social) => (
-        <a
-          class:list={[social.outline && "rail-icon-outline"]}
-          href={social.href}
-          aria-label={social.label}
-          {...(social.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            {social.paths.map((path) => (
-              <path d={path} />
-            ))}
-          </svg>
-        </a>
-      ))
-    }
+    {socialIcons.map((social) => (
+      <a
+        class:list={[social.outline && "rail-icon-outline"]}
+        href={social.href}
+        aria-label={social.label}
+        {...(social.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {social.paths.map((path) => (
+            <path d={path} />
+          ))}
+        </svg>
+      </a>
+    ))}
   </nav>
 </aside>

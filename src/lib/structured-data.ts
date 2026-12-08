@@ -28,32 +28,33 @@ export function createStructuredData(siteURL: string, page: PageSchemaOptions): 
   const personId = `${siteURL}#person`
   const websiteId = `${siteURL}#website`
   const pageId = `${page.url}#webpage`
-  const pageNode = page.type === "BlogPosting"
-    ? {
-        "@type": "BlogPosting",
-        "@id": `${page.url}#article`,
-        headline: page.headline ?? page.title,
-        name: page.title,
-        description: page.description,
-        url: page.url,
-        datePublished: page.datePublished,
-        ...(page.dateModified ? { dateModified: page.dateModified } : {}),
-        author: { "@id": personId },
-        publisher: { "@id": personId },
-        mainEntityOfPage: { "@type": "WebPage", "@id": pageId },
-        inLanguage: "en",
-      }
-    : {
-        "@type": page.type ?? "WebPage",
-        "@id": pageId,
-        name: page.title,
-        description: page.description,
-        url: page.url,
-        ...(page.type === "ProfilePage" ? { mainEntity: { "@id": personId } } : {}),
-        isPartOf: { "@id": websiteId },
-        publisher: { "@id": personId },
-        inLanguage: "en",
-      }
+  const pageNode =
+    page.type === "BlogPosting"
+      ? {
+          "@type": "BlogPosting",
+          "@id": `${page.url}#article`,
+          headline: page.headline ?? page.title,
+          name: page.title,
+          description: page.description,
+          url: page.url,
+          datePublished: page.datePublished,
+          ...(page.dateModified ? { dateModified: page.dateModified } : {}),
+          author: { "@id": personId },
+          publisher: { "@id": personId },
+          mainEntityOfPage: { "@type": "WebPage", "@id": pageId },
+          inLanguage: "en",
+        }
+      : {
+          "@type": page.type ?? "WebPage",
+          "@id": pageId,
+          name: page.title,
+          description: page.description,
+          url: page.url,
+          ...(page.type === "ProfilePage" ? { mainEntity: { "@id": personId } } : {}),
+          isPartOf: { "@id": websiteId },
+          publisher: { "@id": personId },
+          inLanguage: "en",
+        }
 
   return JSON.stringify({
     "@context": "https://schema.org",
@@ -75,16 +76,18 @@ export function createStructuredData(siteURL: string, page: PageSchemaOptions): 
       },
       pageNode,
       ...(page.breadcrumbs?.length
-        ? [{
-            "@type": "BreadcrumbList",
-            "@id": page.url + "#breadcrumb",
+        ? [
+            {
+              "@type": "BreadcrumbList",
+              "@id": page.url + "#breadcrumb",
               itemListElement: page.breadcrumbs.map((item, index) => ({
                 "@type": "ListItem",
                 position: index + 1,
                 name: item.label,
                 item: breadcrumbUrl(item, page.url, siteURL),
               })),
-            }]
+            },
+          ]
         : []),
     ],
   }).replace(/</g, "\\u003c")

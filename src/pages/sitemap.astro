@@ -8,7 +8,12 @@ import "../styles/pages/sitemap.css"
 
 const tree: TreeLine[] = [
   { prefix: "", label: "nirjar.me/", href: "/", strong: true },
-  { prefix: "\u251c\u2500 ", label: "index.md/", strong: true, suffix: { href: "/index.md", text: "[ Agent view ]" } },
+  {
+    prefix: "\u251c\u2500 ",
+    label: "index.md/",
+    strong: true,
+    suffix: { href: "/index.md", text: "[ Agent view ]" },
+  },
   { prefix: "\u251c\u2500 ", label: "projects/", href: "/projects/", strong: true },
   { prefix: "\u251c\u2500 ", label: "notes/", href: "/notes/", strong: true },
   ...notes.map((note, index) => ({
@@ -41,15 +46,11 @@ const connectTree: TreeLine[] = [
 <BaseLayout
   title="Sitemap | Nirjar Goswami"
   description="Complete directory of pages, notes, projects, and feeds on nirjar.me."
-  breadcrumbs={[
-    { label: "Home", href: "/" },
-    { label: "Sitemap" },
-  ]}
+  breadcrumbs={[{ label: "Home", href: "/" }, { label: "Sitemap" }]}
 >
   <h1 class="page-title">Sitemap</h1>
   <p class="lead">
-    An index of all public pages and external links available on this website, in one
-    place.
+    An index of all public pages and external links available on this website, in one place.
   </p>
   <div class="sitemap-panel">
     <TreeList lines={tree} label="Site map tree" />

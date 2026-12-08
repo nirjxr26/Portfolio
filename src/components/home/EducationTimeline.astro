@@ -10,15 +10,15 @@ const { items } = Astro.props
 ---
 
 <ol class="timeline">
-  {
-    items.map((item) => (
-      <li class="timeline-item">
-        <span class="timeline-dot" aria-hidden="true" />
-        <div class="timeline-body">
-          <p class="timeline-copy">{item.text}</p>
-          {(item.meta || item.period) && (
-            <span class="timeline-meta">
-              {item.meta && (item.metaHref ? (
+  {items.map((item) => (
+    <li class="timeline-item">
+      <span class="timeline-dot" aria-hidden="true" />
+      <div class="timeline-body">
+        <p class="timeline-copy">{item.text}</p>
+        {(item.meta || item.period) && (
+          <span class="timeline-meta">
+            {item.meta &&
+              (item.metaHref ? (
                 <a
                   class="timeline-link"
                   href={item.metaHref}
@@ -30,12 +30,11 @@ const { items } = Astro.props
               ) : (
                 item.meta
               ))}
-              {item.meta && item.period && " | "}
-              {item.period && <span class="timeline-period">{item.period}</span>}
-            </span>
-          )}
-        </div>
-      </li>
-    ))
-  }
+            {item.meta && item.period && " | "}
+            {item.period && <span class="timeline-period">{item.period}</span>}
+          </span>
+        )}
+      </div>
+    </li>
+  ))}
 </ol>

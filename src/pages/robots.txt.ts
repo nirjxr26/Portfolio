@@ -3,7 +3,8 @@ import type { APIRoute } from "astro"
 export const GET: APIRoute = ({ site }) => {
   if (!site) throw new Error("The site URL is required to generate robots.txt.")
 
-  return new Response(`# robots.txt for ${site.origin}
+  return new Response(
+    `# robots.txt for ${site.origin}
 
 User-agent: *
 Allow: /
@@ -20,7 +21,9 @@ User-agent: Bytespider
 Disallow: /
 
 Sitemap: ${new URL("/sitemap.xml", site).href}
-`, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
-  })
+`,
+    {
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    },
+  )
 }

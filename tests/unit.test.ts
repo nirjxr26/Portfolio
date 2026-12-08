@@ -11,10 +11,7 @@ describe("structured data", () => {
       description: "Example description.",
       url: "https://nirjar.me/example/",
       type: "WebPage",
-      breadcrumbs: [
-        { label: "Home", href: "/" },
-        { label: "Example" },
-      ],
+      breadcrumbs: [{ label: "Home", href: "/" }, { label: "Example" }],
     })
     const parsed = JSON.parse(json)
     assert.equal(parsed["@context"], "https://schema.org")
@@ -27,16 +24,20 @@ describe("structured data", () => {
     const withDate = JSON.parse(
       createStructuredData("https://nirjar.me/", { ...base, dateModified: "2026-01-02" }),
     )
-    const posting = withDate["@graph"].find((node: { [key: string]: unknown }) => node["@type"] === "BlogPosting")
+    const posting = withDate["@graph"].find(
+      (node: { [key: string]: unknown }) => node["@type"] === "BlogPosting",
+    )
     assert.equal(posting.dateModified, "2026-01-02")
     const withoutDate = JSON.parse(createStructuredData("https://nirjar.me/", base))
-    const plain = withoutDate["@graph"].find((node: { [key: string]: unknown }) => node["@type"] === "BlogPosting")
+    const plain = withoutDate["@graph"].find(
+      (node: { [key: string]: unknown }) => node["@type"] === "BlogPosting",
+    )
     assert.equal("dateModified" in plain, false)
   })
 
   it("hash is stable and content-sensitive", () => {
     const a = structuredDataHash("{}")
-    assert.equal(a, structuredDataHash('{}'))
+    assert.equal(a, structuredDataHash("{}"))
     assert.notEqual(a, structuredDataHash("{ }"))
     assert.match(a, /^[A-Za-z0-9+/]{43}=$/)
   })
