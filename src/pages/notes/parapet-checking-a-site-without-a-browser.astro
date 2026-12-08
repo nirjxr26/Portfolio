@@ -28,6 +28,20 @@ const cspCodeHtml = `<span class="tok-k">let</span> hash = <span class="tok-f">f
 <span class="tok-k">if</span> !manifest.<span class="tok-f">contains</span>(&amp;<span class="tok-f">format!</span>(<span class="tok-s">"'{}'"</span>, hash)) {
     report.<span class="tok-f">error</span>(<span class="tok-f">format!</span>(<span class="tok-s">"{} is missing inline script hash '{}'"</span>, name, hash));
 }`
+const terminalReport = `🔍 Checking build integrity with Parapet...
+
+══════════════════════════════════════════════════════════
+  PARAPET INTEGRITY REPORT
+══════════════════════════════════════════════════════════
+
+  HTML Pages Scanned:      17
+  Links & Assets Checked:  272
+  Sitemap URLs Verified:   18
+  LLMs.txt URLs Verified:  20
+  Inline Scripts Audited:  1
+  Elapsed Time:            110.82ms
+
+  Status: <span class="tok-pass">[ PASSED ] All links, assets, sitemap URLs, and CSP hashes verified.</span>`
 ---
 
 <BaseLayout
@@ -47,8 +61,9 @@ const cspCodeHtml = `<span class="tok-k">let</span> hash = <span class="tok-f">f
   <h2 class="note-title">{note.title}</h2>
   <p class="lead note-date">
     Published on: <time datetime={note.published}>{note.published}</time>
-  </p>
-  <p class="lead note-date">
+    <span class="note-date-sep" aria-hidden="true">
+      |
+    </span>
     Updated on: <time datetime={note.modified}>{note.modified}</time>
   </p>
 
@@ -66,14 +81,23 @@ const cspCodeHtml = `<span class="tok-k">let</span> hash = <span class="tok-f">f
     </p>
     <p>
       My old site built into a <code>dist/</code> folder of plain files, and so does the new Astro
-      one. I hit three kinds of silent breakage on the old one. Dead anchors: a
-      <code>#fragment</code> stops matching any element, and the browser scrolls to the top without
-      a word. Stale feeds: a route gets renamed, but <code>sitemap.xml</code> and
-      <code>llms.txt</code> keep advertising the old URL. CSP drift: with a strict Content Security
-      Policy, my inline theme script's SHA-256 hash has to be on the allowed list in my headers.
-      Change one whitespace character and the build still passes, but the browser refuses to run the
-      script in production.
+      one. I hit three kinds of silent breakage on the old one.
     </p>
+    <ul>
+      <li>
+        Dead anchors: a <code>#fragment</code> stops matching any element, and the browser scrolls
+        to the top without a word.
+      </li>
+      <li>
+        Stale feeds: a route gets renamed, but <code>sitemap.xml</code> and
+        <code>llms.txt</code> keep advertising the old URL.
+      </li>
+      <li>
+        CSP drift: with a strict Content Security Policy, my inline theme script's SHA-256 hash has
+        to be on the allowed list in my headers. Change one whitespace character and the build still
+        passes, but the browser refuses to run the script in production.
+      </li>
+    </ul>
     <p>
       The usual answer is Playwright or Cypress in CI, which takes 30 to 60 seconds and a few
       hundred MB of RAM. But the question I was asking was never about browser behavior. It was
@@ -124,6 +148,67 @@ const cspCodeHtml = `<span class="tok-k">let</span> hash = <span class="tok-f">f
       up, so the comparison isn't fair. That's the point: the browser is doing work this problem
       never needed.
     </p>
+
+    <div class="terminal-block">
+      <pre><code set:html={terminalReport} /></pre>
+    </div>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">Metric</th>
+            <th scope="col" class="col-parapet">
+              Parapet
+            </th>
+            <th scope="col">Playwright</th>
+            <th scope="col">Node regex script</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Time</th>
+            <td class="col-parapet">0.11 s</td>
+            <td>
+              ~42 s<span class="table-sub">380x slower</span>
+            </td>
+            <td>
+              ~1.8 s<span class="table-sub">16x slower</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Memory</th>
+            <td class="col-parapet">&lt; 12 MB</td>
+            <td>
+              ~650 MB<span class="table-sub">54x more</span>
+            </td>
+            <td>
+              ~110 MB<span class="table-sub">9x more</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Anchor checks</th>
+            <td class="col-parapet">Yes</td>
+            <td>
+              Yes<span class="table-sub">slow</span>
+            </td>
+            <td>Partial</td>
+          </tr>
+          <tr>
+            <th scope="row">CSP hash checks</th>
+            <td class="col-parapet">Yes</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <th scope="row">CI needs</th>
+            <td class="col-parapet">One binary</td>
+            <td>Node, Chromium</td>
+            <td>Node</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
     <p>
       What it doesn't do: it isn't a replacement for Playwright, so it can't tell whether a button
       works or the layout breaks on a small screen. It only sees the built files, so ids or links
@@ -138,6 +223,12 @@ const cspCodeHtml = `<span class="tok-k">let</span> hash = <span class="tok-f">f
         GitHub
       </TextLink>
       , and contributions are welcome.
+    </p>
+
+    <p>
+      Parapet was originally built for my previous website. This site has since replaced it, and the
+      same binary now runs on every build here, checking anchors, sitemap and llms.txt URLs, and
+      asset references in dist/ before anything ships.
     </p>
   </article>
 </BaseLayout>

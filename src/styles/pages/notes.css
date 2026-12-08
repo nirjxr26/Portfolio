@@ -7,7 +7,7 @@
 }
 
 .note-date {
-  margin-top: var(--space-tight);
+  margin-top: 0.75rem;
   color: var(--muted);
   font-size: 0.8125rem;
 }
@@ -33,13 +33,17 @@
 .note-article pre code {
   background: none;
   padding: 0;
-  font-size: 0.8125rem;
+  font-size: 12px;
   overflow-wrap: normal;
 }
 
 .note-article ul {
   margin: 0 0 var(--space-para);
   padding-left: 1.4rem;
+}
+
+.note-article li {
+  font-size: calc(1em - 1px);
 }
 
 .note-article li + li {
@@ -60,4 +64,87 @@
 
 .note-article pre .tok-f {
   color: #1d4ed8;
+}
+
+.terminal-block {
+  margin: 0 0 var(--space-para);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.terminal-block pre {
+  margin: 0;
+  border-radius: 0;
+  background: var(--panel);
+}
+
+.terminal-block pre code {
+  font-size: 12px;
+}
+
+.terminal-block .tok-pass {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 0 var(--space-para);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+}
+
+.compare-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 30rem;
+  font-size: calc(1em - 1px);
+  line-height: 1.4;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 0.6rem 0.8rem;
+  text-align: center;
+  vertical-align: top;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.compare-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.compare-table .col-parapet {
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.compare-table th:first-child,
+.compare-table td:first-child {
+  text-align: left;
+}
+
+.table-sub {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.78em;
+}
+
+.note-date-sep {
+  margin-inline: 0.4rem;
+}
+
+.note-article pre,
+.table-wrap {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.note-article pre::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.note-article {
+  margin-top: var(--space-block);
 }

@@ -709,6 +709,22 @@ test("built css guards against horizontal overflow", () => {
   assert.doesNotMatch(css, /\.linux-logo/)
   assert.ok(home.includes('height="842"'))
   assert.doesNotMatch(home, /mixed-photo/)
+  assert.match(css, /\.terminal-block pre code \{[^}]*font-size: 12px;/)
+  assert.match(css, /\.note-article pre code \{[^}]*font-size: 12px;/)
+  assert.match(css, /\.note-article pre,\s*\.table-wrap \{[^}]*scrollbar-width: none;/)
+  assert.match(css, /\.note-article pre::-webkit-scrollbar/)
+  assert.match(
+    css,
+    /\.compare-table th:first-child,\s*\.compare-table td:first-child \{[^}]*text-align: left;/,
+  )
+  assert.doesNotMatch(css, /\.terminal-block \{[^}]*border:/)
+  assert.match(css, /\.note-date \{[^}]*margin-top: 0\.75rem;/)
+  assert.match(css, /\.note-article \{[^}]*margin-top: var\(--space-block\);/)
+  assert.match(css, /\.note-date-sep \{[^}]*margin-inline: 0\.4rem;/)
+  assert.doesNotMatch(css, /\.terminal-head/)
+  assert.match(css, /\.compare-table \{[^}]*font-size: calc\(1em - 1px\);/)
+  assert.match(css, /\.compare-table th,\s*\.compare-table td \{[^}]*text-align: center;/)
+  assert.match(css, /\.note-article li \{[^}]*font-size: calc\(1em - 1px\);/)
   assert.match(css, /\.entry-item \{[^}]*padding-bottom: calc\(var\(--space-entry\) \* 0\.75\);/)
   assert.match(
     css,
