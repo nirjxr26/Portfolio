@@ -16,6 +16,15 @@ export const notes: Note[] = [
     modified: "2026-12-06",
     category: "Design",
   },
+  {
+    slug: "parapet-checking-a-site-without-a-browser",
+    title: "Parapet: Checking a Site Without a Browser",
+    description:
+      "A small Rust binary that checks the built site for dead anchors, stale sitemap and llms.txt URLs, and CSP hash drift — no browser needed.",
+    published: "2026-11-12",
+    modified: "2026-12-03",
+    category: "Engineering",
+  },
 ]
 
 export const noteHref = (note: Note) => `/notes/${note.slug}`

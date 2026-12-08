@@ -364,6 +364,9 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
   }
   assert.match(rss, /<rss version="2.0"/)
   assert.ok(rss.includes("<link>https://nirjar.me/notes/pretty-is-not-the-same-as-clear/</link>"))
+  assert.ok(
+    rss.includes("<link>https://nirjar.me/notes/parapet-checking-a-site-without-a-browser/</link>"),
+  )
   assert.ok(rss.includes("<pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>"))
   assert.ok(rss.includes("<lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>"))
   assert.ok(
@@ -373,10 +376,16 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
   )
   assert.equal(feedJson.version, "https://jsonfeed.org/version/1.1")
   assert.equal(feedJson.feed_url, "https://nirjar.me/feed.json")
-  assert.equal(feedJson.items.length, 1)
+  assert.equal(feedJson.items.length, 2)
   assert.equal(feedJson.items[0].url, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/")
   assert.equal(feedJson.items[0].date_published, "2026-12-03T00:00:00Z")
   assert.equal(feedJson.items[0].date_modified, "2026-12-06T00:00:00Z")
+  assert.equal(
+    feedJson.items[1].url,
+    "https://nirjar.me/notes/parapet-checking-a-site-without-a-browser/",
+  )
+  assert.equal(feedJson.items[1].date_published, "2026-11-12T00:00:00Z")
+  assert.equal(feedJson.items[1].date_modified, "2026-12-03T00:00:00Z")
   assert.ok(sitemap.includes("<loc>https://nirjar.me/rss.xml</loc>"))
   assert.ok(sitemap.includes("<loc>https://nirjar.me/feed.json</loc>"))
 })
@@ -599,6 +608,7 @@ test("sitemap page shows tree of pages, subpages and others", async () => {
     "projects/",
     "notes/",
     "pretty-is-not-the-same-as-clear/",
+    "parapet-checking-a-site-without-a-browser/",
     "resume/",
     "sitemap/",
   ]) {
@@ -609,6 +619,7 @@ test("sitemap page shows tree of pages, subpages and others", async () => {
     "/projects/",
     "/notes/",
     "/notes/pretty-is-not-the-same-as-clear/",
+    "/notes/parapet-checking-a-site-without-a-browser/",
     "/resume/",
     "/sitemap/",
   ]) {
@@ -628,6 +639,7 @@ test("sitemap page shows tree of pages, subpages and others", async () => {
     "/projects/",
     "/notes/",
     "/notes/pretty-is-not-the-same-as-clear/",
+    "/notes/parapet-checking-a-site-without-a-browser/",
     "/resume/",
     "/sitemap/",
   ]) {

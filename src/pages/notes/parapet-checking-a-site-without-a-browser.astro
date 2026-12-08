@@ -1,0 +1,159 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import TextLink from "../../components/ui/TextLink.astro"
+import { notes } from "../../data/notes"
+import "../../styles/pages/notes.css"
+
+const note = notes.find((item) => item.slug === "parapet-checking-a-site-without-a-browser")!
+
+const anchorsCode = `let mut ids: HashMap<PathBuf, HashSet<String>> = HashMap::new();
+for file in &html_files {
+    ids.insert(
+        file.clone(),
+        extract_ids(&fs::read_to_string(file)?),
+    );
+}`
+
+const anchorCheckCode = `if !ids[&target_file].contains(anchor) {
+    report.error(format!(
+        "Broken anchor in '{}': {}#{}",
+        file.display(), target, anchor
+    ));
+}`
+
+const cspCode = `let hash = format!(
+    "sha256-{}",
+    BASE64_STANDARD.encode(Sha256::digest(script))
+);
+if !manifest.contains(&format!("'{}'", hash)) {
+    report.error(format!("{} is missing inline script hash '{}'", name, hash));
+}`
+---
+
+<BaseLayout
+  title={`${note.title} | Nirjar Goswami`}
+  description={note.description}
+  schemaType="BlogPosting"
+  headline={note.title}
+  datePublished={note.published}
+  dateModified={note.modified}
+  breadcrumbs={[
+    { label: "Home", href: "/" },
+    { label: "Notes", href: "/notes" },
+    { label: note.title },
+  ]}
+>
+  <h1 class="page-title">Notes</h1>
+  <h2 class="note-title">{note.title}</h2>
+  <p class="lead note-date">
+    Published on: <time datetime={note.published}>{note.published}</time>
+  </p>
+  <p class="lead note-date">
+    Updated on: <time datetime={note.modified}>{note.modified}</time>
+  </p>
+
+  <article class="section note-article">
+    <p>
+      I'm too lazy to verify every broken anchor, dead sitemap URL and CSP hash mismatch by hand.
+      Letting AI agents check them isn't a fix either, because they sometimes get convinced that
+      everything is correct and working when it isn't. And when something does go wrong, nothing
+      tells you.
+    </p>
+    <p>
+      This has happened to me quite a few times, so I made a simple tool that tells me when
+      something is broken. I was learning Rust at the time too, so I thought, why not write the tool
+      in Rust as well.
+    </p>
+    <p>
+      My old site built into a <code>dist/</code> folder of plain files, and so does the new Astro
+      one. I hit three kinds of silent breakage on the old one.
+    </p>
+    <p>
+      <strong>Dead anchors.</strong> A <code>#fragment</code> stops matching any element, and the
+      browser scrolls to the top without a word.
+    </p>
+    <p>
+      <strong>Stale feeds.</strong> A route gets renamed, but <code>sitemap.xml</code> and
+      <code>llms.txt</code> keep advertising the old URL.
+    </p>
+    <p>
+      <strong>CSP drift.</strong> With a strict Content Security Policy, my inline theme script's
+      SHA-256 hash has to be on the allowed list in my headers. Change one whitespace character and
+      the build still passes, but the browser refuses to run the script in production.
+    </p>
+    <p>
+      The usual answer is Playwright or Cypress in CI, which takes 30 to 60 seconds and a few
+      hundred MB of RAM. But the question I was asking was never about browser behavior. It was
+      "does this id exist in that file?"
+    </p>
+    <p>
+      So{" "}
+      <TextLink href="https://github.com/nirjxr26/parapet" external>
+        Parapet
+      </TextLink>{" "}
+      is a small Rust binary. It reads <code>dist/</code> right after the build and fails the
+      pipeline if anything is wrong. It has three dependencies (<code>sha2</code>,{" "}
+      <code>base64</code> and
+      <code>regex</code>) and does three jobs.
+    </p>
+    <h2>1. Anchors</h2>
+    <p>
+      A file is just a string, so the first pass walks <code>dist/</code>, pulls every
+      <code>id</code> and <code>name</code> out of each HTML file with a regex, and stores them in a
+      map:
+    </p>
+    <pre><code>{anchorsCode}</code></pre>
+    <p>
+      The second pass scans every <code>&lt;a href&gt;</code>, <code>&lt;link href&gt;</code> and
+      <code>&lt;script src&gt;</code>, resolves the path, and looks the <code>#fragment</code> up in
+      the map:
+    </p>
+    <pre><code>{anchorCheckCode}</code></pre>
+    <p>The error names the page and the missing id, so a failure is a one-line fix.</p>
+    <h2>2. Sitemap and llms.txt</h2>
+    <p>
+      Every URL in <code>sitemap.xml</code> and <code>llms.txt</code> has to resolve to something in
+      the build. A dead URL in <code>llms.txt</code> is the worse case, because an AI agent trusts
+      it and either fails the retrieval or fills the gap with something made up.
+    </p>
+    <h2>3. CSP hashes</h2>
+    <p>
+      It hashes every executable inline script in <code>index.html</code>, skipping data blocks like{" "}
+      <code>application/ld+json</code>, and checks that the hash is in both
+      <code>public/_headers</code> and <code>vercel.json</code>:
+    </p>
+    <pre><code>{cspCode}</code></pre>
+    <p>
+      If I edit the script and forget the headers, the build fails with
+      <code>Security Manifest Drift</code>.
+    </p>
+    <h2>How fast it is</h2>
+    <p>
+      A real run on my old site checked 17 pages and 272 links and assets in 110.82 ms. Playwright
+      takes about 42 seconds and 650 MB on the same job, though most of that is Chromium starting
+      up, so the comparison isn't fair. That's the point: the browser is doing work this problem
+      never needed.
+    </p>
+    <h2>What it doesn't do</h2>
+    <ul>
+      <li>
+        It isn't a replacement for Playwright, so it can't tell whether a button works or the layout
+        breaks on a small screen.
+      </li>
+      <li>
+        It only sees the built files, so ids or links created by JavaScript at runtime are invisible
+        to it.
+      </li>
+      <li>It reads HTML with regexes, not a full parser, so unusual markup could slip past it.</li>
+    </ul>
+    <p>
+      Parapet was built for my old website and tailored to its setup. When I rebuilt the site in
+      Astro, it carried over, and it now does the same job on this one. It is MIT-licensed and small
+      enough to read in one sitting. The source is on
+      <TextLink href="https://github.com/nirjxr26/parapet" external>
+        GitHub
+      </TextLink>
+      , and contributions are welcome.
+    </p>
+  </article>
+</BaseLayout>
