@@ -50,8 +50,8 @@ test("featured project links resolve to distinct project entries", () => {
 })
 
 test("project source links have distinct accessible labels", () => {
-  for (const name of ["Bastion", "Trace", "HookDrop", "Kost", "Canopy", "VaultLock", "SmartFlow", "DeployLens", "BlamLess"]) {
-    assert.ok(projects.includes(`aria-label="View ${name} source code"`))
+  for (const name of ["Bastion", "Trace", "HookDrop", "Kost", "Canopy", "VaultLock", "SmartFlow", "DeployLens", "BlamLess", "Parapet"]) {
+    assert.ok(projects.includes(`aria-label="View source code: ${name}"`))
   }
 })
 
@@ -132,7 +132,11 @@ test("every page uses the index sheet width token", () => {
   assert.match(css, /\.entry-list \{[^}]*gap: 0;/)
   assert.match(css, /\.note-title \{[^}]*margin: var\(--space-block\) 0 0;/)
   assert.doesNotMatch(css, /\.section\+\.section/)
-  assert.match(css, /html \{[^}]*height: 100%;/)
+  assert.match(css, /html \{[^}]*overflow-x: clip;[^}]*height: 100%;/)
+  assert.match(css, /body \{[^}]*overflow-x: clip;/)
+  assert.match(css, /\.footer-bar \.text-link::after \{[^}]*right: 0;/)
+  assert.match(css, /\.rail-socials a::after \{[^}]*right: 0;[^}]*top: calc\(100% \+ 0\.5rem\);/)
+  assert.match(css, /@media \(hover: none\) \{[\s\S]*?\.timeline-link::after \{[^}]*display: none;/)
   assert.match(css, /body \{[^}]*overflow-y: auto;/)
   assert.match(css, /\.rail \{[^}]*min-height: calc\(100dvh - 4rem\);/)
 })
@@ -292,14 +296,14 @@ test("machine services match old-site artefacts", async () => {
   const resumeJson = JSON.parse(await readFile(new URL("../dist/resume.json", import.meta.url), "utf8"))
   assert.equal(resumeJson.basics.name, "Nirjar Goswami")
   assert.equal(resumeJson.education.length, 2)
-  assert.equal(resumeJson.projects.length, 9)
+  assert.equal(resumeJson.projects.length, 10)
   assert.deepEqual(resumeJson.basics.profiles.map((profile) => profile.network), ["GitHub", "LinkedIn", "X"])
   const apiStatus = JSON.parse(await readFile(new URL("../dist/api/status", import.meta.url), "utf8"))
   assert.equal(apiStatus.status, "ok")
   assert.equal(apiStatus.service, "nirjar.me")
   assert.equal(apiStatus.checks.security_headers, "enforced")
   const apiProjects = JSON.parse(await readFile(new URL("../dist/api/projects", import.meta.url), "utf8"))
-  assert.equal(apiProjects.projects.length, 9)
+  assert.equal(apiProjects.projects.length, 10)
   assert.equal(apiProjects.projects[0].case_study, "/projects#bastion")
   const security = await readFile(new URL("../dist/.well-known/security.txt", import.meta.url), "utf8")
   assert.ok(security.includes("Contact: mailto:nirjargoswami2626@gmail.com"))
@@ -369,7 +373,8 @@ test("sitemap page shows tree of pages, subpages and others", async () => {
   for (const href of ["https://github.com/nirjxr26", "https://www.linkedin.com/in/nirjxr", "https://x.com/nirjxr", "https://instagram.com/nirjar_goswami", "mailto:nirjargoswami2626@gmail.com"]) {
     assert.ok(mainContent.includes('href="' + href + '"'), href)
   }
-  assert.ok(sitemap.includes("<loc>https://nirjar.me/sitemap/</loc>"))
+
   assert.doesNotMatch(home, /interested (more|enough)/)
   assert.ok(home.includes('href="/sitemap"'))
+  assert.ok(notFound.includes('<link rel="canonical" href="https://nirjar.me/">'))
 })

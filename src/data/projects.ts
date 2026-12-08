@@ -59,4 +59,10 @@ export const projects: Project[] = [
       "Distinguishes code failures from GitHub infrastructure failures and retries automatically when GitHub is responsible. A failed workflow is sometimes your code and sometimes GitHub, and only the first needs you. BlamLess works out which it is, so a GitHub-side failure is retried without you opening the log.",
     href: "https://github.com/nirjxr26/Blamless",
   },
+  {
+    title: "Parapet",
+    description:
+      "Parapet is a Rust tool that checks your built static site for broken anchors, dead sitemap URLs and CSP hash mismatches, without needing a browser.",
+    href: "https://github.com/nirjxr26/parapet",
+  },
 ]

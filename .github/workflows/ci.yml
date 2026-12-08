@@ -16,3 +16,5 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm run verify:site

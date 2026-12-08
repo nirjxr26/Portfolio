@@ -80,3 +80,21 @@ a:focus-visible {
   text-decoration-color: currentColor;
   text-underline-offset: 2px;
 }
+
+@media (max-width: 800px) {
+  .rail-socials a::after {
+    left: auto;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .text-link::after,
+  .rail-home::after,
+  .rail-socials a::after,
+  .timeline-link::after {
+    display: none;
+  }
+}
