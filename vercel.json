@@ -28,6 +28,16 @@
       "source": "/favicon-512x512.svg",
       "destination": "/assets/brand/favicons/favicon-512x512.svg",
       "permanent": true
+    },
+    {
+      "source": "/notes/parapet-rust-site-verifier",
+      "destination": "/notes/parapet-checking-a-site-without-a-browser",
+      "permanent": true
+    },
+    {
+      "source": "/notes/parapet-rust-site-verifier/",
+      "destination": "/notes/parapet-checking-a-site-without-a-browser/",
+      "permanent": true
     }
   ],
   "headers": [

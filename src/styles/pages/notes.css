@@ -45,3 +45,19 @@
 .note-article li + li {
   margin-top: 0.35rem;
 }
+
+.note-article pre .tok-k {
+  color: #6d28d9;
+}
+
+.note-article pre .tok-t {
+  color: #0e7490;
+}
+
+.note-article pre .tok-s {
+  color: #b45309;
+}
+
+.note-article pre .tok-f {
+  color: #1d4ed8;
+}
