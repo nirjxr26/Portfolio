@@ -118,15 +118,19 @@ const footerLinks = [
           <footer class="footer">
             <Breadcrumbs items={breadcrumbs} />
             <div class="footer-bar">
-              © {year} {name}. All rights reserved.
-              {footerLinks.map((link) => (
-                <>
-                  <span class="footer-sep" aria-hidden="true">
-                    |
-                  </span>
-                  <TextLink href={link.href}>{link.label}</TextLink>
-                </>
-              ))}
+              <span class="footer-copyright">
+                © {year} {name}. All rights reserved.
+              </span>
+              <span class="footer-link-row">
+                {footerLinks.map((link) => (
+                  <>
+                    <span class="footer-sep" aria-hidden="true">
+                      |
+                    </span>
+                    <TextLink href={link.href}>{link.label}</TextLink>
+                  </>
+                ))}
+              </span>
             </div>
           </footer>
         )}

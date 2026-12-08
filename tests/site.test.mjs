@@ -697,6 +697,14 @@ test("built css guards against horizontal overflow", () => {
   assert.doesNotMatch(css, /\.linux-logo/)
   assert.ok(home.includes('height="842"'))
   assert.doesNotMatch(home, /mixed-photo/)
+  assert.match(
+    css,
+    /\.sheet \{[^}]*border-radius: 24px 24px var\(--sheet-radius\) var\(--sheet-radius\);/,
+  )
+  assert.match(css, /\.footer-bar \{[^}]*flex-direction: column;/)
+  assert.match(css, /\.footer-sep:first-child \{[^}]*display: none;/)
+  assert.ok(home.includes('class="footer-copyright"'))
+  assert.ok(home.includes('class="footer-link-row"'))
 })
 
 test("dist stays within size budgets", async () => {
