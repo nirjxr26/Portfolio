@@ -3,8 +3,12 @@
   gap: 0;
 }
 
+.entry-item {
+  padding-bottom: calc(var(--space-entry) * 0.75);
+}
+
 .entry-item + .entry-item {
-  padding-top: var(--space-entry);
+  padding-top: calc(var(--space-entry) * 0.75);
   border-top: 1px solid var(--ink-12);
 }
 

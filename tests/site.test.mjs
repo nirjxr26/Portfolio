@@ -697,6 +697,11 @@ test("built css guards against horizontal overflow", () => {
   assert.doesNotMatch(css, /\.linux-logo/)
   assert.ok(home.includes('height="842"'))
   assert.doesNotMatch(home, /mixed-photo/)
+  assert.match(css, /\.entry-item \{[^}]*padding-bottom: calc\(var\(--space-entry\) \* 0\.75\);/)
+  assert.match(
+    css,
+    /\.entry-item \+ \.entry-item \{[^}]*padding-top: calc\(var\(--space-entry\) \* 0\.75\);/,
+  )
   assert.match(
     css,
     /\.sheet \{[^}]*border-radius: 24px 24px var\(--sheet-radius\) var\(--sheet-radius\);/,
