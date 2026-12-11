@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import TextLink from "../components/ui/TextLink.astro"
-import { projects } from "../data/projects"
+import { projectAnchor, projects } from "../data/projects"
 import "../styles/components/catalog.css"
 ---
 
@@ -19,7 +19,7 @@ import "../styles/components/catalog.css"
   <section class="section" aria-label="Other projects">
     <div class="entry-list">
       {projects.map((project) => (
-        <article class="entry-item" id={project.title.toLowerCase()}>
+        <article class="entry-item" id={projectAnchor(project)}>
           <div>
             <h2 class="entry-title">{project.title}</h2>
             <p>{project.description}</p>

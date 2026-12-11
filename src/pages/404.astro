@@ -1,21 +1,8 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro"
-import TextLink from "../components/ui/TextLink.astro"
-import "../styles/pages/not-found.css"
+import ErrorSheet from "../components/layout/ErrorSheet.astro"
 ---
 
-<BaseLayout
-  title="Page not found | Nirjar Goswami"
-  description="The requested page could not be found on This website."
-  showFooter={false}
-  robots="noindex, nofollow"
->
-  <div class="not-found">
-    <h1 class="page-title">Page not found</h1>
-    <p class="lead">The page you requested does not exist or has moved.</p>
-    <p>
-      Go back to the <TextLink href="/">home page</TextLink> or browse the{" "}
-      <TextLink href="/projects">Projects</TextLink> page.
-    </p>
-  </div>
-</BaseLayout>
+<ErrorSheet
+  code="404"
+  message="The page you requested was not found. It has been moved or removed."
+/>

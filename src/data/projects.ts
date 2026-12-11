@@ -66,3 +66,6 @@ export const projects: Project[] = [
     href: "https://github.com/nirjxr26/parapet",
   },
 ]
+
+export const projectAnchor = (project: Project): string =>
+  project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")

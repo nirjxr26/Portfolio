@@ -7,7 +7,7 @@ Minimal, content-first rebuild of nirjar.me.
 - Astro — static HTML, zero runtime JavaScript by default
 - TypeScript — typed props and content-ready structure
 - Plain CSS with tokens — no UI framework
-- `Stilu` — the only font used by body copy and titles
+- `Stilu` for body copy and UI, `PP Right Slab` for titles
 - Vercel — production deployment and response headers
 
 ## Structure
@@ -24,8 +24,7 @@ Minimal, content-first rebuild of nirjar.me.
 - `src/lib/structured-data.ts` — JSON-LD generation and CSP hash
 - `src/pages/index.astro` — landing page
 - `src/pages/projects.astro` — project catalogue page
-- `src/pages/404.astro` — custom not-found page
-- `src/pages/sitemap.astro` — tree index of pages and external links
+- `src/pages/404.astro` / `src/pages/500.astro` — custom not-found and server-error pages
 - `src/pages/resume.astro` — standalone page embedding the resume PDF
 - `src/pages/notes/pretty-is-not-the-same-as-clear.astro` — standalone published note
 - `src/pages/robots.txt.ts` — generated robots rules

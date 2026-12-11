@@ -1,5 +1,7 @@
+import { jsonResponse } from "../../lib/http"
+
 export async function GET() {
-  const status = {
+  return jsonResponse({
     status: "ok",
     service: "nirjar.me",
     environment: import.meta.env.PROD ? "production" : "development",
@@ -9,8 +11,5 @@ export async function GET() {
       security_headers: "enforced",
       static_assets: "ok",
     },
-  }
-  return new Response(JSON.stringify(status, null, 2) + "\n", {
-    headers: { "Content-Type": "application/json; charset=utf-8" },
   })
 }

@@ -12,7 +12,6 @@ import { asMarkdown, asSiteText, escapeXml } from "../tools/astro/site-text.mjs"
 
 const home = await readFile(new URL("../dist/index.html", import.meta.url), "utf8")
 const projects = await readFile(new URL("../dist/projects/index.html", import.meta.url), "utf8")
-const notesIndex = await readFile(new URL("../dist/notes/index.html", import.meta.url), "utf8")
 const note = await readFile(
   new URL("../dist/notes/pretty-is-not-the-same-as-clear/index.html", import.meta.url),
   "utf8",
@@ -23,7 +22,6 @@ const llms = await readFile(new URL("../dist/llms.txt", import.meta.url), "utf8"
 const indexMd = await readFile(new URL("../dist/index.md", import.meta.url), "utf8")
 const notFound = await readFile(new URL("../dist/404.html", import.meta.url), "utf8")
 const resumePage = await readFile(new URL("../dist/resume/index.html", import.meta.url), "utf8")
-const sitemapPage = await readFile(new URL("../dist/sitemap/index.html", import.meta.url), "utf8")
 const humans = await readFile(new URL("../dist/humans.txt", import.meta.url), "utf8")
 const rss = await readFile(new URL("../dist/rss.xml", import.meta.url), "utf8")
 const feedJson = JSON.parse(await readFile(new URL("../dist/feed.json", import.meta.url), "utf8"))
@@ -41,7 +39,6 @@ const cssFiles = [
   "pages/notes.css",
   "pages/not-found.css",
   "pages/resume.css",
-  "pages/sitemap.css",
 ]
 const css = (
   await Promise.all(
@@ -53,10 +50,8 @@ test("production pages keep their main landmark and restrictive policy", () => {
   for (const [page, schemaType] of [
     [home, "ProfilePage"],
     [projects, "CollectionPage"],
-    [notesIndex, "CollectionPage"],
     [note, "BlogPosting"],
     [notFound, "WebPage"],
-    [sitemapPage, "WebPage"],
   ]) {
     assert.match(page, /<main\b/)
     assert.ok(page.includes('class="sheet-body"'))
@@ -113,9 +108,7 @@ test("SEO metadata and crawler files identify both pages", () => {
   for (const [page, url] of [
     [home, "https://nirjar.me/"],
     [projects, "https://nirjar.me/projects/"],
-    [notesIndex, "https://nirjar.me/notes/"],
     [note, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/"],
-    [sitemapPage, "https://nirjar.me/sitemap/"],
   ]) {
     assert.ok(page.includes(`<link rel="canonical" href="${url}">`))
     assert.match(page, /<meta name="description" content="[^"]+"/)
@@ -125,11 +118,11 @@ test("SEO metadata and crawler files identify both pages", () => {
   }
   assert.match(robots, /Sitemap: https:\/\/nirjar\.me\/sitemap\.xml/)
   assert.doesNotMatch(sitemap, /404|index\.md|robots\.txt/)
-  assert.match(notFound, /Page not found/)
+  assert.match(notFound, /<h1 class="page-title">404<\/h1>/)
   assert.ok(notFound.includes('href="/projects"'))
   assert.doesNotMatch(notFound, /<aside class="rail"/)
-  assert.ok(home.includes('class="rail-socials"'))
-  assert.ok(projects.includes('class="rail-socials"'))
+  assert.ok(home.includes("rail-socials"))
+  assert.ok(projects.includes("rail-socials"))
   assert.match(notFound, /class="page-shell"/)
   assert.doesNotMatch(notFound, /page-shell-single/)
   assert.match(notFound, /class="sheet sheet-not-found"/)
@@ -158,8 +151,8 @@ test("crawler rules, humans.txt and llms.txt reflect the built site", () => {
   assert.match(llms, /HOOKDROP/)
   assert.match(llms, /https:\/\/github\.com\/nirjxr26\/HookDrop/)
   assert.match(indexMd, /^---\ntitle: "Nirjar Goswami"/m)
-  assert.match(indexMd, /## Tools/)
-  assert.match(indexMd, /\[Resume\]\(https:\/\/nirjar\.me\/resume\)/)
+  assert.doesNotMatch(indexMd, /## Tools/)
+  assert.doesNotMatch(indexMd, /\[Resume\]\(https:\/\/nirjar\.me\/resume\)/)
   assert.match(indexMd, /local-first TUI forensic tool/)
   assert.match(projects, /local-first TUI forensic tool/)
   assert.doesNotMatch(home, /Every choice has a price/)
@@ -170,7 +163,7 @@ test("resume PDF is built, shown inline on the resume page, and linked from the 
   await access(new URL("../dist/resume.pdf", import.meta.url))
   assert.ok(home.includes('href="/resume"'))
   assert.ok(projects.includes('href="/resume"'))
-  assert.ok(resumePage.includes('data="/resume.pdf"'))
+  assert.ok(resumePage.includes('src="/resume.pdf"'))
   assert.ok(resumePage.includes('href="/resume.pdf"'))
   assert.ok(resumePage.includes("resume-standalone"))
   assert.doesNotMatch(resumePage, /page-title|footer-bar|breadcrumbs/)
@@ -204,7 +197,7 @@ test("every page uses the index sheet width token", () => {
   assert.match(css, /\.sheet-not-found\s*{[^}]*height:\s*calc\(100dvh - 4rem\)/)
   assert.match(css, /\.sheet \{[^}]*padding-bottom: var\(--sheet-pad\);/)
   assert.match(css, /body \{[^}]*padding-top: 2rem;/)
-  assert.match(css, /\.page-shell \{[^}]*padding-bottom: 2rem;/)
+  assert.match(css, /\.page-shell \{[^}]*padding-bottom: 0\.25rem;/)
   assert.doesNotMatch(css, /body \{[^}]*padding-block:/)
   assert.match(css, /\.page-shell \{[^}]*margin: 0 auto;/)
   assert.doesNotMatch(css, /\.page-shell \{[^}]*margin: 2rem auto;/)
@@ -214,7 +207,7 @@ test("every page uses the index sheet width token", () => {
     /@media \(max-width: 800px\) \{[\s\S]*?\.sheet \{[^}]*padding: var\(--sheet-pad\);/,
   )
   assert.match(css, /\.entry-list \{[^}]*gap: 0;/)
-  assert.match(css, /\.note-title \{[^}]*margin: var\(--space-block\) 0 0;/)
+  assert.match(css, /\.note-title \{[^}]*margin: 0;/)
   assert.doesNotMatch(css, /\.section\+\.section/)
   assert.match(css, /html \{[^}]*overflow-x: clip;[^}]*height: 100%;/)
   assert.match(css, /body \{[^}]*overflow-x: clip;/)
@@ -222,7 +215,7 @@ test("every page uses the index sheet width token", () => {
   assert.match(css, /\.rail-socials a::after \{[^}]*right: 0;[^}]*top: calc\(100% \+ 0\.5rem\);/)
   assert.match(css, /@media \(hover: none\) \{[\s\S]*?\.timeline-link::after \{[^}]*display: none;/)
   assert.match(css, /body \{[^}]*overflow-y: auto;/)
-  assert.match(css, /\.rail \{[^}]*min-height: calc\(100dvh - 4rem\);/)
+  assert.match(css, /\.rail \{[^}]*grid-row: 1 \/ -1;/)
 })
 
 test("hover URL previews derive from href without duplicated data attributes", () => {
@@ -243,7 +236,7 @@ test("home links to the standalone published note page", () => {
   assert.ok(home.includes('href="/notes/pretty-is-not-the-same-as-clear"'))
   assert.ok(home.includes("Pretty Is Not the Same as Clear"))
   assert.doesNotMatch(home, /I'd rather build something that answers their questions first/)
-  assert.ok(note.includes('<h1 class="page-title">Notes</h1>'))
+  assert.doesNotMatch(note, /<h1 class="page-title">Notes<\/h1>/)
   assert.ok(note.includes('<h2 class="note-title">Pretty Is Not the Same as Clear</h2>'))
   assert.ok(note.includes('datetime="2026-12-03"'))
   assert.ok(note.includes('href="https://nirjxr26.github.io/Portfolio/"'))
@@ -253,14 +246,10 @@ test("home links to the standalone published note page", () => {
   )
   assert.ok(sitemap.includes("<loc>https://nirjar.me/notes/pretty-is-not-the-same-as-clear/</loc>"))
   assert.ok(llms.includes("Pretty Is Not the Same as Clear"))
-  assert.ok(notesIndex.includes('href="/notes/pretty-is-not-the-same-as-clear"'))
-  assert.ok(notesIndex.includes('class="sheet-body"'))
-  assert.doesNotMatch(notesIndex, /Short notes on design/)
-  assert.doesNotMatch(notesIndex, /Published on:/)
 })
 
 test("content pages show breadcrumbs above the shared footer separator", () => {
-  for (const page of [home, projects, notesIndex, note]) {
+  for (const page of [home, projects, note]) {
     const breadcrumbs = page.indexOf('class="breadcrumbs"')
     const footerBar = page.indexOf('class="footer-bar"')
     assert.ok(breadcrumbs >= 0)
@@ -269,12 +258,12 @@ test("content pages show breadcrumbs above the shared footer separator", () => {
     assert.ok(page.includes('<span class="breadcrumbs-label">Navigation</span>'))
     assert.match(page, /<span class="breadcrumb-prefix" aria-hidden="true">\s*~ \/[^<]*<\/span>/)
   }
-  assert.ok(note.includes('href="/notes"'))
+  assert.doesNotMatch(note, /href="\/notes"/)
   assert.doesNotMatch(notFound, /breadcrumbs|footer-bar/)
 })
 
 test("pages expose robots meta, with noindex on the 404 page", () => {
-  for (const page of [home, projects, notesIndex, note, resumePage, sitemapPage]) {
+  for (const page of [home, projects, note, resumePage]) {
     assert.match(
       page,
       /<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">/,
@@ -294,28 +283,13 @@ test("content pages emit BreadcrumbList schema matching visible breadcrumbs", ()
       ],
     ],
     [
-      notesIndex,
-      [
-        ["Home", "https://nirjar.me/"],
-        ["Notes", "https://nirjar.me/notes/"],
-      ],
-    ],
-    [
       note,
       [
         ["Home", "https://nirjar.me/"],
-        ["Notes", "https://nirjar.me/notes/"],
         [
           "Pretty Is Not the Same as Clear",
           "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/",
         ],
-      ],
-    ],
-    [
-      sitemapPage,
-      [
-        ["Home", "https://nirjar.me/"],
-        ["Sitemap", "https://nirjar.me/sitemap/"],
       ],
     ],
   ]
@@ -350,7 +324,7 @@ test("note BlogPosting schema includes dateModified", () => {
 })
 
 test("pages advertise RSS and JSON feeds and the feeds list published notes", () => {
-  for (const page of [home, projects, notesIndex, note, sitemapPage, notFound]) {
+  for (const page of [home, projects, note, notFound]) {
     assert.ok(
       page.includes(
         '<link rel="alternate" type="application/rss+xml" title="Nirjar Goswami" href="/rss.xml">',
@@ -364,9 +338,6 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
   }
   assert.match(rss, /<rss version="2.0"/)
   assert.ok(rss.includes("<link>https://nirjar.me/notes/pretty-is-not-the-same-as-clear/</link>"))
-  assert.ok(
-    rss.includes("<link>https://nirjar.me/notes/parapet-checking-a-site-without-a-browser/</link>"),
-  )
   assert.ok(rss.includes("<pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>"))
   assert.ok(rss.includes("<lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>"))
   assert.ok(
@@ -376,22 +347,16 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
   )
   assert.equal(feedJson.version, "https://jsonfeed.org/version/1.1")
   assert.equal(feedJson.feed_url, "https://nirjar.me/feed.json")
-  assert.equal(feedJson.items.length, 2)
+  assert.equal(feedJson.items.length, 1)
   assert.equal(feedJson.items[0].url, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/")
   assert.equal(feedJson.items[0].date_published, "2026-12-03T00:00:00Z")
   assert.equal(feedJson.items[0].date_modified, "2026-12-06T00:00:00Z")
-  assert.equal(
-    feedJson.items[1].url,
-    "https://nirjar.me/notes/parapet-checking-a-site-without-a-browser/",
-  )
-  assert.equal(feedJson.items[1].date_published, "2026-11-12T00:00:00Z")
-  assert.equal(feedJson.items[1].date_modified, "2026-12-03T00:00:00Z")
   assert.ok(sitemap.includes("<loc>https://nirjar.me/rss.xml</loc>"))
   assert.ok(sitemap.includes("<loc>https://nirjar.me/feed.json</loc>"))
 })
 
 test("footer mentions RSS right after Resume", () => {
-  for (const page of [home, projects, notesIndex, note]) {
+  for (const page of [home, projects, note]) {
     const footer = page.slice(page.indexOf('class="footer-bar"'))
     assert.ok(footer.length > 0)
     const resume = footer.indexOf("Resume")
@@ -399,17 +364,13 @@ test("footer mentions RSS right after Resume", () => {
     assert.ok(resume >= 0)
     assert.ok(rss > resume)
     assert.ok(footer.includes('href="/rss.xml"'))
-    const siteMap = footer.indexOf("Site Map")
-    assert.ok(siteMap > rss)
-    assert.ok(footer.includes('href="/sitemap"'))
   }
 })
 
-test("footer bar ends at Site Map with no connect links row", () => {
-  for (const page of [home, projects, notesIndex, note]) {
+test("footer bar ends at RSS with no connect links row", () => {
+  for (const page of [home, projects, note]) {
     const footer = page.slice(page.indexOf('class="footer-bar"'))
     assert.ok(footer.length > 0)
-    assert.ok(footer.includes('href="/sitemap"'))
     assert.doesNotMatch(footer, /footer-links/)
     assert.doesNotMatch(footer, />Email</)
   }
@@ -418,7 +379,7 @@ test("footer bar ends at Site Map with no connect links row", () => {
   assert.doesNotMatch(css, /\.footer-links/)
   assert.match(
     css,
-    /\.lead,\s*\.section p,\s*\.timeline-copy,\s*\.compare-table \{[^}]*font-family: var\(--font-sans\);[^}]*font-size: calc\(1em - 1px\);/,
+    /\.lead,\s*\.section p,\s*\.timeline-copy,\s*\.compare-table \{[^}]*font-family: var\(--font-sans\);[^}]*font-size: 14px;/,
   )
   assert.match(css, /\.rail-home \{[^}]*display: block/)
   assert.match(css, /@media \(max-width: 800px\) \{[\s\S]*?width: 1\.125rem/)
@@ -582,97 +543,8 @@ test("machine services match old-site artefacts", async () => {
   assert.ok(home.includes("script-src 'self'"))
 })
 
-test("sitemap page shows tree of pages, subpages and others", async () => {
-  assert.ok(
-    sitemapPage
-      .replace(/\s+/g, " ")
-      .includes(
-        "An index of all public pages and external links available on this website, in one place.",
-      ),
-  )
-  assert.match(css, /font-family: "TX-02 Data"/)
-  assert.match(css, /\.tree-list \{[^}]*font-size: 0\.8rem;/)
-  assert.match(css, /@media \(max-width: 800px\) \{[\s\S]*?\.tree-list \{[^}]*font-size: 12px;/s)
-  assert.match(css, /\.tree-strong \{[^}]*font-weight: 700;/)
-  assert.match(css, /\.tree-medium \{[^}]*font-weight: 500;/)
-  assert.match(css, /\.sitemap-panel \{[^}]*background: var\(--panel\);/)
-  assert.doesNotMatch(css, /\.sitemap-card/)
-  assert.equal((sitemapPage.match(/class="sitemap-panel/g) || []).length, 2)
-  assert.ok(sitemapPage.includes(">nirjar.me/<"))
-  assert.doesNotMatch(css, /\.tree-list \{[^}]*font-weight:/)
-  assert.match(css, /\.tree-list \{[^}]*color: var\(--ink\);/)
-  for (const label of [
-    "nirjar.me/",
-    "index.md/",
-    "[ Agent view ]",
-    "projects/",
-    "notes/",
-    "pretty-is-not-the-same-as-clear/",
-    "parapet-checking-a-site-without-a-browser/",
-    "resume/",
-    "sitemap/",
-  ]) {
-    assert.ok(sitemapPage.includes(label), label)
-  }
-  for (const href of [
-    "/index.md",
-    "/projects/",
-    "/notes/",
-    "/notes/pretty-is-not-the-same-as-clear/",
-    "/notes/parapet-checking-a-site-without-a-browser/",
-    "/resume/",
-    "/sitemap/",
-  ]) {
-    assert.ok(sitemapPage.includes('href="' + href + '"'), href)
-  }
-  assert.doesNotMatch(sitemapPage, />api\//)
-  assert.doesNotMatch(sitemapPage, />Others</)
-  assert.doesNotMatch(sitemapPage, /humans\.txt/)
-  assert.doesNotMatch(sitemapPage, />bastion\//)
-  assert.match(sitemapPage, /href="https:\/\/github\.com\/nirjxr26"[^>]*target="_blank"/)
+test("home external links and not-found canonical", () => {
   assert.match(home, /href="https:\/\/mlflow\.org"[^>]*target="_blank"/)
-  const mainContent = sitemapPage.slice(0, sitemapPage.indexOf("<footer"))
-  assert.doesNotMatch(mainContent, /Disclaimer: All links below/)
-  for (const href of [
-    "/",
-    "/index.md",
-    "/projects/",
-    "/notes/",
-    "/notes/pretty-is-not-the-same-as-clear/",
-    "/notes/parapet-checking-a-site-without-a-browser/",
-    "/resume/",
-    "/sitemap/",
-  ]) {
-    const file =
-      href === "/"
-        ? "index.html"
-        : href.endsWith("/")
-          ? href.slice(1) + "index.html"
-          : href.slice(1)
-    await access(new URL("../dist/" + file, import.meta.url))
-  }
-  assert.ok(mainContent.includes("connect/"))
-  for (const label of [
-    "github.com/nirjxr26",
-    "linkedin.com/in/nirjxr",
-    "x.com/nirjxr",
-    "instagram.com/nirjar_goswami",
-    "mailto:nirjargoswami2626@gmail.com",
-  ]) {
-    assert.ok(mainContent.includes(">" + label + "<"), label)
-  }
-  for (const href of [
-    "https://github.com/nirjxr26",
-    "https://www.linkedin.com/in/nirjxr",
-    "https://x.com/nirjxr",
-    "https://instagram.com/nirjar_goswami",
-    "mailto:nirjargoswami2626@gmail.com",
-  ]) {
-    assert.ok(mainContent.includes('href="' + href + '"'), href)
-  }
-
-  assert.doesNotMatch(home, /interested (more|enough)/)
-  assert.ok(home.includes('href="/sitemap"'))
   assert.ok(notFound.includes('<link rel="canonical" href="https://nirjar.me/">'))
 })
 
@@ -689,10 +561,11 @@ test("csp sync helpers hash, diff and rewrite", () => {
 
 test("site-text helpers convert main content", () => {
   const html =
-    '<main><h1>Hello</h1><p>Text <a href="/x">link</a>.</p><img src="/i.png" alt="hidden"></main>'
+    '<main><div class="sheet-body"><h1>Hello</h1><p>Text <a href="/x">link</a>.</p><img src="/i.png" alt="hidden"></div><footer>Footer text</footer></main>'
   assert.ok(asSiteText(html).includes("HELLO"))
   assert.ok(asSiteText(html).includes("https://nirjar.me/x"))
   assert.ok(!asSiteText(html).includes("hidden"))
+  assert.ok(!asSiteText(html).includes("Footer text"))
   const markdown = asMarkdown(html)
   assert.ok(markdown.includes("# Hello"))
   assert.ok(markdown.includes("[link](https://nirjar.me/x)"))
@@ -703,8 +576,7 @@ test("built css guards against horizontal overflow", () => {
   assert.match(css, /html \{[^}]*overflow-x: clip;/)
   assert.match(css, /body \{[^}]*overflow-x: clip;/)
   assert.match(css, /\.page-shell \{[^}]*minmax\(0, var\(--sheet-width\)\)/)
-  assert.match(css, /\.tree-list \{[^}]*overflow-x: auto;/)
-  assert.match(css, /\.experience-logo \{[^}]*width: min\([^)]*\);/)
+  assert.match(css, /\.experience-logo \{[^}]*height: 100%;[^}]*object-fit: contain;/)
   assert.doesNotMatch(css, /100vw/)
   assert.doesNotMatch(css, /\.linux-logo/)
   assert.ok(home.includes('height="842"'))
@@ -715,14 +587,20 @@ test("built css guards against horizontal overflow", () => {
   assert.match(css, /\.note-article pre::-webkit-scrollbar/)
   assert.match(
     css,
+    /@media \(max-width: 800px\) \{[\s\S]*?\.note-article pre code,\s*\.terminal-block pre code \{[^}]*font-size: 11px;/,
+  )
+  assert.match(css, /\.entry-item > :last-child \{[^}]*margin-bottom: 0;/)
+  assert.match(
+    css,
     /\.compare-table th:first-child,\s*\.compare-table td:first-child \{[^}]*text-align: left;/,
   )
   assert.doesNotMatch(css, /\.terminal-block \{[^}]*border:/)
   assert.match(css, /\.note-date \{[^}]*margin-top: 0\.75rem;/)
   assert.match(css, /\.note-article \{[^}]*margin-top: var\(--space-block\);/)
+  assert.match(css, /\.section h2 \{[^}]*font-family: var\(--font-title\);/)
   assert.match(css, /\.note-date-sep \{[^}]*margin-inline: 0\.4rem;/)
   assert.doesNotMatch(css, /\.terminal-head/)
-  assert.match(css, /\.compare-table \{[^}]*font-size: calc\(1em - 1px\);/)
+  assert.match(css, /\.compare-table th \{[^}]*font-size: inherit;/)
   assert.match(css, /\.compare-table th,\s*\.compare-table td \{[^}]*text-align: center;/)
   assert.match(css, /\.note-article li \{[^}]*font-size: calc\(1em - 1px\);/)
   assert.match(css, /\.entry-item \{[^}]*padding-bottom: calc\(var\(--space-entry\) \* 0\.75\);/)
@@ -730,10 +608,17 @@ test("built css guards against horizontal overflow", () => {
     css,
     /\.entry-item \+ \.entry-item \{[^}]*padding-top: calc\(var\(--space-entry\) \* 0\.75\);/,
   )
-  assert.match(
-    css,
-    /\.sheet \{[^}]*border-radius: 24px 24px var\(--sheet-radius\) var\(--sheet-radius\);/,
-  )
+  assert.match(css, /\.sheet \{[^}]*border-radius: var\(--sheet-radius\);/)
+  assert.match(css, /\.page-shell \{[^}]*min-height: 100svh;/)
+  assert.match(css, /body \{[^}]*min-height: 100svh;/)
+  assert.match(css, /\.page-shell \{[^}]*min-height: 100vh;[^}]*min-height: 100svh;/)
+  assert.match(css, /\.rail \{[^}]*justify-content: space-between;/)
+  assert.match(css, /html \{[^}]*height: auto;/)
+  assert.match(css, /\.sheet \{[^}]*padding-top: 0\.75rem;/)
+  assert.match(css, /\.rail \{[^}]*padding: 0\.75rem 1\.25rem;/)
+  assert.match(css, /\.sheet \{[^}]*flex: 1;/)
+  assert.match(css, /\.page-shell \{[^}]*padding-bottom: 0;/)
+  assert.match(css, /\.page-shell \{[^}]*align-items: stretch;/)
   assert.match(css, /\.footer-bar \{[^}]*flex-direction: column;/)
   assert.match(css, /\.footer-sep:first-child \{[^}]*display: none;/)
   assert.ok(home.includes('class="footer-copyright"'))

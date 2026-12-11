@@ -1,17 +1,18 @@
 .page-shell {
   display: grid;
   grid-template-columns: var(--rail-width) minmax(0, var(--sheet-width));
+  grid-template-rows: minmax(0, 1fr) auto;
   width: min(100% - 2rem, calc(var(--rail-width) + var(--sheet-width)));
+  min-height: calc(100dvh - 2rem);
   margin: 0 auto;
-  padding-bottom: 2rem;
-  align-items: start;
+  padding-bottom: 0.25rem;
+  align-items: stretch;
 }
 
 .sheet {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: calc(100dvh - 4rem);
   background: var(--paper);
   padding: var(--sheet-pad);
   padding-bottom: var(--sheet-pad);
@@ -26,9 +27,9 @@
 .page-title {
   margin: 0;
   color: var(--accent);
-  font-family: var(--font-sans);
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
+  font-family: var(--font-title);
+  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
+  font-weight: 500;
   font-synthesis: weight;
   -webkit-text-stroke: 0.5px currentColor;
   line-height: 1.1;
@@ -48,7 +49,7 @@
 .timeline-copy,
 .compare-table {
   font-family: var(--font-sans);
-  font-size: calc(1em - 1px);
+  font-size: 14px;
 }
 
 .footer {
@@ -72,25 +73,60 @@
   margin-inline: 0.4rem;
 }
 
+.page-footer {
+  grid-column: 2;
+  margin-top: 0.25rem;
+  color: var(--rail-ink);
+}
+
+.page-footer .footer-bar {
+  border-top: 0;
+  padding-block: 1rem;
+}
+
+.page-footer .text-link {
+  color: var(--rail-ink);
+  text-decoration-color: color-mix(in srgb, var(--rail-ink) 55%, transparent);
+}
+
+.page-footer .text-link:hover,
+.page-footer .text-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 800px) {
+  .page-footer {
+    padding: 0 1.25rem 0.5rem;
+  }
+}
+
 @media (max-width: 800px) {
   .page-title {
-    font-size: 30px;
+    font-size: 36px;
   }
+
   .lead {
     hyphens: auto;
   }
 
   .page-shell {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
     margin: 0;
+    padding-bottom: 0;
   }
 
   .sheet {
+    flex: 1;
     width: 100%;
-    min-height: calc(100dvh - 5.125rem);
+    min-height: 0;
     padding: var(--sheet-pad);
-    border-radius: 24px 24px var(--sheet-radius) var(--sheet-radius);
+    padding-top: 0.75rem;
+    border-radius: var(--sheet-radius);
   }
 
   .footer-bar {

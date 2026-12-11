@@ -28,11 +28,8 @@ const MIME = {
 const PAGES = [
   "/",
   "/projects/",
-  "/notes/",
   "/notes/pretty-is-not-the-same-as-clear/",
-  "/notes/parapet-checking-a-site-without-a-browser/",
   "/resume/",
-  "/sitemap/",
   "/404.html",
 ]
 const WIDTHS = [1280, 850, 390, 360, 320]

@@ -1,14 +1,12 @@
 import { education } from "../data/education"
-import { notes } from "../data/notes"
 import { projects } from "../data/projects"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "../data/site"
+import { jsonResponse } from "../lib/http"
+import { latestModified } from "../lib/notes-feed"
 
 export async function GET() {
-  const lastModified = notes
-    .map((note) => note.modified)
-    .sort()
-    .at(-1)
-  const resume = {
+  const lastModified = latestModified()
+  return jsonResponse({
     $schema: "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
     meta: {
       canonical: SITE_URL + "/resume.json",
@@ -32,7 +30,7 @@ export async function GET() {
       return {
         ...(entry.meta ? { institution: entry.meta } : {}),
         ...(entry.metaHref ? { url: entry.metaHref } : {}),
-        summary: entry.text,
+        summary: `${entry.degree}, ${entry.detail}`,
         ...(startDate ? { startDate } : {}),
         ...(endDate ? { endDate } : {}),
       }
@@ -42,8 +40,5 @@ export async function GET() {
       description: project.description,
       url: project.href,
     })),
-  }
-  return new Response(JSON.stringify(resume, null, 2) + "\n", {
-    headers: { "Content-Type": "application/json; charset=utf-8" },
   })
 }

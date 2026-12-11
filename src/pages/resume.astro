@@ -1,29 +1,35 @@
 ---
 import "../styles/pages/resume.css"
+import PageHead from "../components/layout/PageHead.astro"
+import { createStructuredData } from "../lib/structured-data"
+
+const title = "Resume | Nirjar Goswami"
+const description = "Resume of Nirjar Goswami."
+const pageUrl = new URL("/resume/", Astro.site).href
+const structuredData = createStructuredData(new URL("/", Astro.site).href, {
+  title,
+  description,
+  url: pageUrl,
+})
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Resume of Nirjar Goswami." />
-    <meta
-      name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    <PageHead
+      title={title}
+      description={description}
+      canonicalURL={pageUrl}
+      structuredData={structuredData}
     />
-    <link rel="canonical" href={new URL("/resume/", Astro.site)} />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'"
-    />
-    <title>Resume | Nirjar Goswami</title>
   </head>
   <body class="resume-page-body">
-    <object class="resume-embed resume-standalone" data="/resume.pdf" type="application/pdf">
-      <iframe class="resume-frame" src="/resume.pdf" title="Resume of Nirjar Goswami">
-        <p>Your browser cannot display the PDF inline. <a href="/resume.pdf">Download the resume</a>.</p>
-      </iframe>
-    </object>
+    <iframe
+      class="resume-embed resume-standalone"
+      src="/resume.pdf"
+      title="Resume of Nirjar Goswami"
+    >
+      <p>Your browser cannot display the PDF inline. <a href="/resume.pdf">Download the resume</a>.</p>
+    </iframe>
   </body>
 </html>

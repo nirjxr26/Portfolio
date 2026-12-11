@@ -1,11 +1,12 @@
 ---
 import "../styles/global.css"
 import Breadcrumbs from "../components/layout/Breadcrumbs.astro"
+import PageHead from "../components/layout/PageHead.astro"
 import SideRail from "../components/layout/SideRail.astro"
 import type { BreadcrumbItem } from "../components/layout/Breadcrumbs.astro"
 import TextLink from "../components/ui/TextLink.astro"
-import { SITE_DESCRIPTION, SITE_NAME, SOCIAL_LINKS } from "../data/site"
-import { createStructuredData, structuredDataHash } from "../lib/structured-data"
+import { SITE_DESCRIPTION, SITE_NAME } from "../data/site"
+import { createStructuredData } from "../lib/structured-data"
 
 interface Props {
   title: string
@@ -30,15 +31,13 @@ const {
   headline,
   datePublished,
   dateModified,
-  robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  robots,
 } = Astro.props
 const year = new Date().getFullYear()
 const canonicalURL = Astro.url.pathname.startsWith("/404")
   ? new URL("/", Astro.site)
   : new URL(Astro.url.pathname, Astro.site)
 const siteURL = new URL("/", Astro.site).href
-const ogImageURL = new URL("/og-image.webp", Astro.site)
-const twitterHandle = "@" + new URL(SOCIAL_LINKS.x).pathname.replace(/^\//, "")
 const structuredData = createStructuredData(siteURL, {
   title,
   description,
@@ -49,19 +48,26 @@ const structuredData = createStructuredData(siteURL, {
   dateModified,
   breadcrumbs: showFooter ? breadcrumbs : undefined,
 })
-const structuredDataHashValue = structuredDataHash(structuredData)
 const footerLinks = [
   { label: "Resume", href: "/resume" },
   { label: "RSS", href: "/rss.xml" },
-  { label: "Site Map", href: "/sitemap" },
 ]
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <PageHead
+      title={title}
+      description={description}
+      canonicalURL={canonicalURL}
+      structuredData={structuredData}
+      robots={robots}
+      ogType={schemaType === "BlogPosting" ? "article" : "website"}
+      datePublished={datePublished}
+      dateModified={dateModified}
+      withFeeds
+    />
     <link
       rel="preload"
       href="/fonts/Stilu-Regular.woff2?v=1"
@@ -69,42 +75,13 @@ const footerLinks = [
       type="font/woff2"
       crossorigin
     />
-    <meta name="description" content={description} />
-    <meta name="author" content={name} />
-    <meta name="robots" content={robots} />
-    <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.svg" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="alternate" type="application/rss+xml" title={name} href="/rss.xml" />
-    <link rel="alternate" type="application/feed+json" title={name} href="/feed.json" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content={name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={ogImageURL} />
-    <meta property="og:image:type" content="image/webp" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={title} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageURL} />
-    <meta name="twitter:site" content={twitterHandle} />
-    <meta name="twitter:creator" content={twitterHandle} />
-    <meta name="color-scheme" content="light" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    {import.meta.env.PROD && (
-      <meta
-        http-equiv="Content-Security-Policy"
-        content={`default-src 'self'; script-src 'self' 'sha256-${structuredDataHashValue}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'`}
-      />
-    )}
-    <title>{title}</title>
-    <script type="application/ld+json" is:inline set:html={structuredData} />
+    <link
+      rel="preload"
+      href="/fonts/PP-Right-Slab-500.ttf?v=1"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
     <script src="/register-sw.js" defer></script>
   </head>
   <body id="top">
@@ -117,24 +94,28 @@ const footerLinks = [
         {showFooter && (
           <footer class="footer">
             <Breadcrumbs items={breadcrumbs} />
-            <div class="footer-bar">
-              <span class="footer-copyright">
-                © {year} {name}. All rights reserved.
-              </span>
-              <span class="footer-link-row">
-                {footerLinks.map((link) => (
-                  <>
-                    <span class="footer-sep" aria-hidden="true">
-                      |
-                    </span>
-                    <TextLink href={link.href}>{link.label}</TextLink>
-                  </>
-                ))}
-              </span>
-            </div>
           </footer>
         )}
       </main>
+      {showFooter && (
+        <div class="footer page-footer">
+          <div class="footer-bar">
+            <span class="footer-copyright">
+              © {year} {name}. All rights reserved.
+            </span>
+            <span class="footer-link-row">
+              {footerLinks.map((link) => (
+                <>
+                  <span class="footer-sep" aria-hidden="true">
+                    |
+                  </span>
+                  <TextLink href={link.href}>{link.label}</TextLink>
+                </>
+              ))}
+            </span>
+          </div>
+        </div>
+      )}
     </div>
   </body>
 </html>

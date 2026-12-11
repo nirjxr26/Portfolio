@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import TextLink from "../ui/TextLink.astro"
+import "../../styles/pages/not-found.css"
+
+interface Props {
+  code: string
+  message: string
+}
+
+const { code, message } = Astro.props
+---
+
+<BaseLayout
+  title={`${code} | Nirjar Goswami`}
+  description={message}
+  showFooter={false}
+  robots="noindex, nofollow"
+>
+  <div class="not-found">
+    <h1 class="page-title">{code}</h1>
+    <p class="lead">{message}</p>
+    <p>
+      <TextLink href="/">Go to Home</TextLink> or{" "}
+      <TextLink href="/projects">View Projects</TextLink>.
+    </p>
+  </div>
+</BaseLayout>

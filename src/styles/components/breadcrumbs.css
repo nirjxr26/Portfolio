@@ -3,8 +3,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.5rem 2rem;
-  padding-block: var(--space-para);
-  border-top: 1px solid var(--hairline);
+  padding-block: var(--space-para) 0;
 }
 
 .breadcrumbs-label {
@@ -38,4 +37,27 @@
 .breadcrumb-prefix,
 .breadcrumb-sep {
   color: var(--muted);
+}
+
+@media (max-width: 800px) {
+  .breadcrumbs {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .breadcrumbs-trail {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumb-prefix {
+    white-space: nowrap;
+  }
+
+  .breadcrumbs ol {
+    flex: 1;
+    min-width: 0;
+    gap: 0.35rem 0.5rem;
+  }
 }

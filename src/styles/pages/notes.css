@@ -1,8 +1,9 @@
 .note-title {
-  margin: var(--space-block) 0 0;
+  margin: 0;
+  font-family: var(--font-title);
   color: var(--ink);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 500;
   line-height: 1.15;
 }
 
@@ -43,6 +44,7 @@
 }
 
 .note-article li {
+  font-family: var(--font-sans);
   font-size: calc(1em - 1px);
 }
 
@@ -109,6 +111,10 @@
   border-bottom: 1px solid var(--hairline);
 }
 
+.compare-table th {
+  font-size: inherit;
+}
+
 .compare-table tbody tr:last-child > * {
   border-bottom: 0;
 }
@@ -146,4 +152,15 @@
 
 .note-article {
   margin-top: var(--space-block);
+}
+
+@media (max-width: 800px) {
+  .note-article code {
+    font-size: 0.85em;
+  }
+
+  .note-article pre code,
+  .terminal-block pre code {
+    font-size: 11px;
+  }
 }

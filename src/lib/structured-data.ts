@@ -64,7 +64,12 @@ export function createStructuredData(siteURL: string, page: PageSchemaOptions): 
         "@id": personId,
         name: SITE_NAME,
         url: siteURL,
-        sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
+        sameAs: [
+          SOCIAL_LINKS.github,
+          SOCIAL_LINKS.linkedin,
+          SOCIAL_LINKS.x,
+          SOCIAL_LINKS.instagram,
+        ],
       },
       {
         "@type": "WebSite",

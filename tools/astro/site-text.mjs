@@ -1,17 +1,19 @@
 import { readFile, writeFile } from "node:fs/promises"
 import siteData from "../../src/data/site.json" with { type: "json" }
+import notesData from "../../src/data/notes.json" with { type: "json" }
 import { convert } from "html-to-text"
 
 export const SITE_URL = siteData.url
 
-const HOME_DESCRIPTION =
-  "Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and cybersecurity."
+const HOME_DESCRIPTION = siteData.homeDescription
 const CONTACT_LINES = [
   "- Website: " + SITE_URL,
   "- GitHub: " + siteData.socials.github,
   "- LinkedIn: " + siteData.socials.linkedin,
   "- X (Twitter): " + siteData.socials.x,
+  "- Instagram: " + siteData.socials.instagram,
   "- Email: " + siteData.socials.email.replace(/^mailto:/, ""),
+  "- Resume: " + SITE_URL + siteData.socials.resume,
   "- RSS feed: " + SITE_URL + "/rss.xml",
 ]
 
@@ -22,7 +24,7 @@ const textSelectors = [
 ]
 export const asSiteText = (html) =>
   convert(html, {
-    baseElements: { selectors: ["main"], returnDomByDefault: false },
+    baseElements: { selectors: [".sheet-body"], returnDomByDefault: false },
     selectors: textSelectors,
     wordwrap: false,
   })
@@ -41,7 +43,7 @@ const markdownHeading = (level) => (elem, walk, builder) => {
 }
 export const asMarkdown = (html) =>
   convert(html, {
-    baseElements: { selectors: ["main"], returnDomByDefault: false },
+    baseElements: { selectors: [".sheet-body"], returnDomByDefault: false },
     formatters: {
       markdownLink,
       markdownH1: markdownHeading(1),
@@ -74,6 +76,7 @@ export function siteTextIntegration() {
           .filter((path) => !/\.(html|md|txt|xml)$/.test(path) || path === "/404.html")
           .filter((path) => path !== "/404" && path !== "/404/" && path !== "/404.html")
           .filter((path) => !path.endsWith("/404"))
+          .filter((path) => path !== "/500" && path !== "/500/" && path !== "/500.html")
           .map((path) => (path.endsWith("/") ? path : `${path}/`))
           .sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b)))
         const pageFiles = paths.map((path) =>
@@ -93,18 +96,22 @@ rss: "${SITE_URL}/rss.xml"
 
 ${asMarkdown(homeHtml).trim()}
 `
-        // Keep lastmod in sync with src/data/notes.ts `modified` dates.
-        const latestModified = "2026-12-06"
+        const latestModified =
+          notesData
+            .map((note) => note.modified)
+            .sort()
+            .at(-1) ?? new Date().toISOString().slice(0, 10)
+        const noteLastModified = Object.fromEntries(
+          notesData.map((note) => ["/notes/" + note.slug + "/", note.modified]),
+        )
         const pageSitemapMeta = {
           "/": { changefreq: "weekly", priority: "1.0" },
-          "/notes/": { changefreq: "weekly", priority: "0.9" },
           "/projects/": { changefreq: "monthly", priority: "0.9" },
-          "/sitemap/": { changefreq: "weekly", priority: "0.7" },
         }
         const sitemapEntries = [
           ...paths.map((path) => ({
             loc: new URL(path, SITE_URL).href,
-            lastmod: latestModified,
+            lastmod: noteLastModified[path] ?? latestModified,
             ...(pageSitemapMeta[path] ?? { changefreq: "monthly", priority: "0.8" }),
           })),
           {

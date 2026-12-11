@@ -5,12 +5,13 @@
 
 .section h2 {
   margin: 0 0 var(--space-block);
+  font-family: var(--font-title);
   color: var(--accent);
-  font-size: clamp(1.15rem, 2vw, 1.35rem);
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
   line-height: 1.2;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .section-main > :last-child {
@@ -30,9 +31,12 @@
 
 @media (max-width: 800px) {
   .section h2 {
-    font-size: 20px;
+    font-size: 24px;
   }
   .section p {
     hyphens: auto;
+  }
+  .section-aside {
+    font-size: 0.8125rem;
   }
 }

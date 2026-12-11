@@ -10,6 +10,14 @@
 }
 
 @font-face {
+  font-family: "PP Right Slab";
+  src: url("/fonts/PP-Right-Slab-500.ttf?v=1") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "TX-02 Data";
   src: url("/fonts/tx02-data-regular.woff2?v=1") format("woff2");
   font-weight: 400;
@@ -36,6 +44,7 @@
   --accent: #d97706;
   --link: #1a5fb4;
   --font-sans: "Stilu";
+  --font-title: "PP Right Slab", var(--font-sans);
   --rail-width: 5rem;
   --sheet-width: 828px;
   --sheet-radius: 10px;
@@ -85,7 +94,15 @@ body {
     --sheet-radius: 8px;
   }
 
+  html {
+    height: auto;
+  }
+
   body {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-y: visible;
     padding-top: 0;
     font-size: 14px;
   }

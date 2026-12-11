@@ -1,34 +1,80 @@
+.section h2 {
+  letter-spacing: 0.08em;
+}
+
 .section-split .section-aside {
   float: right;
   width: min(3.5rem, 42%);
   margin: 0 0 0 1rem;
 }
 
-.section-mark {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0 auto;
+.notes-list p {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.notes-list p + p {
+  margin-top: 0.5rem;
 }
 
 .experience-body {
-  display: flow-root;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(4.3rem, 27%);
+  align-items: stretch;
+  gap: var(--space-block);
+}
+
+.experience-body-compact {
+  grid-template-columns: minmax(0, 1fr) min(3.5rem, 23%);
+}
+
+.experience-copy {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.experience-logo-wrap {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .experience-logo {
-  float: right;
+  position: absolute;
+  inset: 0;
   display: block;
-  width: min(4.3rem, 27%);
-  height: auto;
-  margin-left: 1rem;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
-.experience-body > p:last-child {
+.experience-copy > p:last-child {
   margin-bottom: 0;
 }
 
 @media (max-width: 800px) {
+  .experience-body {
+    display: flow-root;
+  }
+
+  .experience-logo-wrap {
+    display: contents;
+  }
+
   .experience-logo {
-    margin-bottom: 1rem;
+    position: static;
+    float: right;
+    width: min(4.3rem, 27%);
+    height: auto;
+    margin: 0 0 1rem 1rem;
+  }
+
+  .experience-body-compact .experience-logo {
+    width: min(3.5rem, 23%);
   }
 }

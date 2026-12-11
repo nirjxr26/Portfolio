@@ -1,15 +1,13 @@
-import { projects } from "../../data/projects"
+import { projectAnchor, projects } from "../../data/projects"
+import { jsonResponse } from "../../lib/http"
 
 export async function GET() {
-  const data = {
+  return jsonResponse({
     projects: projects.map((project) => ({
       name: project.title,
       summary: project.description,
       repo: project.href,
-      case_study: "/projects#" + project.title.toLowerCase(),
+      case_study: "/projects#" + projectAnchor(project),
     })),
-  }
-  return new Response(JSON.stringify(data, null, 2) + "\n", {
-    headers: { "Content-Type": "application/json; charset=utf-8" },
   })
 }

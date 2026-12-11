@@ -28,16 +28,6 @@
       "source": "/favicon-512x512.svg",
       "destination": "/assets/brand/favicons/favicon-512x512.svg",
       "permanent": true
-    },
-    {
-      "source": "/notes/parapet-rust-site-verifier",
-      "destination": "/notes/parapet-checking-a-site-without-a-browser",
-      "permanent": true
-    },
-    {
-      "source": "/notes/parapet-rust-site-verifier/",
-      "destination": "/notes/parapet-checking-a-site-without-a-browser/",
-      "permanent": true
     }
   ],
   "headers": [
@@ -46,7 +36,7 @@
       "headers": [
         {
           "key": "X-Frame-Options",
-          "value": "DENY"
+          "value": "SAMEORIGIN"
         },
         {
           "key": "X-Content-Type-Options",
@@ -90,7 +80,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'sha256-wzey4BomqOlcJI38M9oLTt/IQ0h8qvv83A9tmqHKkXk=' 'sha256-wQaQUIHo8Flcwxgxpj4VFNm+Ck/dCHJOHEMUj8Jqjgo=' 'sha256-HJHE8mcoT3Z/ijLoHVR6PTxIbu7SZyK16Zg8afeGThY=' 'sha256-jIIwYNBYjz27UzAvzFmBHyUJ/zxR4RBfVADaCplZ5AM=' 'sha256-5O/3GFARaFkt5jThmDxANTk3CDG3d6qaBHlmE6Bdsww=' 'sha256-IvIC/LRkh1tDrbaZ3fLkev2/Hk2SnSFTCGsd7KKt+oc=' 'sha256-XWP/SRiQZHxZ9MBCNS6u6BtEPVtMk93wYtwjpLnK108='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; upgrade-insecure-requests; block-all-mixed-content"
+          "value": "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; object-src 'none'; script-src 'self' 'sha256-DUsJQFg6B8gnsR13DyQrY/qIREMoWPxWZYimTysJE0I=' 'sha256-4j6JCmL8uaEtUvlgPCHtZgZrlHYX28A0wBKaY7IAl8Y=' 'sha256-aFk3Wj5Rj19cp6xvESkrU1ot+iVaQMrOHZhp+jSuJsM=' 'sha256-WxlwDH8mEBL2oIe75rdUHIHA9pJVlazOn81fUtuXcSA=' 'sha256-B+pP8mDgQ359TZoydC+1yXX69QC4EkiOn7HptHUJHcw=' 'sha256-qwGvSx3lwLNbh/SnGhub4WzmjFm43q3JXVGXXk4o1Ng='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests; block-all-mixed-content"
         },
         {
           "key": "Cache-Control",

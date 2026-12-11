@@ -18,14 +18,14 @@ a:focus-visible {
 
 .text-link,
 .rail-home,
-.rail-socials a,
+.social-links a,
 .timeline-link {
   position: relative;
 }
 
 .text-link::after,
 .rail-home::after,
-.rail-socials a::after,
+.social-links a::after,
 .timeline-link::after {
   content: attr(href);
   position: absolute;
@@ -55,8 +55,8 @@ a:focus-visible {
 .text-link:focus-visible::after,
 .rail-home:hover::after,
 .rail-home:focus-visible::after,
-.rail-socials a:hover::after,
-.rail-socials a:focus-visible::after,
+.social-links a:hover::after,
+.social-links a:focus-visible::after,
 .timeline-link:hover::after,
 .timeline-link:focus-visible::after {
   opacity: 1;
@@ -93,8 +93,16 @@ a:focus-visible {
 @media (hover: none) {
   .text-link::after,
   .rail-home::after,
-  .rail-socials a::after,
+  .social-links a::after,
   .timeline-link::after {
     display: none;
   }
+}
+
+.social-icon-outline svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }

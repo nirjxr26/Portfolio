@@ -2,9 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro"
 import TextLink from "../../components/ui/TextLink.astro"
 import { notes } from "../../data/notes"
+import { formatDate } from "../../lib/date"
 import "../../styles/pages/notes.css"
 
-const note = notes[0]!
+const note = notes.find((item) => item.slug === "pretty-is-not-the-same-as-clear")!
 ---
 
 <BaseLayout
@@ -14,16 +15,15 @@ const note = notes[0]!
   headline={note.title}
   datePublished={note.published}
   dateModified={note.modified}
-  breadcrumbs={[
-    { label: "Home", href: "/" },
-    { label: "Notes", href: "/notes" },
-    { label: note.title },
-  ]}
+  breadcrumbs={[{ label: "Home", href: "/" }, { label: note.title }]}
 >
-  <h1 class="page-title">Notes</h1>
   <h2 class="note-title">{note.title}</h2>
   <p class="lead note-date">
-    Published on: <time datetime={note.published}>{note.published}</time>
+    Published on: <time datetime={note.published}>{formatDate(note.published)}</time>
+    <span class="note-date-sep" aria-hidden="true">
+      |
+    </span>
+    Updated on: <time datetime={note.modified}>{formatDate(note.modified)}</time>
   </p>
 
   <article class="section note-article">
