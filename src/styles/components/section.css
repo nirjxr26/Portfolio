@@ -24,19 +24,11 @@
   text-align: justify;
 }
 
-.section-aside {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
 @media (max-width: 800px) {
   .section h2 {
     font-size: 24px;
   }
   .section p {
     hyphens: auto;
-  }
-  .section-aside {
-    font-size: 0.8125rem;
   }
 }

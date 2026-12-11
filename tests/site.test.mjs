@@ -379,7 +379,7 @@ test("footer bar ends at RSS with no connect links row", () => {
   assert.doesNotMatch(css, /\.footer-links/)
   assert.match(
     css,
-    /\.lead,\s*\.section p,\s*\.timeline-copy,\s*\.compare-table \{[^}]*font-family: var\(--font-sans\);[^}]*font-size: 14px;/,
+    /\.lead,\s*\.section p,\s*\.timeline-copy \{[^}]*font-family: var\(--font-sans\);[^}]*font-size: 14px;/,
   )
   assert.match(css, /\.rail-home \{[^}]*display: block/)
   assert.match(css, /@media \(max-width: 800px\) \{[\s\S]*?width: 1\.125rem/)
@@ -581,27 +581,19 @@ test("built css guards against horizontal overflow", () => {
   assert.doesNotMatch(css, /\.linux-logo/)
   assert.ok(home.includes('height="842"'))
   assert.doesNotMatch(home, /mixed-photo/)
-  assert.match(css, /\.terminal-block pre code \{[^}]*font-size: 12px;/)
   assert.match(css, /\.note-article pre code \{[^}]*font-size: 12px;/)
-  assert.match(css, /\.note-article pre,\s*\.table-wrap \{[^}]*scrollbar-width: none;/)
+  assert.match(css, /\.note-article pre \{[^}]*scrollbar-width: none;/)
   assert.match(css, /\.note-article pre::-webkit-scrollbar/)
   assert.match(
     css,
-    /@media \(max-width: 800px\) \{[\s\S]*?\.note-article pre code,\s*\.terminal-block pre code \{[^}]*font-size: 11px;/,
+    /@media \(max-width: 800px\) \{[\s\S]*?\.note-article pre code \{[^}]*font-size: 11px;/,
   )
   assert.match(css, /\.entry-item > :last-child \{[^}]*margin-bottom: 0;/)
-  assert.match(
-    css,
-    /\.compare-table th:first-child,\s*\.compare-table td:first-child \{[^}]*text-align: left;/,
-  )
-  assert.doesNotMatch(css, /\.terminal-block \{[^}]*border:/)
   assert.match(css, /\.note-date \{[^}]*margin-top: 0\.75rem;/)
   assert.match(css, /\.note-article \{[^}]*margin-top: var\(--space-block\);/)
   assert.match(css, /\.section h2 \{[^}]*font-family: var\(--font-title\);/)
   assert.match(css, /\.note-date-sep \{[^}]*margin-inline: 0\.4rem;/)
   assert.doesNotMatch(css, /\.terminal-head/)
-  assert.match(css, /\.compare-table th \{[^}]*font-size: inherit;/)
-  assert.match(css, /\.compare-table th,\s*\.compare-table td \{[^}]*text-align: center;/)
   assert.match(css, /\.note-article li \{[^}]*font-size: calc\(1em - 1px\);/)
   assert.match(css, /\.entry-item \{[^}]*padding-bottom: calc\(var\(--space-entry\) \* 0\.75\);/)
   assert.match(

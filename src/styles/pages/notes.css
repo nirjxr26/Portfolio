@@ -52,101 +52,16 @@
   margin-top: 0.35rem;
 }
 
-.note-article pre .tok-k {
-  color: #6d28d9;
-}
-
-.note-article pre .tok-t {
-  color: #0e7490;
-}
-
-.note-article pre .tok-s {
-  color: #b45309;
-}
-
-.note-article pre .tok-f {
-  color: #1d4ed8;
-}
-
-.terminal-block {
-  margin: 0 0 var(--space-para);
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.terminal-block pre {
-  margin: 0;
-  border-radius: 0;
-  background: var(--panel);
-}
-
-.terminal-block pre code {
-  font-size: 12px;
-}
-
-.terminal-block .tok-pass {
-  color: #15803d;
-  font-weight: 700;
-}
-
-.table-wrap {
-  overflow-x: auto;
-  margin: 0 0 var(--space-para);
-  border: 1px solid var(--hairline);
-  border-radius: 8px;
-}
-
-.compare-table {
-  border-collapse: collapse;
-  width: 100%;
-  min-width: 30rem;
-}
-
-.compare-table th,
-.compare-table td {
-  padding: 0.6rem 0.8rem;
-  font-size: inherit;
-  text-align: center;
-  vertical-align: top;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.compare-table th {
-  font-size: inherit;
-}
-
-.compare-table tbody tr:last-child > * {
-  border-bottom: 0;
-}
-
-.compare-table .col-parapet {
-  background: rgba(37, 99, 235, 0.08);
-}
-
-.compare-table th:first-child,
-.compare-table td:first-child {
-  text-align: left;
-}
-
-.table-sub {
-  display: block;
-  margin-top: 0.15rem;
-  color: var(--muted);
-  font-size: 0.78em;
-}
-
 .note-date-sep {
   margin-inline: 0.4rem;
 }
 
-.note-article pre,
-.table-wrap {
+.note-article pre {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-.note-article pre::-webkit-scrollbar,
-.table-wrap::-webkit-scrollbar {
+.note-article pre::-webkit-scrollbar {
   display: none;
 }
 
@@ -159,8 +74,7 @@
     font-size: 0.85em;
   }
 
-  .note-article pre code,
-  .terminal-block pre code {
+  .note-article pre code {
     font-size: 11px;
   }
 }

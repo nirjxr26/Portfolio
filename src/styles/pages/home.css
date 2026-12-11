@@ -2,12 +2,6 @@
   letter-spacing: 0.08em;
 }
 
-.section-split .section-aside {
-  float: right;
-  width: min(3.5rem, 42%);
-  margin: 0 0 0 1rem;
-}
-
 .notes-list p {
   margin: 0;
   line-height: 1.3;

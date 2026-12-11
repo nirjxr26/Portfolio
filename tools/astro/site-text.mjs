@@ -190,7 +190,11 @@ export function siteTextDevPlugin() {
     name: "site-text-dev",
     apply: "serve",
     configureServer(server) {
-      const files = { "/llms.txt": "llms.txt", "/index.md": "index.md" }
+      const files = {
+        "/llms.txt": "llms.txt",
+        "/index.md": "index.md",
+        "/sitemap.xml": "sitemap.xml",
+      }
       for (const [path, file] of Object.entries(files)) {
         server.middlewares.use(path, async (request, response, next) => {
           if (request.method !== "GET" && request.method !== "HEAD") return next()
@@ -198,7 +202,11 @@ export function siteTextDevPlugin() {
             const contents = await readFile(new URL(`dist/${file}`, projectRoot), "utf8")
             response.setHeader(
               "Content-Type",
-              path.endsWith(".md") ? "text/markdown; charset=utf-8" : "text/plain; charset=utf-8",
+              path.endsWith(".md")
+                ? "text/markdown; charset=utf-8"
+                : path.endsWith(".xml")
+                  ? "application/xml; charset=utf-8"
+                  : "text/plain; charset=utf-8",
             )
             response.end(request.method === "HEAD" ? undefined : contents)
           } catch (error) {
