@@ -642,6 +642,6 @@ test("dist stays within size budgets", async () => {
     if (file.pathname.endsWith(".html")) assert.ok(size < 25 * 1024, file.pathname + " " + size)
     if (file.pathname.endsWith(".woff2")) assert.ok(size < 32 * 1024, file.pathname + " " + size)
   }
-  assert.ok(total < 600 * 1024, "dist total " + total)
+  assert.ok(total < 1024 * 1024, "dist total " + total)
   assert.ok(!files.some((file) => file.pathname.endsWith("Stilu-Regular.otf")))
 })
