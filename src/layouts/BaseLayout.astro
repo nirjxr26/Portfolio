@@ -34,8 +34,7 @@ const {
   robots,
 } = Astro.props
 const year = new Date().getFullYear()
-const isErrorPage =
-  Astro.url.pathname.startsWith("/404") || Astro.url.pathname.startsWith("/500")
+const isErrorPage = Astro.url.pathname.startsWith("/404") || Astro.url.pathname.startsWith("/500")
 const canonicalURL = isErrorPage
   ? new URL("/", Astro.site)
   : new URL(Astro.url.pathname, Astro.site)
