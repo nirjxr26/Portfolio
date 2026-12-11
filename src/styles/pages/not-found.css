@@ -1,0 +1,32 @@
+.sheet-not-found {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, var(--sheet-width));
+  display: grid;
+  place-items: center;
+  height: calc(100dvh - 4rem);
+  overflow: hidden;
+  text-align: center;
+}
+
+.not-found {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  max-width: 34rem;
+}
+
+.not-found > * {
+  margin: 0;
+}
+
+.not-found .lead {
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .sheet-not-found {
+    height: calc(100dvh - 2rem);
+    min-height: 0;
+  }
+}

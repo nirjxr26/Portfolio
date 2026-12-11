@@ -1,0 +1,35 @@
+---
+import "../styles/pages/resume.css"
+import PageHead from "../components/layout/PageHead.astro"
+import { createStructuredData } from "../lib/structured-data"
+
+const title = "Resume | Nirjar Goswami"
+const description = "Resume of Nirjar Goswami."
+const pageUrl = new URL("/resume/", Astro.site).href
+const structuredData = createStructuredData(new URL("/", Astro.site).href, {
+  title,
+  description,
+  url: pageUrl,
+})
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <PageHead
+      title={title}
+      description={description}
+      canonicalURL={pageUrl}
+      structuredData={structuredData}
+    />
+  </head>
+  <body class="resume-page-body">
+    <iframe
+      class="resume-embed resume-standalone"
+      src="/resume.pdf"
+      title="Resume of Nirjar Goswami"
+    >
+      <p>Your browser cannot display the PDF inline. <a href="/resume.pdf">Download the resume</a>.</p>
+    </iframe>
+  </body>
+</html>

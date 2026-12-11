@@ -1,0 +1,30 @@
+.entry-list {
+  display: grid;
+  gap: 0;
+}
+
+.entry-item {
+  padding-bottom: calc(var(--space-entry) * 0.75);
+}
+
+.entry-item > :last-child {
+  margin-bottom: 0;
+}
+
+.entry-item + .entry-item {
+  padding-top: calc(var(--space-entry) * 0.75);
+  border-top: 1px solid var(--ink-12);
+}
+
+.section .entry-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: manual;
+  text-transform: none;
+}

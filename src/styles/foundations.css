@@ -1,0 +1,118 @@
+@font-face {
+  font-family: "Stilu";
+  src:
+    local("Stilu"),
+    local("Stilu-Regular"),
+    url("/fonts/Stilu-Regular.woff2?v=1") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PP Right Slab";
+  src: url("/fonts/PP-Right-Slab-500.ttf?v=1") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TX-02 Data";
+  src: url("/fonts/tx02-data-regular.woff2?v=1") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TX-02 Data";
+  src: url("/fonts/tx02-data-bold.woff2?v=1") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --page: #484848;
+  --paper: #ffffff;
+  --ink: #1d1d1f;
+  --rail-ink: #d0d2d4;
+  --muted: #5f6368;
+  --hairline: #d8d8dc;
+  --accent: #d97706;
+  --link: #1a5fb4;
+  --font-sans: "Stilu";
+  --font-title: "PP Right Slab", var(--font-sans);
+  --rail-width: 5rem;
+  --sheet-width: 828px;
+  --sheet-radius: 10px;
+  --sheet-pad: clamp(1rem, 2.5vw, 2rem);
+  --space-section: 2.75rem;
+  --space-block: 1.25rem;
+  --space-para: 1rem;
+  --space-entry: 2rem;
+  --space-tight: 0.35rem;
+  --panel: #f5f5f7;
+  --branch: #9a9aa0;
+  --ink-12: rgba(29, 29, 31, 0.12);
+  --link-50: rgba(26, 95, 180, 0.5);
+  --dot: #c7c7cb;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  height: 100%;
+  background: var(--page);
+}
+
+body {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: clip;
+  padding-top: 2rem;
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 800px) {
+  :root {
+    --sheet-radius: 8px;
+  }
+
+  html {
+    height: auto;
+  }
+
+  body {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-y: visible;
+    padding-top: 0;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

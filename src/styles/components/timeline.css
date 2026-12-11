@@ -1,0 +1,54 @@
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--hairline);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: var(--space-entry);
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  margin: 8px 0 0 1.5px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.section .timeline-copy {
+  margin: 0;
+}
+
+.timeline-meta {
+  display: block;
+  margin-top: var(--space-tight);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+
+.timeline-period {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}

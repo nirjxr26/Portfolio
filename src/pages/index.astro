@@ -1,0 +1,182 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import EducationTimeline from "../components/home/EducationTimeline.astro"
+import Section from "../components/ui/Section.astro"
+import TextLink from "../components/ui/TextLink.astro"
+import { education } from "../data/education"
+import { noteHref, notes } from "../data/notes"
+import { projectAnchor, projects } from "../data/projects"
+import { SITE_HOME_DESCRIPTION } from "../data/site"
+import "../styles/pages/home.css"
+
+const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
+  const project = projects.find((item) => item.title === name)!
+  return {
+    ...project,
+    anchor: projectAnchor(project),
+    body: project.description.replace(new RegExp(`^${project.title}\\s+`), ""),
+  }
+})
+---
+
+<BaseLayout title="Nirjar Goswami" description={SITE_HOME_DESCRIPTION} schemaType="ProfilePage">
+  <h1 class="page-title">Nirjar Goswami</h1>
+  <p class="lead">
+    Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and cybersecurity. My
+    interests are fairly broad: learning how these areas fit together rather than specializing in
+    one of them.
+  </p>
+
+  <Section title="What I Work With">
+    <div class="experience-body">
+      <div class="experience-logo-wrap">
+        <img
+          class="experience-logo"
+          src="/assets/images/logos/mixed.svg"
+          alt="AWS, MLflow, Grafana, Datadog and Ghidra"
+          width="163"
+          height="842"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="experience-copy">
+        <p>
+          I've worked with DevOps tools such as Docker, Kubernetes, Argo CD, Jenkins, GitHub
+          Actions, Ansible and Helm. For monitoring I use Prometheus, Grafana, Datadog and
+          OpenTelemetry, for logging the ELK Stack and Loki, and for supply chain security Cosign,
+          Trivy and Renovate. On the MLOps side, I've used{" "}
+          <TextLink href="https://mlflow.org" external>
+            MLflow
+          </TextLink>{" "}
+          for model tracking and automated retraining.
+        </p>
+        <p>
+          In the cloud, I mainly work with AWS, across compute, storage, data and delivery: EC2, S3,
+          RDS, Lambda, CloudFront, ECS and EKS, with CloudTrail for auditing. I provision and manage
+          this infrastructure with Terraform, secure it across the network, data, application,
+          container and workload layers, then validate the posture with{" "}
+          <TextLink href="https://aws.amazon.com/security-hub/cspm/" external>
+            CSPM
+          </TextLink>
+          .
+        </p>
+        <p>
+          In cybersecurity, I've worked across reconnaissance, enumeration, VAPT, risk assessment
+          and reporting, along with laws, regulations and compliance. I'm currently most interested
+          in reverse engineering, where I use{" "}
+          <TextLink href="https://ghidra-sre.org/" external>
+            Ghidra
+          </TextLink>{" "}
+          for static analysis and am getting familiar with{" "}
+          <TextLink href="https://x64dbg.com/" external>
+            x64dbg
+          </TextLink>{" "}
+          and{" "}
+          <TextLink href="https://sourceware.org/gdb/" external>
+            GDB
+          </TextLink>{" "}
+          for dynamic analysis of Windows binaries.
+        </p>
+        <p>
+          Because most of this runs on Linux, I'm comfortable with the terminal, shell scripting,
+          networking and managing those environments.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Selected Projects">
+    <p>These are the two projects I put the most effort into and spent most of my time on.</p>
+    {featuredProjects.map((project) => (
+      <p>
+        <TextLink href={`/projects#${project.anchor}`}>{project.title}</TextLink> {project.body}
+      </p>
+    ))}
+    <p>
+      Besides these,{" "}
+      <TextLink href="https://github.com/nirjxr26/HookDrop" external>
+        HookDrop
+      </TextLink>{" "}
+      is a Go webhook receiver with a GitOps pipeline around it,{" "}
+      <TextLink href="https://github.com/nirjxr26/Kost" external>
+        Kost
+      </TextLink>{" "}
+      finds over-provisioned Kubernetes workloads and tells you how to fix them,{" "}
+      <TextLink href="https://github.com/nirjxr26/DeployLens" external>
+        DeployLens
+      </TextLink>{" "}
+      puts GitHub Actions and AWS CodeDeploy on a single timeline, and{" "}
+      <TextLink href="https://github.com/nirjxr26/parapet" external>
+        Parapet
+      </TextLink>{" "}
+      is a Rust tool that checks a built static site for broken anchors, dead sitemap URLs and CSP
+      hash mismatches.
+    </p>
+    <p>
+      I've worked on several more projects. You can find more of my work on{" "}
+      <TextLink href="https://github.com/nirjxr26" external>
+        GitHub
+      </TextLink>
+      , or browse the <TextLink href="/projects">Projects</TextLink> page.
+    </p>
+  </Section>
+
+  <Section title="Programming Languages">
+    <div class="experience-body experience-body-compact">
+      <div class="experience-logo-wrap">
+        <img
+          class="experience-logo"
+          src="/assets/images/logos/rust.svg"
+          alt="Rust, C++, Python and Go logos"
+          width="116"
+          height="390"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="experience-copy">
+        <p>
+          I am learning Rust at the moment and am about halfway through it; recent work such as{" "}
+          <TextLink href="https://github.com/nirjxr26/parapet" external>
+            Parapet
+          </TextLink>{" "}
+          is built around it. I taught myself Go and used it for my other projects such as{" "}
+          <TextLink href="https://github.com/nirjxr26/Kost" external>
+            Kost
+          </TextLink>{" "}
+          and{" "}
+          <TextLink href="https://github.com/nirjxr26/HookDrop" external>
+            HookDrop
+          </TextLink>
+          .
+        </p>
+        <p>
+          At university I learnt Python for automation &amp; scripting, and I used it in{" "}
+          <TextLink href="/projects#bastion">Bastion</TextLink>, where a FastAPI service scores
+          every login with an Isolation Forest model, and MLflow tracks the daily retraining on
+          recent audit logs.
+        </p>
+        <p>
+          I also learnt Bash for scripting, and C, C++, PHP, Java &amp; C# were part of the bachelor
+          syllabus, so I have hands-on experience with all of them.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Education">
+    <EducationTimeline items={education} />
+  </Section>
+
+  <Section title="Notes">
+    <div class="notes-list">
+      {notes.map((note) => (
+        <p>
+          <TextLink href={noteHref(note)}>{note.title}</TextLink>
+        </p>
+      ))}
+    </div>
+  </Section>
+</BaseLayout>

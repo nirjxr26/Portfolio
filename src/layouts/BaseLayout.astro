@@ -1,0 +1,122 @@
+---
+import "../styles/global.css"
+import Breadcrumbs from "../components/layout/Breadcrumbs.astro"
+import PageHead from "../components/layout/PageHead.astro"
+import SideRail from "../components/layout/SideRail.astro"
+import type { BreadcrumbItem } from "../components/layout/Breadcrumbs.astro"
+import TextLink from "../components/ui/TextLink.astro"
+import { SITE_DESCRIPTION, SITE_NAME } from "../data/site"
+import { createStructuredData } from "../lib/structured-data"
+
+interface Props {
+  title: string
+  description?: string
+  name?: string
+  showFooter?: boolean
+  breadcrumbs?: BreadcrumbItem[]
+  schemaType?: string
+  headline?: string
+  datePublished?: string
+  dateModified?: string
+  robots?: string
+}
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  name = SITE_NAME,
+  showFooter = true,
+  breadcrumbs = [{ label: "Home" }],
+  schemaType = "WebPage",
+  headline,
+  datePublished,
+  dateModified,
+  robots,
+} = Astro.props
+const year = new Date().getFullYear()
+const isErrorPage = Astro.url.pathname.startsWith("/404") || Astro.url.pathname.startsWith("/500")
+const canonicalURL = isErrorPage
+  ? new URL("/", Astro.site)
+  : new URL(Astro.url.pathname, Astro.site)
+const siteURL = new URL("/", Astro.site).href
+const structuredData = createStructuredData(siteURL, {
+  title,
+  description,
+  url: canonicalURL.href,
+  type: schemaType,
+  headline,
+  datePublished,
+  dateModified,
+  breadcrumbs: showFooter ? breadcrumbs : undefined,
+})
+const footerLinks = [
+  { label: "Resume", href: "/resume" },
+  { label: "RSS", href: "/rss.xml" },
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <PageHead
+      title={title}
+      description={description}
+      canonicalURL={canonicalURL}
+      structuredData={structuredData}
+      robots={robots}
+      ogType={schemaType === "BlogPosting" ? "article" : "website"}
+      datePublished={datePublished}
+      dateModified={dateModified}
+      withFeeds
+    />
+    <link
+      rel="preload"
+      href="/fonts/Stilu-Regular.woff2?v=1"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/PP-Right-Slab-500.ttf?v=1"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <script src="/register-sw.js" defer></script>
+  </head>
+  <body id="top">
+    <div class="page-shell">
+      {showFooter && <SideRail />}
+      <main class:list={["sheet", !showFooter && "sheet-not-found"]}>
+        <div class="sheet-body">
+          <slot />
+        </div>
+        {showFooter && (
+          <footer class="footer">
+            <Breadcrumbs items={breadcrumbs} />
+          </footer>
+        )}
+      </main>
+      {showFooter && (
+        <div class="footer page-footer">
+          <div class="footer-bar">
+            <span class="footer-copyright">
+              © {year} {name}. All rights reserved.
+            </span>
+            <span class="footer-link-row">
+              {footerLinks.map((link) => (
+                <>
+                  <span class="footer-sep" aria-hidden="true">
+                    |
+                  </span>
+                  <TextLink href={link.href}>{link.label}</TextLink>
+                </>
+              ))}
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+  </body>
+</html>

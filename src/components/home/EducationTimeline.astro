@@ -1,0 +1,42 @@
+---
+import type { EducationEntry } from "../../data/education"
+import "../../styles/components/timeline.css"
+
+interface Props {
+  items: EducationEntry[]
+}
+
+const { items } = Astro.props
+---
+
+<ol class="timeline">
+  {items.map((item) => (
+    <li class="timeline-item">
+      <span class="timeline-dot" aria-hidden="true" />
+      <div class="timeline-body">
+        <p class="timeline-copy">
+          <strong>{item.degree}</strong>, {item.detail}
+        </p>
+        {(item.meta || item.period) && (
+          <span class="timeline-meta">
+            {item.meta &&
+              (item.metaHref ? (
+                <a
+                  class="timeline-link"
+                  href={item.metaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item.meta}
+                </a>
+              ) : (
+                item.meta
+              ))}
+            {item.meta && item.period && " | "}
+            {item.period && <span class="timeline-period">{item.period}</span>}
+          </span>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>

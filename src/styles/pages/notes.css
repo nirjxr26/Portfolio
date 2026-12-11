@@ -1,0 +1,80 @@
+.note-title {
+  margin: 0;
+  font-family: var(--font-title);
+  color: var(--ink);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.note-date {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.note-article code {
+  font-family: "TX-02 Data", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.92em;
+  background: var(--panel);
+  border-radius: 4px;
+  padding: 0.08em 0.32em;
+  overflow-wrap: anywhere;
+}
+
+.note-article pre {
+  overflow-x: auto;
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0 0 var(--space-para);
+  line-height: 1.45;
+}
+
+.note-article pre code {
+  background: none;
+  padding: 0;
+  font-size: 12px;
+  overflow-wrap: normal;
+}
+
+.note-article ul {
+  margin: 0 0 var(--space-para);
+  padding-left: 1.4rem;
+}
+
+.note-article li {
+  font-family: var(--font-sans);
+  font-size: calc(1em - 1px);
+}
+
+.note-article li + li {
+  margin-top: 0.35rem;
+}
+
+.note-date-sep {
+  margin-inline: 0.4rem;
+}
+
+.note-article pre {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.note-article pre::-webkit-scrollbar {
+  display: none;
+}
+
+.note-article {
+  margin-top: var(--space-block);
+}
+
+@media (max-width: 800px) {
+  .note-article code {
+    font-size: 0.85em;
+  }
+
+  .note-article pre code {
+    font-size: 11px;
+  }
+}
