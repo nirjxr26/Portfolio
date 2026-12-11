@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises"
+import { readdir, readFile, writeFile } from "node:fs/promises"
 import siteData from "../../src/data/site.json" with { type: "json" }
 import notesData from "../../src/data/notes.json" with { type: "json" }
 import { convert } from "html-to-text"
@@ -63,6 +63,55 @@ export const asMarkdown = (html) =>
 export const escapeXml = (value) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 
+const latestModified = () =>
+  notesData
+    .map((note) => note.modified)
+    .sort()
+    .at(-1) ?? new Date().toISOString().slice(0, 10)
+
+const buildSitemap = (paths) => {
+  const modified = latestModified()
+  const noteLastModified = Object.fromEntries(
+    notesData.map((note) => ["/notes/" + note.slug + "/", note.modified]),
+  )
+  const pageSitemapMeta = {
+    "/": { changefreq: "weekly", priority: "1.0" },
+    "/projects/": { changefreq: "monthly", priority: "0.9" },
+  }
+  const entries = [
+    ...paths.map((path) => ({
+      loc: new URL(path, SITE_URL).href,
+      lastmod: noteLastModified[path] ?? modified,
+      ...(pageSitemapMeta[path] ?? { changefreq: "monthly", priority: "0.8" }),
+    })),
+    { loc: SITE_URL + "/feed.json", lastmod: modified, changefreq: "weekly", priority: "0.6" },
+    { loc: SITE_URL + "/rss.xml", lastmod: modified, changefreq: "weekly", priority: "0.6" },
+    { loc: SITE_URL + "/resume.json", lastmod: modified, changefreq: "monthly", priority: "0.6" },
+    { loc: SITE_URL + "/api/status", lastmod: modified, changefreq: "hourly", priority: "0.5" },
+    { loc: SITE_URL + "/api/projects", lastmod: modified, changefreq: "weekly", priority: "0.6" },
+  ]
+  const entry = (item) =>
+    "  <url>\n" +
+    "    <loc>" +
+    escapeXml(item.loc) +
+    "</loc>\n" +
+    "    <lastmod>" +
+    item.lastmod +
+    "</lastmod>\n" +
+    "    <changefreq>" +
+    item.changefreq +
+    "</changefreq>\n" +
+    "    <priority>" +
+    item.priority +
+    "</priority>\n" +
+    "  </url>"
+  return (
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    entries.map(entry).join("\n") +
+    "\n</urlset>\n"
+  )
+}
+
 export function siteTextIntegration() {
   return {
     name: "site-text",
@@ -96,74 +145,7 @@ rss: "${SITE_URL}/rss.xml"
 
 ${asMarkdown(homeHtml).trim()}
 `
-        const latestModified =
-          notesData
-            .map((note) => note.modified)
-            .sort()
-            .at(-1) ?? new Date().toISOString().slice(0, 10)
-        const noteLastModified = Object.fromEntries(
-          notesData.map((note) => ["/notes/" + note.slug + "/", note.modified]),
-        )
-        const pageSitemapMeta = {
-          "/": { changefreq: "weekly", priority: "1.0" },
-          "/projects/": { changefreq: "monthly", priority: "0.9" },
-        }
-        const sitemapEntries = [
-          ...paths.map((path) => ({
-            loc: new URL(path, SITE_URL).href,
-            lastmod: noteLastModified[path] ?? latestModified,
-            ...(pageSitemapMeta[path] ?? { changefreq: "monthly", priority: "0.8" }),
-          })),
-          {
-            loc: SITE_URL + "/feed.json",
-            lastmod: latestModified,
-            changefreq: "weekly",
-            priority: "0.6",
-          },
-          {
-            loc: SITE_URL + "/rss.xml",
-            lastmod: latestModified,
-            changefreq: "weekly",
-            priority: "0.6",
-          },
-          {
-            loc: SITE_URL + "/resume.json",
-            lastmod: latestModified,
-            changefreq: "monthly",
-            priority: "0.6",
-          },
-          {
-            loc: SITE_URL + "/api/status",
-            lastmod: latestModified,
-            changefreq: "hourly",
-            priority: "0.5",
-          },
-          {
-            loc: SITE_URL + "/api/projects",
-            lastmod: latestModified,
-            changefreq: "weekly",
-            priority: "0.6",
-          },
-        ]
-        const sitemapEntry = (entry) =>
-          "  <url>\n" +
-          "    <loc>" +
-          escapeXml(entry.loc) +
-          "</loc>\n" +
-          "    <lastmod>" +
-          entry.lastmod +
-          "</lastmod>\n" +
-          "    <changefreq>" +
-          entry.changefreq +
-          "</changefreq>\n" +
-          "    <priority>" +
-          entry.priority +
-          "</priority>\n" +
-          "  </url>"
-        const sitemap =
-          '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-          sitemapEntries.map(sitemapEntry).join("\n") +
-          "\n</urlset>\n"
+        const sitemap = buildSitemap(paths)
 
         const llmsHeader = [
           "# Nirjar Goswami",
@@ -185,16 +167,28 @@ ${asMarkdown(homeHtml).trim()}
   }
 }
 
+const listPagePaths = async (dir = new URL("src/pages/", projectRoot), prefix = "") => {
+  const paths = []
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      paths.push(
+        ...(await listPagePaths(new URL(entry.name + "/", dir), prefix + entry.name + "/")),
+      )
+    } else if (entry.name.endsWith(".astro")) {
+      const name = entry.name.slice(0, -".astro".length)
+      if (name === "404" || name === "500") continue
+      paths.push("/" + prefix + (name === "index" ? "" : name + "/"))
+    }
+  }
+  return paths
+}
+
 export function siteTextDevPlugin() {
   return {
     name: "site-text-dev",
     apply: "serve",
     configureServer(server) {
-      const files = {
-        "/llms.txt": "llms.txt",
-        "/index.md": "index.md",
-        "/sitemap.xml": "sitemap.xml",
-      }
+      const files = { "/llms.txt": "llms.txt", "/index.md": "index.md" }
       for (const [path, file] of Object.entries(files)) {
         server.middlewares.use(path, async (request, response, next) => {
           if (request.method !== "GET" && request.method !== "HEAD") return next()
@@ -202,11 +196,7 @@ export function siteTextDevPlugin() {
             const contents = await readFile(new URL(`dist/${file}`, projectRoot), "utf8")
             response.setHeader(
               "Content-Type",
-              path.endsWith(".md")
-                ? "text/markdown; charset=utf-8"
-                : path.endsWith(".xml")
-                  ? "application/xml; charset=utf-8"
-                  : "text/plain; charset=utf-8",
+              path.endsWith(".md") ? "text/markdown; charset=utf-8" : "text/plain; charset=utf-8",
             )
             response.end(request.method === "HEAD" ? undefined : contents)
           } catch (error) {
@@ -214,6 +204,16 @@ export function siteTextDevPlugin() {
           }
         })
       }
+      server.middlewares.use("/sitemap.xml", async (request, response, next) => {
+        if (request.method !== "GET" && request.method !== "HEAD") return next()
+        try {
+          const contents = buildSitemap(await listPagePaths())
+          response.setHeader("Content-Type", "application/xml; charset=utf-8")
+          response.end(request.method === "HEAD" ? undefined : contents)
+        } catch (error) {
+          next(error)
+        }
+      })
     },
   }
 }
