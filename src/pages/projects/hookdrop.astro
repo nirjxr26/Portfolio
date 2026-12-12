@@ -1,0 +1,67 @@
+---
+import ProjectPage from "../../layouts/ProjectPage.astro"
+import Section from "../../components/ui/Section.astro"
+import TextLink from "../../components/ui/TextLink.astro"
+---
+
+<ProjectPage
+  title="HookDrop"
+  description="HookDrop captures incoming webhooks and makes them inspectable in real time: named buckets, live SSE streams, trace IDs, and a Kubernetes delivery stack with Cosign, Kyverno, ArgoCD and OpenTelemetry."
+>
+  <p class="lead">
+    HookDrop is a mock webhook receiver in Go, built to understand CI/CD pipelines, GitOps and AWS
+    ECR, and to get a small slice of DevSecOps. Post an event to a named bucket and it catches the
+    request, stores it and streams it live, with an SSE latency under 35 ms. The app is small on
+    purpose. The real work is the pipeline around it: Cosign signing, Kyverno admission, ArgoCD
+    GitOps and OpenTelemetry traces into Tempo.
+  </p>
+
+  <Section title="What it does">
+    <p>
+      <code>POST /h/ </code> stores an event with its full headers, body and source IP.{" "}
+      <code>GET /h/ </code> lists the latest 50 for that bucket, and <code>GET /h/ /stream</code> is
+      a live SSE feed, with periodic keepalives so proxies do not close an idle connection. Every
+      request carries a trace ID: HookDrop reuses <code>X-Trace-Id</code> when it is sent and
+      generates one otherwise, and when <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> is set it emits
+      OpenTelemetry spans per request. <code>/healthz</code> and <code>/readyz</code> cover liveness
+      and readiness.
+    </p>
+  </Section>
+
+  <Section title="The pipeline">
+    <p>
+      A push or pull request to main runs CI: build, <code>go test -race</code>,{" "}
+      <code>golangci-lint</code>, then Trivy scans the image and the Helm chart. On merge, CI pushes
+      the image to ECR tagged with the commit SHA and Cosign signs it keylessly through Sigstore.
+      ArgoCD watches the deploy branch and syncs the <code>hookdrop</code> namespace, and Kyverno
+      verifies the signature at the cluster boundary, so an unsigned image is rejected before it
+      runs.
+    </p>
+  </Section>
+
+  <Section title="How it is built">
+    <p>
+      Go with <code>net/http</code> and Zerolog, OpenTelemetry with the OTLP gRPC exporter, and a
+      distroless runtime image built from an Alpine builder. The Helm chart has resource limits, an
+      HPA, a ServiceMonitor and a PrometheusRule. The service account token is not auto-mounted, and
+      the NetworkPolicy allows only the app and ArgoCD namespaces, with OTLP egress.
+    </p>
+  </Section>
+
+  <Section title="What it doesn't do">
+    <p>
+      Events live in memory, so a pod restart clears them. Committing the new image tag back into
+      the Helm values is not automated yet, so tag promotion is still manual.
+    </p>
+  </Section>
+
+  <Section title="Where to find it">
+    <p>
+      The code is on{" "}
+      <TextLink href="https://github.com/nirjxr26/HookDrop" external>
+        GitHub
+      </TextLink>
+      .
+    </p>
+  </Section>
+</ProjectPage>

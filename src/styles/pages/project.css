@@ -1,0 +1,29 @@
+.section h2 {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+.section ul,
+.section ol {
+  margin: 0 0 var(--space-para);
+  padding-left: 1.2rem;
+  font-size: 14px;
+}
+
+.section li {
+  line-height: 1.5;
+}
+
+.section li + li {
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 800px) {
+  .section ul,
+  .section ol {
+    font-size: 13px;
+  }
+}

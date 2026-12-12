@@ -18,6 +18,7 @@ interface Props {
   headline?: string
   datePublished?: string
   dateModified?: string
+  codeRepository?: string
   robots?: string
 }
 
@@ -31,6 +32,7 @@ const {
   headline,
   datePublished,
   dateModified,
+  codeRepository,
   robots,
 } = Astro.props
 const year = new Date().getFullYear()
@@ -47,6 +49,7 @@ const structuredData = createStructuredData(siteURL, {
   headline,
   datePublished,
   dateModified,
+  codeRepository,
   breadcrumbs: showFooter ? breadcrumbs : undefined,
 })
 const footerLinks = [

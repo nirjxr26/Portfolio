@@ -1,0 +1,100 @@
+---
+import ProjectPage from "../../layouts/ProjectPage.astro"
+import Section from "../../components/ui/Section.astro"
+import TextLink from "../../components/ui/TextLink.astro"
+---
+
+<ProjectPage
+  title="Trace"
+  description="Trace is a local-first forensic case management and device inspection tool with a tamper-evident chain of custody: signed hash-chained audit ledger, write-protected imaging, CLI, TUI and MCP server."
+>
+  <p class="lead">
+    Trace is a local-first forensic tool for data imaging and retrieval, and it is also my master's
+    project. It opens a case, logs every action and chains each record to the one before it, so the
+    record of who handled the evidence does not depend on someone writing it by hand. It runs on
+    Windows and Linux, works offline, and is under active development: the storage layout, CLI and
+    database schema may still change between releases.
+  </p>
+
+  <Section title="Why it exists">
+    <p>
+      Evidence is only as useful as the record of who handled it, when, where and why. In our
+      research we did not find a tool that keeps that record in one place with a tamper-evident
+      audit trail, and that is the gap we want to fill. Trace is air-gap-ready: all state and
+      evidence stay on your machine or in a database you choose, with no telemetry.
+    </p>
+  </Section>
+
+  <Section title="What it does">
+    <p>
+      <strong>Cases.</strong> Each case gets a number like <code>2026-CR-0001</code> that never
+      changes, and moves through three states: open, under review and closed. A closed case stays
+      closed. An active case cannot be deleted: you archive it first, type the case number to
+      confirm, and a record of the deletion remains.
+    </p>
+    <p>
+      <strong>Devices.</strong> Trace finds disks through adapters for Linux, Windows and plain
+      evidence files, and captures each device's identity: serial, model, capacity and firmware. A
+      drive without a serial gets an identity derived from its observed characteristics, so a
+      swapped disk cannot inherit the old one's history. Before anything touches a device, Trace
+      checks whether it is write-protected. The answer is read-only, writable or unknown, and
+      unknown is never treated as safe. Real hardware needs an explicit opt-in, and Trace refuses to
+      image the boot disk or a writable source.
+    </p>
+    <p>
+      <strong>Imaging.</strong> Trace copies a device into a raw image and hashes it with SHA-256,
+      as a whole and in 4 MiB pieces, then reads the image back byte for byte to verify it. Bad
+      regions are zero-filled and listed in a manifest, so you can see what could not be read. An
+      interrupted copy resumes from its last checkpoint, and a finished image can be sealed with a
+      passphrase (AES-256-GCM).
+    </p>
+    <p>
+      <strong>Audit trail.</strong> Every change writes an entry in the same database transaction,
+      so nothing happens without a record. Entries are signed with Ed25519 and chained, so editing
+      an old one breaks the chain, and the database blocks updates and deletes on the ledger.{" "}
+      <code>audit verify</code> checks the chain and reports broken links, tampered rows, gaps and
+      key problems, and <code>audit export</code> refuses to run if the check fails. Keys can be
+      rotated, and retired keys still verify old entries. This is tamper-evident, not tamper-proof:
+      it shows that something changed, not that nothing could.
+    </p>
+  </Section>
+
+  <Section title="How you use it">
+    <p>
+      There is an interactive shell (<code>trace</code>), a scriptable CLI built with Typer, a
+      full-screen console (<code>trace tui</code>) with tabs for cases, devices, imaging and audit,
+      and a local MCP server (<code>trace mcp serve</code>). The MCP server lets AI assistants such
+      as Claude Code or Cursor work with the same cases and audit trail through 28 tools. Hardware
+      inspection, write-protection checks and imaging stay in the CLI and console only, and the
+      destructive MCP tools need an admin operator and an echo confirmation, which is a check, not a
+      human approval.
+    </p>
+  </Section>
+
+  <Section title="Updates and releases">
+    <p>
+      Updates are signed and verified before they install, staged with a health check, and rolled
+      back if something fails. The database is backed up before any migration. Releases are
+      reproducible and published with checksums and an SBOM.
+    </p>
+  </Section>
+
+  <Section title="How it is built">
+    <p>
+      Python 3.12+ with Typer, Textual, SQLAlchemy and SQLite or PostgreSQL. The interface only
+      talks to services, which apply the rules, which talk to the database, so the rules live in
+      code and not in the interface. Tests run in CI on Ubuntu and Windows, with PostgreSQL 16
+      integration tests.
+    </p>
+  </Section>
+
+  <Section title="Where to find it">
+    <p>
+      The code is on{" "}
+      <TextLink href="https://github.com/nirjxr26/Trace" external>
+        GitHub
+      </TextLink>
+      , and releases are published there.
+    </p>
+  </Section>
+</ProjectPage>

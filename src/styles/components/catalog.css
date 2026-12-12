@@ -11,6 +11,13 @@
   margin-bottom: 0;
 }
 
+.entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
 .entry-item + .entry-item {
   padding-top: calc(var(--space-entry) * 0.75);
   border-top: 1px solid var(--ink-12);
@@ -27,4 +34,15 @@
   overflow-wrap: normal;
   hyphens: manual;
   text-transform: none;
+}
+
+.entry-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.entry-title-link:hover,
+.entry-title-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }

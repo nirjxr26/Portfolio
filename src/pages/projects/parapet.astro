@@ -1,0 +1,75 @@
+---
+import ProjectPage from "../../layouts/ProjectPage.astro"
+import Section from "../../components/ui/Section.astro"
+import TextLink from "../../components/ui/TextLink.astro"
+---
+
+<ProjectPage
+  title="Parapet"
+  description="Parapet is a Rust static site auditor that catches broken links, dead anchors, stale sitemap and llms.txt URLs, and CSP hash drift in your build output, without a browser."
+>
+  <p class="lead">
+    Parapet is a Rust static site auditor. It reads the built output directory, resolves every
+    reference in memory and fails the build if anything does not line up: broken links, dead
+    anchors, stale sitemap URLs and CSP hash drift. I wrote it because these breakages are silent
+    and I kept hitting them, and I run it on every build of this site. It needs no browser, server
+    or network, so the same files give the same verdict every time, and a failure names the exact
+    file and reference.
+  </p>
+
+  <Section title="What it checks">
+    <p>
+      <strong>Links and anchors,</strong> in two passes: every <code>id</code> and <code> </code> is
+      indexed first, then every <code>#fragment</code> is resolved against its target page. It
+      covers <code> </code>, <code> </code>, <code> </code> and <code> </code>, handles direct
+      files, directory indexes and <code>.html</code> fallbacks, and applies the rewrite and
+      redirect rules from <code>vercel.json</code> and <code>_redirects</code> before it checks a
+      target.
+    </p>
+    <p>
+      <strong>CSP hashes.</strong> It extracts executable inline scripts, ignores non-executable
+      types such as <code>application/ld+json</code> and <code>importmap</code>, computes the
+      SHA-256 digest in CSP format, and confirms each hash is declared in{" "}
+      <code>public/_headers</code>, <code>vercel.json</code> or <code>netlify.toml</code>.
+    </p>
+    <p>
+      <strong>Sitemap and llms.txt.</strong> Every <code> </code> in <code>sitemap.xml</code> and
+      every URL in <code>llms.txt</code> has to resolve to a real generated route, and the canonical
+      domain is detected from the sitemap itself.
+    </p>
+  </Section>
+
+  <Section title="Performance">
+    <p>
+      On a static site with 17 prerendered pages and 272 links and assets, it takes about 110 ms and
+      under 12 MB of memory. Playwright or Cypress take 30 to 60 seconds and 400 to 800 MB for the
+      same job, and a Node regex script about 1.8 seconds. Most of the browser's time is Chromium
+      starting up, which is the point: the browser was doing work this problem never needed. Results
+      vary with site size and hardware.
+    </p>
+  </Section>
+
+  <Section title="What it doesn't do">
+    <p>
+      It only sees static output, so ids or links created by JavaScript at runtime are invisible to
+      it. External URLs are not requested. HTML is scanned with pattern matching and not a full
+      parser, so unusual markup can slip past. It is not a replacement for a browser test: it cannot
+      tell whether a button works or a layout breaks on a small screen. It was built for my own
+      workflow, so expect to adapt it to your site's setup.
+    </p>
+  </Section>
+
+  <Section title="Where to find it">
+    <p>
+      The code is on{" "}
+      <TextLink href="https://github.com/nirjxr26/parapet" external>
+        GitHub
+      </TextLink>
+      , and it is published on{" "}
+      <TextLink href="https://crates.io/crates/parapet" external>
+        crates.io
+      </TextLink>
+      .
+    </p>
+  </Section>
+</ProjectPage>

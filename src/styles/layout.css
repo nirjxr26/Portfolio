@@ -104,6 +104,12 @@
     font-size: 36px;
   }
 
+  .lead,
+  .section p,
+  .timeline-copy {
+    font-size: 13px;
+  }
+
   .lead {
     hyphens: auto;
   }
