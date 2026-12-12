@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" class="dark">
+
+<head>
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){}</script>
+  <!-- Umami Cloud analytics. data-domains keeps localhost and Vercel previews
+       out of the stats and must list both canonical hostnames (apex and www);
+       data-exclude-hash stops TOC anchor clicks — which go through
+       history.replaceState — from registering as extra pageviews. -->
+  <link rel="preload" href="/Portfolio/fonts/f-d600.woff2" as="font" type="font/woff2" crossorigin />
+  <script defer fetchpriority="low" src="https://cloud.umami.is/script.js" data-website-id="dd8a090e-7a7f-4438-b9bf-bca07e1ef44b" data-domains="nirjar.me,www.nirjar.me" data-exclude-hash="true"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HookDrop | Real-Time Event &amp; Webhook Ingestion Engine</title>
+  <meta name="description" content="A Go service that captures, inspects, and streams live webhooks with end-to-end tracing." />
+  <meta name="author" content="Nirjar Goswami" />
+  <meta name="keywords" content="HookDrop, Webhooks in, signed images out., Go, Kubernetes, Docker, DevOps, Nirjar Goswami, Cloud Engineer, DevSecOps, Cybersecurity, System Design, Go, Rust, AWS" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://nirjar.me/works/hookdrop" />
+
+  <link rel="icon" type="image/svg+xml" href="/Portfolio/assets/brand/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" sizes="32x32" href="/Portfolio/assets/brand/favicons/favicon-32x32.svg" />
+  <link rel="icon" type="image/svg+xml" sizes="16x16" href="/Portfolio/assets/brand/favicons/favicon-16x16.svg" />
+  <link rel="apple-touch-icon" href="/Portfolio/assets/brand/apple-touch-icon.svg" />
+
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d10" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="manifest" href="/Portfolio/site.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nirjar.me/works/hookdrop" />
+  <meta property="og:title" content="HookDrop | Real-Time Event &amp; Webhook Ingestion Engine" />
+  <meta property="og:description" content="A Go service that captures, inspects, and streams live webhooks with end-to-end tracing." />
+  <meta property="og:image" content="https://nirjar.me/assets/og/hookdrop_og.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/svg+xml" />
+  <meta property="og:image:alt" content="HookDrop | Real-Time Event &amp; Webhook Ingestion Engine" />
+  <meta property="og:site_name" content="Nirjar Goswami" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta property="profile:first_name" content="Nirjar" />
+  <meta property="profile:last_name" content="Goswami" />
+  <meta property="profile:username" content="nirjxr" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@nirjxrgoswami" />
+  <meta name="twitter:creator" content="@nirjxrgoswami" />
+  <meta name="twitter:url" content="https://nirjar.me/works/hookdrop" />
+  <meta name="twitter:title" content="HookDrop | Real-Time Event &amp; Webhook Ingestion Engine" />
+  <meta name="twitter:description" content="A Go service that captures, inspects, and streams live webhooks with end-to-end tracing." />
+  <meta name="twitter:image" content="https://nirjar.me/assets/og/hookdrop_og.svg" />
+  <meta name="twitter:image:alt" content="HookDrop | Real-Time Event &amp; Webhook Ingestion Engine" />
+
+  <meta http-equiv="Cross-Origin-Embedder-Policy" content="credentialless" />
+  <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin" />
+  <meta http-equiv="Origin-Agent-Cluster" content="?1" />
+  <meta http-equiv="X-DNS-Prefetch-Control" content="off" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <link rel="preload" href="/Portfolio/fonts/f-d400.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href="/Portfolio/fonts/f-u-vf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="alternate" type="application/rss+xml" title="Nirjar Goswami — Articles" href="/Portfolio/rss.xml" />
+  <link rel="alternate" type="application/feed+json" title="Nirjar Goswami — Articles (JSON Feed)" href="/Portfolio/feed.json" />
+  <link rel="alternate" type="application/json" title="Nirjar Goswami — JSON Resume" href="/Portfolio/resume.json" />
+  <link rel="alternate" type="text/plain" href="/Portfolio/llms.txt" title="LLMs.txt" />
+  <link rel="alternate" type="text/markdown" href="/Portfolio/index.md" title="Nirjar Goswami — Raw Markdown" />
+  <link rel="author" href="/Portfolio/humans.txt" title="Humans.txt" />
+
+  <script id="dynamic-jsonld-schema" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nirjar.me"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Works",
+          "item": "https://nirjar.me/works"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HookDrop",
+          "item": "https://nirjar.me/works/hookdrop"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://nirjar.me/works/hookdrop#software",
+      "name": "HookDrop",
+      "description": "A Go service that captures, inspects, and streams live webhooks with end-to-end tracing.",
+      "url": "https://nirjar.me/works/hookdrop",
+      "image": "https://nirjar.me/assets/og/hookdrop_og.svg",
+      "codeRepository": "https://github.com/nirjxr26",
+      "programmingLanguage": "Go",
+      "license": "https://opensource.org/licenses/MIT",
+      "runtimePlatform": "Kubernetes, Linux, Docker",
+      "author": {
+        "@type": "Person",
+        "name": "Nirjar Goswami",
+        "url": "https://nirjar.me"
+      },
+      "publisher": {
+        "@id": "https://nirjar.me/#person"
+      },
+      "isPartOf": {
+        "@id": "https://nirjar.me/#website"
+      },
+      "inLanguage": "en-US",
+      "keywords": "HookDrop, Webhooks in, signed images out., Go, Kubernetes, Docker, DevOps, Nirjar Goswami, Cloud Engineer, DevSecOps, Cybersecurity, System Design, Go, Rust, AWS"
+    }
+  ]
+}
+    </script>
+
+  <script type="module" crossorigin src="/Portfolio/_assets/index-CvQUqO7c.js"></script>
+  <link rel="modulepreload" crossorigin href="/Portfolio/_assets/react-vendor-BEIyWww2.js">
+  <link rel="stylesheet" crossorigin href="/Portfolio/_assets/index-CtWzQ7pP.css">
+</head>
+
+<body>
+  <div id="root"></div>
+</body>
+
+</html>

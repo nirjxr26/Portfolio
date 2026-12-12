@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" class="dark">
+
+<head>
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){}</script>
+  <!-- Umami Cloud analytics. data-domains keeps localhost and Vercel previews
+       out of the stats and must list both canonical hostnames (apex and www);
+       data-exclude-hash stops TOC anchor clicks — which go through
+       history.replaceState — from registering as extra pageviews. -->
+  <link rel="preload" href="/Portfolio/fonts/f-d600.woff2" as="font" type="font/woff2" crossorigin />
+  <script defer fetchpriority="low" src="https://cloud.umami.is/script.js" data-website-id="dd8a090e-7a7f-4438-b9bf-bca07e1ef44b" data-domains="nirjar.me,www.nirjar.me" data-exclude-hash="true"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Coding Is Taught Wrong, and AI Exposed It | Nirjar Goswami</title>
+  <meta name="description" content="Exams test loops, jobs test judgement. Why coding education needs to change, and what AI made impossible to ignore." />
+  <meta name="author" content="Nirjar Goswami" />
+  <meta name="keywords" content="programming education, software engineering, computer science curriculum, AI coding agents, code review, secure coding, SQL injection, XSS, DevOps, India, employability, Stack Overflow Developer Survey 2026, METR, Veracode" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://nirjar.me/articles/coding-is-taught-wrong-and-ai-exposed-it" />
+
+  <link rel="icon" type="image/svg+xml" href="/Portfolio/assets/brand/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" sizes="32x32" href="/Portfolio/assets/brand/favicons/favicon-32x32.svg" />
+  <link rel="icon" type="image/svg+xml" sizes="16x16" href="/Portfolio/assets/brand/favicons/favicon-16x16.svg" />
+  <link rel="apple-touch-icon" href="/Portfolio/assets/brand/apple-touch-icon.svg" />
+
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d10" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="manifest" href="/Portfolio/site.webmanifest" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://nirjar.me/articles/coding-is-taught-wrong-and-ai-exposed-it" />
+  <meta property="og:title" content="Coding Is Taught Wrong, and AI Exposed It | Nirjar Goswami" />
+  <meta property="og:description" content="Exams test loops, jobs test judgement. Why coding education needs to change, and what AI made impossible to ignore." />
+  <meta property="og:image" content="https://nirjar.me/assets/og/coding_og.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/svg+xml" />
+  <meta property="og:image:alt" content="Coding Is Taught Wrong, and AI Exposed It | Nirjar Goswami" />
+  <meta property="og:site_name" content="Nirjar Goswami" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta property="profile:first_name" content="Nirjar" />
+  <meta property="profile:last_name" content="Goswami" />
+  <meta property="profile:username" content="nirjxr" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@nirjxrgoswami" />
+  <meta name="twitter:creator" content="@nirjxrgoswami" />
+  <meta name="twitter:url" content="https://nirjar.me/articles/coding-is-taught-wrong-and-ai-exposed-it" />
+  <meta name="twitter:title" content="Coding Is Taught Wrong, and AI Exposed It | Nirjar Goswami" />
+  <meta name="twitter:description" content="Exams test loops, jobs test judgement. Why coding education needs to change, and what AI made impossible to ignore." />
+  <meta name="twitter:image" content="https://nirjar.me/assets/og/coding_og.svg" />
+  <meta name="twitter:image:alt" content="Coding Is Taught Wrong, and AI Exposed It | Nirjar Goswami" />
+
+  <meta http-equiv="Cross-Origin-Embedder-Policy" content="credentialless" />
+  <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin" />
+  <meta http-equiv="Origin-Agent-Cluster" content="?1" />
+  <meta http-equiv="X-DNS-Prefetch-Control" content="off" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <link rel="preload" href="/Portfolio/fonts/f-d400.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href="/Portfolio/fonts/f-u-vf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="alternate" type="application/rss+xml" title="Nirjar Goswami — Articles" href="/Portfolio/rss.xml" />
+  <link rel="alternate" type="application/feed+json" title="Nirjar Goswami — Articles (JSON Feed)" href="/Portfolio/feed.json" />
+  <link rel="alternate" type="application/json" title="Nirjar Goswami — JSON Resume" href="/Portfolio/resume.json" />
+  <link rel="alternate" type="text/plain" href="/Portfolio/llms.txt" title="LLMs.txt" />
+  <link rel="alternate" type="text/markdown" href="/Portfolio/index.md" title="Nirjar Goswami — Raw Markdown" />
+  <link rel="author" href="/Portfolio/humans.txt" title="Humans.txt" />
+
+  <script id="dynamic-jsonld-schema" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nirjar.me"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://nirjar.me/articles"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Coding Is Taught Wrong, and AI Exposed It",
+          "item": "https://nirjar.me/articles/coding-is-taught-wrong-and-ai-exposed-it"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://nirjar.me/articles/coding-is-taught-wrong-and-ai-exposed-it#article",
+      "headline": "Coding Is Taught Wrong, and AI Exposed It",
+      "alternativeHeadline": "Coding Is Taught Wrong, and AI Exposed It",
+      "description": "Exams test loops, jobs test judgement. Why coding education needs to change, and what AI made impossible to ignore.",
+      "image": "https://nirjar.me/assets/og/coding_og.svg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://nirjar.me/#person",
+        "name": "Nirjar Goswami",
+        "url": "https://nirjar.me"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://nirjar.me/#person",
+        "name": "Nirjar Goswami",
+        "url": "https://nirjar.me",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://nirjar.me/og-image.webp"
+        }
+      },
+      "datePublished": "2026-10-31",
+      "dateModified": "2026-10-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://nirjar.me/articles/coding-is-taught-wrong-and-ai-exposed-it"
+      },
+      "url": "https://nirjar.me/articles/coding-is-taught-wrong-and-ai-exposed-it",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://nirjar.me/#website"
+      },
+      "articleSection": "Artificial Intelligence",
+      "keywords": "programming education, software engineering, computer science curriculum, AI coding agents, code review, secure coding, SQL injection, XSS, DevOps, India, employability, Stack Overflow Developer Survey 2026, METR, Veracode",
+      "wordCount": 2737,
+      "timeRequired": "PT9M",
+      "thumbnailUrl": "https://nirjar.me/assets/og/coding_og.svg",
+      "copyrightHolder": {
+        "@type": "Person",
+        "@id": "https://nirjar.me/#person",
+        "name": "Nirjar Goswami",
+        "url": "https://nirjar.me"
+      },
+      "isAccessibleForFree": true
+    }
+  ]
+}
+    </script>
+
+  <script type="module" crossorigin src="/Portfolio/_assets/index-CvQUqO7c.js"></script>
+  <link rel="modulepreload" crossorigin href="/Portfolio/_assets/react-vendor-BEIyWww2.js">
+  <link rel="stylesheet" crossorigin href="/Portfolio/_assets/index-CtWzQ7pP.css">
+  <meta property="article:published_time" content="2026-10-31" />
+  <meta property="article:modified_time" content="2026-10-31" />
+  </head>
+
+<body>
+  <div id="root"></div>
+</body>
+
+</html>

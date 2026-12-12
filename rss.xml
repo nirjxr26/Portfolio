@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Nirjar Goswami — Articles</title>
+  <link>https://nirjar.me/articles</link>
+  <atom:link href="https://nirjar.me/rss.xml" rel="self" type="application/rss+xml" />
+  <description>Technical articles on cloud infrastructure, DevOps, security, and systems architecture, with Markdown versions and an RSS feed.</description>
+  <language>en-us</language>
+  <lastBuildDate>Mon, 07 Dec 2026 05:03:18 GMT</lastBuildDate>
+  <generator>nirjar.me prerender</generator>
+  <item>
+    <title>All-in-One VCRedist Installer</title>
+    <link>https://nirjar.me/articles/all-in-one-vcredist-installer</link>
+    <guid isPermaLink="true">https://nirjar.me/articles/all-in-one-vcredist-installer</guid>
+    <description>Fix missing MSVCP140.dll, d3dx9_43.dll, and VCRUNTIME140.dll errors with 16 official Windows gaming runtime installers.</description>
+    <category>Practice</category>
+    <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Why I Switched to Zed IDE</title>
+    <link>https://nirjar.me/articles/why-i-switched-to-zed</link>
+    <guid isPermaLink="true">https://nirjar.me/articles/why-i-switched-to-zed</guid>
+    <description>Four years of muscle memory, extensions and workspace config didn&apos;t break. The editor just got quieter, faster, and out of the way.</description>
+    <category>Practice</category>
+    <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Parapet: A 100ms Rust Site Checker</title>
+    <link>https://nirjar.me/articles/a-100ms-rust-site-verifier</link>
+    <guid isPermaLink="true">https://nirjar.me/articles/a-100ms-rust-site-verifier</guid>
+    <description>Parapet is a Rust site checker that audits CSP hashes, links, and sitemaps in about 100 ms, with no browser. Why I built it.</description>
+    <category>Security</category>
+    <pubDate>Thu, 12 Nov 2026 12:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Coding Is Taught Wrong, and AI Exposed It</title>
+    <link>https://nirjar.me/articles/coding-is-taught-wrong-and-ai-exposed-it</link>
+    <guid isPermaLink="true">https://nirjar.me/articles/coding-is-taught-wrong-and-ai-exposed-it</guid>
+    <description>Exams test loops, jobs test judgement. Why coding education needs to change, and what AI made impossible to ignore.</description>
+    <category>Artificial Intelligence</category>
+    <pubDate>Sat, 31 Oct 2026 12:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>How to Allow Remote PostgreSQL Connections Securely</title>
+    <link>https://nirjar.me/articles/allow-remote-postgresql-without-opening-it-to-the-world</link>
+    <guid isPermaLink="true">https://nirjar.me/articles/allow-remote-postgresql-without-opening-it-to-the-world</guid>
+    <description>Secure remote PostgreSQL access with three locks: listen_addresses, pg_hba.conf rules, and a firewall. No open exposure to the internet.</description>
+    <category>Security</category>
+    <pubDate>Tue, 27 Oct 2026 12:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Making Technical Debt Visible with SonarQube</title>
+    <link>https://nirjar.me/articles/making-technical-debt-visible-with-sonarqube</link>
+    <guid isPermaLink="true">https://nirjar.me/articles/making-technical-debt-visible-with-sonarqube</guid>
+    <description>One SonarQube scan exposed 872 hidden issues. What I did over the next 30 days to fix what I couldn&apos;t see before.</description>
+    <category>Practice</category>
+    <pubDate>Mon, 25 May 2026 12:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Rethinking My Git Workflow</title>
+    <link>https://nirjar.me/articles/rethinking-my-git-workflow</link>
+    <guid isPermaLink="true">https://nirjar.me/articles/rethinking-my-git-workflow</guid>
+    <description>How GitHub and commit discipline reshaped the way I build software, and the Git workflow I use now.</description>
+    <category>Practice</category>
+    <pubDate>Thu, 16 Apr 2026 12:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>How VaultLock Reliably Fetches Brand Logos</title>
+    <link>https://nirjar.me/articles/how-vaultlock-reliably-fetches-brand-logos</link>
+    <guid isPermaLink="true">https://nirjar.me/articles/how-vaultlock-reliably-fetches-brand-logos</guid>
+    <description>How VaultLock gets the right brand logo every time without breaking the UI: ingestion, caching, and resilience.</description>
+    <category>Security</category>
+    <pubDate>Wed, 08 Apr 2026 12:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>
