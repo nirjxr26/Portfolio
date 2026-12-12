@@ -45,7 +45,7 @@
   margin-top: var(--space-tight);
   color: var(--muted);
   font-size: 0.8125rem;
-  letter-spacing: 0.04em;
+  letter-spacing: normal;
 }
 
 .timeline-period {

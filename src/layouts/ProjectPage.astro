@@ -1,0 +1,28 @@
+---
+import BaseLayout from "./BaseLayout.astro"
+import { projects } from "../data/projects"
+import "../styles/pages/project.css"
+
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+const codeRepository = projects.find((project) => project.title === title)?.href
+---
+
+<BaseLayout
+  title={`${title} | Nirjar Goswami`}
+  description={description}
+  schemaType="SoftwareApplication"
+  codeRepository={codeRepository}
+  breadcrumbs={[
+    { label: "Home", href: "/" },
+    { label: "Projects", href: "/projects" },
+    { label: title },
+  ]}
+>
+  <h1 class="page-title">{title}</h1>
+  <slot />
+</BaseLayout>

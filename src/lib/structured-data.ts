@@ -14,6 +14,7 @@ export interface PageSchemaOptions {
   headline?: string
   datePublished?: string
   dateModified?: string
+  codeRepository?: string
   breadcrumbs?: BreadcrumbSchemaItem[]
 }
 
@@ -51,6 +52,7 @@ export function createStructuredData(siteURL: string, page: PageSchemaOptions): 
           description: page.description,
           url: page.url,
           ...(page.type === "ProfilePage" ? { mainEntity: { "@id": personId } } : {}),
+          ...(page.codeRepository ? { codeRepository: page.codeRepository } : {}),
           isPartOf: { "@id": websiteId },
           publisher: { "@id": personId },
           inLanguage: "en",

@@ -91,28 +91,18 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
     <p>These are the two projects I put the most effort into and spent most of my time on.</p>
     {featuredProjects.map((project) => (
       <p>
-        <TextLink href={`/projects#${project.anchor}`}>{project.title}</TextLink> {project.body}
+        <TextLink href={project.page ?? `/projects#${project.anchor}`}>{project.title}</TextLink>{" "}
+        {project.body}
       </p>
     ))}
     <p>
-      Besides these,{" "}
-      <TextLink href="https://github.com/nirjxr26/HookDrop" external>
-        HookDrop
-      </TextLink>{" "}
-      is a Go webhook receiver with a GitOps pipeline around it,{" "}
-      <TextLink href="https://github.com/nirjxr26/Kost" external>
-        Kost
-      </TextLink>{" "}
+      Besides these, <TextLink href="/projects/hookdrop">HookDrop</TextLink> is a Go webhook
+      receiver with a GitOps pipeline around it, <TextLink href="/projects/kost">Kost</TextLink>{" "}
       finds over-provisioned Kubernetes workloads and tells you how to fix them,{" "}
-      <TextLink href="https://github.com/nirjxr26/DeployLens" external>
-        DeployLens
-      </TextLink>{" "}
-      puts GitHub Actions and AWS CodeDeploy on a single timeline, and{" "}
-      <TextLink href="https://github.com/nirjxr26/parapet" external>
-        Parapet
-      </TextLink>{" "}
-      is a Rust tool that checks a built static site for broken anchors, dead sitemap URLs and CSP
-      hash mismatches.
+      <TextLink href="/projects#deploylens">DeployLens</TextLink> puts GitHub Actions and AWS
+      CodeDeploy on a single timeline, and <TextLink href="/projects/parapet">Parapet</TextLink> is
+      a Rust tool that checks a built static site for broken anchors, dead sitemap URLs and CSP hash
+      mismatches.
     </p>
     <p>
       I've worked on several more projects. You can find more of my work on{" "}
@@ -139,22 +129,14 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
       <div class="experience-copy">
         <p>
           I am learning Rust at the moment and am about halfway through it; recent work such as{" "}
-          <TextLink href="https://github.com/nirjxr26/parapet" external>
-            Parapet
-          </TextLink>{" "}
-          is built around it. I taught myself Go and used it for my other projects such as{" "}
-          <TextLink href="https://github.com/nirjxr26/Kost" external>
-            Kost
-          </TextLink>{" "}
-          and{" "}
-          <TextLink href="https://github.com/nirjxr26/HookDrop" external>
-            HookDrop
-          </TextLink>
-          .
+          <TextLink href="/projects/parapet">Parapet</TextLink> is built around it. I taught myself
+          Go and used it for my other projects such as{" "}
+          <TextLink href="/projects/kost">Kost</TextLink> and{" "}
+          <TextLink href="/projects/hookdrop">HookDrop</TextLink>.
         </p>
         <p>
           At university I learnt Python for automation &amp; scripting, and I used it in{" "}
-          <TextLink href="/projects#bastion">Bastion</TextLink>, where a FastAPI service scores
+          <TextLink href="/projects/bastion">Bastion</TextLink>, where a FastAPI service scores
           every login with an Isolation Forest model, and MLflow tracks the daily retraining on
           recent audit logs.
         </p>

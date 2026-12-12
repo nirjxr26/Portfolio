@@ -1,0 +1,133 @@
+---
+import ProjectPage from "../../layouts/ProjectPage.astro"
+import Section from "../../components/ui/Section.astro"
+import TextLink from "../../components/ui/TextLink.astro"
+---
+
+<ProjectPage
+  title="Bastion"
+  description="Bastion is a self-hosted identity and access management platform: authentication, policy-driven authorization, MFA, session control, audit logging and an ML threat score, with a GitOps pipeline around it."
+>
+  <p class="lead">
+    Bastion is a self-hosted identity and access management platform. It handles authentication,
+    policy-driven authorization, MFA, session control and audit logging, and it runs an ML service
+    that scores every login attempt in real time. I built it because I wanted to understand how an
+    IAM system works from the inside: how a token is issued, how a policy decision is made, what a
+    session really is, and where an audit record comes from. Paying Auth0 or Okta would have solved
+    the account problem and taught me nothing.
+  </p>
+
+  <Section title="How it fits together">
+    <p>
+      Bastion is a monorepo with three runtimes. <code>apps/api</code> is an Express service on
+      Node.js, <code>apps/dashboard</code> is a React 19 admin UI built with Vite and Tailwind, and{" "}
+      <code>apps/security-engine</code> is a FastAPI service in Python that does the risk scoring.
+      Shared code sits in <code>packages/</code>, and the Kubernetes and GitOps declarations in{" "}
+      <code>platform/</code>. It runs on Kubernetes with Kustomize overlays and Helm, provisioned
+      with Terraform on AWS, and PostgreSQL 17 with Prisma is the data layer.
+    </p>
+  </Section>
+
+  <Section title="Sign-in and sessions">
+    <p>
+      Credentials are email and password, plus Google and GitHub OAuth. A successful login gets a
+      JWT access token and a refresh token, both in secure cookies, and TOTP MFA is available with
+      backup codes. Every active session is listed and can be revoked individually or in bulk, and
+      revoking one does not log out the other devices. Sensitive operations (password change,
+      account deletion, privileged token actions) require step-up reauthentication first.
+    </p>
+  </Section>
+
+  <Section title="Permissions">
+    <p>
+      Permissions are modeled with RBAC across users, roles, groups and policies. The evaluator
+      collects every policy that applies to a request, whether attached directly, inherited through
+      a group or reached from another source, and an explicit DENY always wins over an ALLOW. That
+      precedence is the core rule, and it is why the policy simulator exists: a change can be tested
+      against real scenarios before it ships. An effective-permissions view shows the flattened
+      result for one user, so an access review does not mean reading four layers of configuration by
+      hand. Around this sit organization-level admin controls, scoped API keys and rate limiting.
+    </p>
+  </Section>
+
+  <Section title="Audit logs">
+    <p>
+      Audit logging is treated as a control, not a log file. Entries are filterable, exportable and
+      streamable, and security events raise alerts. If a permission changes or a session is revoked,
+      the record of it is part of the feature, not an afterthought.
+    </p>
+  </Section>
+
+  <Section title="Login risk scoring">
+    <p>
+      Every login is scored on the audit event's action, category, result and duration. FastAPI runs
+      the payload through a scikit-learn pipeline (impute, scale, encode) into an Isolation Forest,
+      and a score above 0.7 triggers step-up authentication. I kept preprocessing and the model in
+      one Pipeline object on purpose, so training and serving always use the same steps and that
+      kind of skew is not something I have to chase.
+    </p>
+    <p>
+      Retraining is a Kubernetes CronJob that runs at midnight. It reads up to 10k recent audit rows
+      from Postgres, retrains the forest, records the run and model version in MLflow, and hot-swaps
+      the joblib file in memory, with no pod restart. If scoring is unavailable, authentication
+      still proceeds with a neutral score.
+    </p>
+  </Section>
+
+  <Section title="Shipping a change">
+    <ul>
+      <li>
+        <strong>CI trigger:</strong> a push or pull request that touches <code>apps/api</code>,
+        <code>apps/dashboard</code> or <code>apps/security-engine</code>.
+      </li>
+      <li>
+        <strong>Checks:</strong> ESLint and Jest for the backend, a Vite production build for the
+        dashboard, and all three Dockerfiles built on the runner, so an image that cannot build
+        fails before merge.
+      </li>
+      <li>
+        <strong>On merge to main:</strong> hardened images (non-root UID, read-only root filesystem)
+        are pushed to ECR, tagged with the commit SHA.
+      </li>
+      <li>
+        <strong>Smoke tests:</strong> check the rollout and curl the frontend from inside the
+        cluster, so Running is not mistaken for working.
+      </li>
+      <li>
+        <strong>The boundary that matters:</strong> CI never runs <code>kubectl apply</code>. Every
+        deployment is a git commit tied to an immutable image tag, ArgoCD is the only thing that
+        touches the cluster, and a rollback is a revert.
+      </li>
+    </ul>
+  </Section>
+
+  <Section title="Security and monitoring">
+    <p>
+      Containers run as UID 10001 with all capabilities dropped and privilege escalation disallowed,
+      and application code is read-only. Falco watches syscalls and forwards alerts to Datadog,
+      CrowdSec blocks brute-force sources, and SealedSecrets keeps credentials encrypted in git.
+      Pull requests go through SonarCloud, CodeQL and Trivy. Datadog APM traces a request from React
+      through Express into FastAPI, and a local Prometheus, Loki and Grafana stack covers auth
+      rates, latency, error rates and model health.
+    </p>
+  </Section>
+
+  <Section title="What it doesn't do">
+    <p>
+      The risk model is small and has not been validated on held-out data, so its score is a signal
+      that triggers step-up authentication, not a verdict on a user. When scoring is down, logins
+      continue with a neutral score, which means the model is a layer on top of the auth rules and
+      not a gate in front of them.
+    </p>
+  </Section>
+
+  <Section title="Where to find it">
+    <p>
+      The code is on{" "}
+      <TextLink href="https://github.com/nirjxr26/Bastion" external>
+        GitHub
+      </TextLink>
+      .
+    </p>
+  </Section>
+</ProjectPage>

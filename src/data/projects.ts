@@ -2,6 +2,7 @@ export interface Project {
   title: string
   description: string
   href: string
+  page?: string
 }
 
 export const projects: Project[] = [
@@ -10,24 +11,35 @@ export const projects: Project[] = [
     description:
       "Bastion was specifically made because I wanted to understand how an IAM system works. It is a self-hosted identity & access platform with auth, policy enforcement, MFA, session control and audit logging, backed by an MLOps pipeline for real-time threat detection and automated model retraining, alongside a complete DevSecOps pipeline.",
     href: "https://github.com/nirjxr26/Bastion",
+    page: "/projects/bastion",
   },
   {
     title: "Trace",
     description:
       "Trace is a local-first TUI forensic tool for data imaging and retrieval, currently in development, and also my master's project. Evidence is only as useful as the record of who handled it, when, where and why. In our research we did not find a tool that keeps that record in one place with a tamper-evident audit trail, and that is the gap we want to fill.",
     href: "https://github.com/nirjxr26/Trace",
+    page: "/projects/trace",
   },
   {
     title: "HookDrop",
     description:
       "A mock webhook receiver in Go, built to understand CI/CD pipelines, GitOps and AWS, and kept small on purpose. POST to a bucket URL and it catches, stores and streams the request live, under 35 ms. The real work is the pipeline around it: ECR, Trivy, Cosign, ArgoCD and OpenTelemetry.",
     href: "https://github.com/nirjxr26/HookDrop",
+    page: "/projects/hookdrop",
   },
   {
     title: "Kost",
     description:
-      "Finds over-provisioned Kubernetes workloads and gives you the command to fix them. It runs as a single pod, with no dashboard and no database. Waste is detected against a $5/month threshold, with right-sizing and Slack alerts. The image is about 25 MB, written in Go with the same tooling as HookDrop.",
+      "Finds over-provisioned Kubernetes workloads and gives you the command to fix them. It runs as a single pod, with no database and a small built-in dashboard. Waste is detected against a $5/month threshold, with right-sizing and Slack alerts. The image is about 25 MB, written in Go.",
     href: "https://github.com/nirjxr26/Kost",
+    page: "/projects/kost",
+  },
+  {
+    title: "Parapet",
+    description:
+      "Parapet is a Rust tool that checks your built static site for broken anchors, dead sitemap URLs and CSP hash mismatches, without needing a browser.",
+    href: "https://github.com/nirjxr26/parapet",
+    page: "/projects/parapet",
   },
   {
     title: "Canopy",
@@ -58,12 +70,6 @@ export const projects: Project[] = [
     description:
       "Distinguishes code failures from GitHub infrastructure failures and retries automatically when GitHub is responsible. A failed workflow is sometimes your code and sometimes GitHub, and only the first needs you. BlamLess works out which it is, so a GitHub-side failure is retried without you opening the log.",
     href: "https://github.com/nirjxr26/Blamless",
-  },
-  {
-    title: "Parapet",
-    description:
-      "Parapet is a Rust tool that checks your built static site for broken anchors, dead sitemap URLs and CSP hash mismatches, without needing a browser.",
-    href: "https://github.com/nirjxr26/parapet",
   },
 ]
 

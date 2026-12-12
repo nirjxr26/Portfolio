@@ -1,0 +1,66 @@
+---
+import ProjectPage from "../../layouts/ProjectPage.astro"
+import Section from "../../components/ui/Section.astro"
+import TextLink from "../../components/ui/TextLink.astro"
+---
+
+<ProjectPage
+  title="Kost"
+  description="Kost finds over-provisioned Kubernetes workloads and gives you the command to fix them: a single-pod Go agent with a read-only ClusterRole, Prometheus metrics, an embedded dashboard and Slack alerts."
+>
+  <p class="lead">
+    Kost finds over-provisioned Kubernetes workloads and gives you the command to fix them. I made
+    it to get hands-on with Go and revise DevSecOps. It runs inside the cluster as a single pod,
+    polls the Metrics API every 15 minutes and reports what is wasting money, with no database and
+    without sending usage data to a third party.
+  </p>
+
+  <Section title="What it finds">
+    <p>
+      It compares actual CPU and memory usage with each container's <code>resources.requests</code>,
+      and flags a workload when the request is 1.5 times actual usage and the estimated waste is
+      above $5 a month. It resolves the owner chain from Pod to ReplicaSet to Deployment, so the fix
+      targets the real resource, and it suggests actual usage times 1.3, with a floor of 0.1 core
+      and 0.1 GB. Every finding comes with the exact <code>kubectl set resources</code> command,
+      because a finding without a fix is not much use. Pricing is approximate: it is a signal, not a
+      source of truth.
+    </p>
+  </Section>
+
+  <Section title="How it reports">
+    <p>
+      JSON reports go to stdout every cycle. Prometheus metrics are on <code>/metrics</code>, a
+      small built-in dashboard is on <code>/dashboard</code>, and the last 200 reports are kept in
+      memory for <code>/api/reports</code>. Slack alerts are optional through an incoming webhook.
+      The idea is push over pull: the alert comes to you, and you do not have to go looking for it.
+    </p>
+  </Section>
+
+  <Section title="How it is built">
+    <p>
+      Go 1.22+ with client-go and the Metrics API through a dynamic client. The dashboard is
+      embedded HTML, CSS and vanilla JavaScript through <code>go:embed</code>, the Prometheus
+      metrics are written by hand in the text format, and the image is a multi-stage Docker build of
+      about 25 MB. It runs as a single replica as non-root (UID 65534), with probes and graceful
+      shutdown. The RBAC is read-only on purpose: no write access, no delete, no pod exec and no
+      secret reads.
+    </p>
+  </Section>
+
+  <Section title="What it doesn't do">
+    <p>
+      It only reads. It never changes your cluster, so applying a fix is up to you. Reports are kept
+      in memory, so a restart clears them, and the pricing is an estimate.
+    </p>
+  </Section>
+
+  <Section title="Where to find it">
+    <p>
+      The code is on{" "}
+      <TextLink href="https://github.com/nirjxr26/Kost" external>
+        GitHub
+      </TextLink>
+      .
+    </p>
+  </Section>
+</ProjectPage>

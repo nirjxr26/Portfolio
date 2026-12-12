@@ -38,6 +38,7 @@ const cssFiles = [
   "pages/home.css",
   "pages/notes.css",
   "pages/not-found.css",
+  "pages/project.css",
   "pages/resume.css",
 ]
 const css = (
@@ -82,7 +83,7 @@ test("production pages keep their main landmark and restrictive policy", () => {
 
 test("featured project links resolve to distinct project entries", () => {
   for (const name of ["bastion", "trace"]) {
-    assert.ok(home.includes(`/projects#${name}`))
+    assert.ok(home.includes(`/projects/${name}`))
     assert.ok(projects.includes(`id="${name}"`))
   }
 })
@@ -220,7 +221,7 @@ test("every page uses the index sheet width token", () => {
 
 test("hover URL previews derive from href without duplicated data attributes", () => {
   assert.ok(home.includes('href="https://mlflow.org"'))
-  assert.ok(home.includes('href="/projects#bastion"'))
+  assert.ok(home.includes('href="/projects/bastion"'))
   assert.ok(home.includes('href="https://github.com/nirjxr26"'))
   assert.ok(home.includes('href="/resume"'))
   assert.ok(projects.includes('href="https://github.com/nirjxr26/Bastion"'))
