@@ -20,10 +20,6 @@ const note = notes.find((item) => item.slug === "pretty-is-not-the-same-as-clear
   <h2 class="note-title">{note.title}</h2>
   <p class="lead note-date">
     Published on: <time datetime={note.published}>{formatDate(note.published)}</time>
-    <span class="note-date-sep" aria-hidden="true">
-      |
-    </span>
-    Updated on: <time datetime={note.modified}>{formatDate(note.modified)}</time>
   </p>
 
   <article class="section note-article">
@@ -40,6 +36,7 @@ const note = notes.find((item) => item.slug === "pretty-is-not-the-same-as-clear
       so a layout change breaks their muscle memory, even if the new design is much better. A
       first-time visitor doesn't know where anything is, so the page has to explain itself.
     </p>
+    <h3>I did the same thing</h3>
     <p>
       To be honest, I did the same thing with{" "}
       <TextLink href="https://nirjxr26.github.io/Portfolio/" external>
@@ -54,6 +51,7 @@ const note = notes.find((item) => item.slug === "pretty-is-not-the-same-as-clear
       good, and a visitor had to scroll through it to find out what I had actually built, what I
       actually do and which stack I actually use.
     </p>
+    <h3>Content first</h3>
     <p>
       So I rewrote the content first. The slogans and cards are gone, and I replaced every catchy
       line with plainer, more personal text that says what I work with and what I have built. I

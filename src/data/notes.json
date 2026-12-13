@@ -1,5 +1,13 @@
 [
   {
+    "slug": "teaching-how-to-code-is-broken",
+    "title": "Teaching How to Code Is Broken",
+    "description": "Why teaching programming as a tour of language features fails, and a case for teaching around one growing problem instead.",
+    "published": "2026-12-13",
+    "modified": "2026-12-13",
+    "category": "Education"
+  },
+  {
     "slug": "pretty-is-not-the-same-as-clear",
     "title": "Pretty Is Not the Same as Clear",
     "description": "A note on why clarity matters more than visual appeal in website or portfolio.",

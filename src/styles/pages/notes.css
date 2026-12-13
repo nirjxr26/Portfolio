@@ -38,9 +38,18 @@
   overflow-wrap: normal;
 }
 
-.note-article ul {
+.note-article ul,
+.note-article ol {
   margin: 0 0 var(--space-para);
   padding-left: 1.4rem;
+}
+
+.note-article h3 {
+  margin: var(--space-block) 0 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .note-article li {
@@ -50,10 +59,6 @@
 
 .note-article li + li {
   margin-top: 0.35rem;
-}
-
-.note-date-sep {
-  margin-inline: 0.4rem;
 }
 
 .note-article pre {
