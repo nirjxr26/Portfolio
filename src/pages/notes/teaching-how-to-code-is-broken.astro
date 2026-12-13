@@ -1,0 +1,128 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import { notes } from "../../data/notes"
+import { formatDate } from "../../lib/date"
+import "../../styles/pages/notes.css"
+
+const note = notes.find((item) => item.slug === "teaching-how-to-code-is-broken")!
+---
+
+<BaseLayout
+  title={`${note.title} | Nirjar Goswami`}
+  description={note.description}
+  schemaType="BlogPosting"
+  headline={note.title}
+  datePublished={note.published}
+  dateModified={note.modified}
+  breadcrumbs={[{ label: "Home", href: "/" }, { label: note.title }]}
+>
+  <h2 class="note-title">{note.title}</h2>
+  <p class="lead note-date">
+    Published on: <time datetime={note.published}>{formatDate(note.published)}</time>
+  </p>
+
+  <article class="section note-article">
+    <p>Open almost any programming book or college syllabus and the order is the same:</p>
+    <ul>
+      <li>Types</li>
+      <li>Variables</li>
+      <li>Operators</li>
+      <li>Control structures</li>
+      <li>Arrays</li>
+      <li>Functions</li>
+      <li>Structs</li>
+      <li>Classes and objects</li>
+      <li>Inheritance and polymorphism</li>
+      <li>
+        Some advanced topic, and concurrency squeezed in at the end because nobody gets that far
+      </li>
+    </ul>
+    <p>As a reference, this is fine. As a way to teach a beginner, it doesn't work.</p>
+    <p>
+      None of these chapters answer the question a student is asking the whole time: why? What
+      problem does this solve, and when would I actually use it? It's like teaching someone
+      everything about a fork, its metal, its shape and its history, and never telling them you use
+      it to eat.
+    </p>
+    <p>
+      I went through this myself. I learnt loops, conditions and functions in class, but I didn't
+      know what to do with them. When I started building projects, I had no idea where to begin or
+      how to connect the pieces inside an app. The concepts were the same ones from class. No one
+      had shown me how to actually use them.
+    </p>
+    <p>
+      The way a beginner learns this is by working on a real system or project. But at first they
+      don't even notice the gap. It usually takes someone pointing out that what they've been
+      learning is useless until it's tied to a real problem.
+    </p>
+
+    <h3>Teach it around a problem</h3>
+    <p>
+      Teaching how to code should be about problem-solving and using the tools of a language
+      effectively to solve it. Take modeling a card game. It works even better as a continuous
+      improvement, starting from the very basics with everything hard-coded, then growing the scope
+      step by step:
+    </p>
+    <ul>
+      <li>
+        <strong>Cards.</strong> Constants and literals. Hard-code all the cards.
+      </li>
+      <li>
+        <strong>Suits.</strong> String concatenation, int vs literal string.
+      </li>
+      <li>
+        <strong>Ordered ranks.</strong> Arrays, and variables to store each suit.
+      </li>
+      <li>
+        <strong>Deck.</strong> Multidimensional arrays.
+      </li>
+      <li>
+        <strong>Shuffling.</strong> Loops, control flow, member access, assignment.
+      </li>
+      <li>
+        <strong>Reusing the shuffle.</strong> Functions, pass by value and reference.
+      </li>
+      <li>
+        <strong>Modeling a card game.</strong> I/O, cards as objects, classes and structs.
+      </li>
+      <li>
+        <strong>Modeling a complex card game.</strong> Abstraction, inheritance, polymorphism,
+        overriding methods.
+      </li>
+      <li>
+        <strong>A multiplayer card game.</strong> Sockets and networking, client-server
+        communication, concurrency.
+      </li>
+    </ul>
+    <p>
+      I've found that modeling or simulating something real, like a card game, is very effective. It
+      teaches students how to translate a real-world situation, problem or phenomenon into code.
+    </p>
+
+    <h3>Why this matters more now</h3>
+    <p>
+      AI can write a loop, a class or a login function in seconds. Memorising syntax is no longer
+      the valuable part. The valuable part is reading code you didn't write and spotting what's
+      wrong with it: the missing check, the insecure default, the design that won't fit or scale.
+      You can only build that judgment if you've seen why the code is shaped the way it is, and a
+      chapter list of features never shows you that.
+    </p>
+    <p>
+      Basics still matter, but only enough to read and understand the language. After that, students
+      should spend their time on how real systems are put together.
+    </p>
+
+    <h3>Modeling is the real skill</h3>
+    <p>
+      Building something real also teaches a student to turn a messy real-world situation into code.
+      They learn the assumptions their model makes and where it breaks. And they learn that "too
+      complex, too costly, and not worth modeling" is a valid answer to a requirement. Most
+      textbooks never mention that last one.
+    </p>
+    <p>
+      Very few resources teach this way. Nature of Code does it well for beginners, and Architecture
+      Patterns with Python does it for experienced engineers. We need far more of them, and our
+      syllabi should look like that too.
+    </p>
+  </article>
+</BaseLayout>

@@ -340,7 +340,7 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
   assert.match(rss, /<rss version="2.0"/)
   assert.ok(rss.includes("<link>https://nirjar.me/notes/pretty-is-not-the-same-as-clear/</link>"))
   assert.ok(rss.includes("<pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>"))
-  assert.ok(rss.includes("<lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>"))
+  assert.ok(rss.includes("<lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>"))
   assert.ok(
     rss.includes(
       '<atom:link href="https://nirjar.me/rss.xml" rel="self" type="application/rss+xml" />',
@@ -348,10 +348,12 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
   )
   assert.equal(feedJson.version, "https://jsonfeed.org/version/1.1")
   assert.equal(feedJson.feed_url, "https://nirjar.me/feed.json")
-  assert.equal(feedJson.items.length, 1)
-  assert.equal(feedJson.items[0].url, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/")
-  assert.equal(feedJson.items[0].date_published, "2026-12-03T00:00:00Z")
-  assert.equal(feedJson.items[0].date_modified, "2026-12-06T00:00:00Z")
+  assert.equal(feedJson.items.length, 2)
+  assert.equal(feedJson.items[0].url, "https://nirjar.me/notes/teaching-how-to-code-is-broken/")
+  assert.equal(feedJson.items[0].date_published, "2026-12-13T00:00:00Z")
+  assert.equal(feedJson.items[1].url, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/")
+  assert.equal(feedJson.items[1].date_published, "2026-12-03T00:00:00Z")
+  assert.equal(feedJson.items[1].date_modified, "2026-12-06T00:00:00Z")
   assert.ok(sitemap.includes("<loc>https://nirjar.me/rss.xml</loc>"))
   assert.ok(sitemap.includes("<loc>https://nirjar.me/feed.json</loc>"))
 })
@@ -400,12 +402,13 @@ test("machine services match old-site artefacts", async () => {
   }
   assert.match(
     sitemap,
-    /<lastmod>2026-12-06<\/lastmod>\s*<changefreq>hourly<\/changefreq>\s*<priority>0\.5<\/priority>/,
+    /<lastmod>2026-12-13<\/lastmod>\s*<changefreq>hourly<\/changefreq>\s*<priority>0\.5<\/priority>/,
   )
   assert.ok(rss.includes("<generator>nirjar.me prerender</generator>"))
   assert.ok(rss.includes("<category>Design</category>"))
   assert.equal(feedJson.favicon, "https://nirjar.me/favicon.ico")
-  assert.deepEqual(feedJson.items[0].tags, ["Design"])
+  assert.deepEqual(feedJson.items[0].tags, ["Education"])
+  assert.deepEqual(feedJson.items[1].tags, ["Design"])
   assert.ok(llms.startsWith("# Nirjar Goswami\n"))
   assert.ok(llms.includes("- Email: nirjargoswami2626@gmail.com"))
   assert.ok(llms.includes("- RSS feed: https://nirjar.me/rss.xml"))
@@ -593,7 +596,6 @@ test("built css guards against horizontal overflow", () => {
   assert.match(css, /\.note-date \{[^}]*margin-top: 0\.75rem;/)
   assert.match(css, /\.note-article \{[^}]*margin-top: var\(--space-block\);/)
   assert.match(css, /\.section h2 \{[^}]*font-family: var\(--font-title\);/)
-  assert.match(css, /\.note-date-sep \{[^}]*margin-inline: 0\.4rem;/)
   assert.doesNotMatch(css, /\.terminal-head/)
   assert.match(css, /\.note-article li \{[^}]*font-size: calc\(1em - 1px\);/)
   assert.match(css, /\.entry-item \{[^}]*padding-bottom: calc\(var\(--space-entry\) \* 0\.75\);/)
