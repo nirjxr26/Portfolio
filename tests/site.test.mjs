@@ -607,7 +607,7 @@ test("built css guards against horizontal overflow", () => {
   assert.match(css, /\.page-shell \{[^}]*min-height: 100vh;[^}]*min-height: 100svh;/)
   assert.match(css, /\.rail \{[^}]*justify-content: space-between;/)
   assert.match(css, /html \{[^}]*height: auto;/)
-  assert.match(css, /\.sheet \{[^}]*padding-top: 0\.75rem;/)
+  assert.match(css, /\.sheet \{[^}]*padding-top: 1\.5rem;/)
   assert.match(css, /\.rail \{[^}]*padding: 0\.75rem 1\.25rem;/)
   assert.match(css, /\.sheet \{[^}]*flex: 1;/)
   assert.match(css, /\.page-shell \{[^}]*padding-bottom: 0;/)

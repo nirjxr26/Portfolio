@@ -122,7 +122,8 @@
     width: 100%;
     min-height: 0;
     padding: var(--sheet-pad);
-    padding-top: 0.75rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
     border-radius: var(--sheet-radius);
   }
 
