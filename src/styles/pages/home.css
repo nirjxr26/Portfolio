@@ -1,3 +1,7 @@
+:root {
+  --logo-width: min(4.3rem, 27%);
+}
+
 .notes-list p {
   margin: 0;
   line-height: 1.3;
@@ -9,13 +13,9 @@
 
 .experience-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(4.3rem, 27%);
+  grid-template-columns: minmax(0, 1fr) var(--logo-width);
   align-items: stretch;
   gap: var(--space-block);
-}
-
-.experience-body-compact {
-  grid-template-columns: minmax(0, 1fr) min(3.5rem, 23%);
 }
 
 .experience-copy {
@@ -59,12 +59,8 @@
   .experience-logo {
     position: static;
     float: right;
-    width: min(4.3rem, 27%);
+    width: var(--logo-width);
     height: auto;
     margin: 0 0 1rem 1rem;
-  }
-
-  .experience-body-compact .experience-logo {
-    width: min(3.5rem, 23%);
   }
 }
