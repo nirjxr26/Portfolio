@@ -382,7 +382,7 @@ test("footer bar ends at RSS with no connect links row", () => {
   assert.doesNotMatch(css, /\.footer-links/)
   assert.match(
     css,
-    /\.lead,\s*\.section p,\s*\.timeline-copy \{[^}]*font-family: var\(--font-sans\);[^}]*font-size: 14px;/,
+    /\.lead,\s*\.section p,\s*\.section ul,\s*\.section ol,\s*\.timeline-copy \{[^}]*font-family: var\(--font-body\);[^}]*font-size: var\(--font-size-body\);/,
   )
   assert.match(css, /\.rail-home \{[^}]*display: block/)
   assert.match(css, /@media \(max-width: 800px\) \{[\s\S]*?width: 1\.125rem/)
@@ -498,10 +498,10 @@ test("machine services match old-site artefacts", async () => {
         header.value.includes("immutable"),
     ),
   )
-  assert.match(css, /url\("\/fonts\/Stilu-Regular\.woff2\?v=1"\)/)
+  assert.match(css, /url\("\/fonts\/akt\.woff2\?v=1"\)/)
   assert.match(css, /url\("\/fonts\/tx02-data-regular\.woff2\?v=1"\)/)
   assert.match(css, /url\("\/fonts\/tx02-data-bold\.woff2\?v=1"\)/)
-  assert.doesNotMatch(css, /Stilu-Regular\.otf/)
+  assert.doesNotMatch(css, /Stilu/)
   const serviceWorker = await readFile(new URL("../dist/sw.js", import.meta.url), "utf8")
   assert.ok(serviceWorker.includes("nirjar-portfolio-v4"))
   assert.ok(serviceWorker.includes('startsWith("/_astro/")'))
@@ -525,7 +525,7 @@ test("machine services match old-site artefacts", async () => {
     "assets/brand/apple-touch-icon.svg",
     "fonts/tx02-data-regular.woff2",
     "fonts/tx02-data-bold.woff2",
-    "fonts/Stilu-Regular.woff2",
+    "fonts/akt.woff2",
     "favicon.ico",
   ]) {
     await access(new URL("../dist/" + file, import.meta.url))
@@ -535,7 +535,7 @@ test("machine services match old-site artefacts", async () => {
   )
   assert.ok(
     home.includes(
-      '<link rel="preload" href="/fonts/Stilu-Regular.woff2?v=1" as="font" type="font/woff2" crossorigin>',
+      '<link rel="preload" href="/fonts/akt.woff2?v=1" as="font" type="font/woff2" crossorigin>',
     ),
   )
   assert.doesNotMatch(home, /favicon-32x32|favicon-16x16/)
@@ -597,7 +597,7 @@ test("built css guards against horizontal overflow", () => {
   assert.match(css, /\.note-article \{[^}]*margin-top: var\(--space-block\);/)
   assert.match(css, /\.section h2 \{[^}]*font-family: var\(--font-title\);/)
   assert.doesNotMatch(css, /\.terminal-head/)
-  assert.match(css, /\.note-article li \{[^}]*font-size: calc\(1em - 1px\);/)
+  assert.match(css, /\.note-article li \{[^}]*font-family: var\(--font-sans\);/)
   assert.match(css, /\.entry-item \{[^}]*padding-bottom: calc\(var\(--space-entry\) \* 0\.75\);/)
   assert.match(
     css,
@@ -638,5 +638,5 @@ test("dist stays within size budgets", async () => {
     if (file.pathname.endsWith(".woff2")) assert.ok(size < 32 * 1024, file.pathname + " " + size)
   }
   assert.ok(total < 1024 * 1024, "dist total " + total)
-  assert.ok(!files.some((file) => file.pathname.endsWith("Stilu-Regular.otf")))
+  assert.ok(!files.some((file) => file.pathname.includes("Stilu")))
 })

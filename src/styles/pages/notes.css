@@ -4,6 +4,7 @@
   color: var(--ink);
   font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   font-weight: 500;
+  letter-spacing: 0.02em;
   line-height: 1.15;
 }
 
@@ -46,15 +47,14 @@
 
 .note-article h3 {
   margin: var(--space-block) 0 0.5rem;
-  font-family: var(--font-sans);
-  font-size: 1rem;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
   font-weight: 700;
   color: var(--ink);
 }
 
 .note-article li {
   font-family: var(--font-sans);
-  font-size: calc(1em - 1px);
 }
 
 .note-article li + li {

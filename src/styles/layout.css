@@ -33,7 +33,7 @@
   font-synthesis: weight;
   -webkit-text-stroke: 0.5px currentColor;
   line-height: 1.1;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -46,15 +46,18 @@
 
 .lead,
 .section p,
+.section ul,
+.section ol,
 .timeline-copy {
-  font-family: var(--font-sans);
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  letter-spacing: normal;
 }
 
 .footer {
   margin-top: var(--space-section);
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: var(--font-size-body);
 }
 
 .footer-bar {
@@ -102,12 +105,6 @@
 @media (max-width: 800px) {
   .page-title {
     font-size: 36px;
-  }
-
-  .lead,
-  .section p,
-  .timeline-copy {
-    font-size: 13px;
   }
 
   .lead {
