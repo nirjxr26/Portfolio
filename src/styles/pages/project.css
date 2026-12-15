@@ -1,5 +1,5 @@
 .section h2 {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   color: var(--ink);
   font-size: 1.25rem;
   font-weight: 700;
@@ -10,7 +10,6 @@
 .section ol {
   margin: 0 0 var(--space-para);
   padding-left: 1.2rem;
-  font-size: 14px;
 }
 
 .section li {
@@ -19,11 +18,4 @@
 
 .section li + li {
   margin-top: 0.35rem;
-}
-
-@media (max-width: 800px) {
-  .section ul,
-  .section ol {
-    font-size: 13px;
-  }
 }
