@@ -4,3 +4,5 @@ dist/
 .DS_Store
 *.log
 tools/parapet/target/
+test-output.txt
+test-unit.txt
