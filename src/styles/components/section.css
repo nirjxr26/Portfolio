@@ -7,8 +7,8 @@
   margin: 0 0 var(--space-block);
   font-family: var(--font-title);
   color: var(--accent);
-  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-  font-weight: 500;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.2;
   letter-spacing: 0.04em;

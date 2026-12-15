@@ -2,8 +2,8 @@
   margin: 0;
   font-family: var(--font-title);
   color: var(--ink);
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-  font-weight: 500;
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.15;
 }
