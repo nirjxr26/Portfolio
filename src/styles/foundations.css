@@ -1,12 +1,4 @@
 @font-face {
-  font-family: "PP Right Slab";
-  src: url("/fonts/PP-Right-Slab-500.ttf?v=1") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Akt";
   src: url("/fonts/akt.woff2?v=1") format("woff2");
   font-weight: 100 900;
@@ -42,7 +34,7 @@
   --link: #1a5fb4;
   --font-body: "Akt";
   --font-sans: var(--font-body);
-  --font-title: "PP Right Slab";
+  --font-title: var(--font-body);
   --font-size-body: 15px;
   --rail-width: 5rem;
   --sheet-width: 828px;

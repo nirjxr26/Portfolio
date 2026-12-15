@@ -28,12 +28,12 @@
   margin: 0;
   color: var(--accent);
   font-family: var(--font-title);
-  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
-  font-weight: 500;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 600;
   font-synthesis: weight;
   -webkit-text-stroke: 0.5px currentColor;
   line-height: 1.1;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -104,7 +104,7 @@
 
 @media (max-width: 800px) {
   .page-title {
-    font-size: 36px;
+    font-size: 30px;
   }
 
   .lead {
