@@ -7,6 +7,9 @@ interface Props {
 }
 
 const { items } = Astro.props
+
+const summary = (item: EducationEntry) =>
+  `<strong>${item.degree}</strong>${item.detail ? `, ${item.detail}` : ""}`
 ---
 
 <ol class="timeline">
@@ -14,9 +17,7 @@ const { items } = Astro.props
     <li class="timeline-item">
       <span class="timeline-dot" aria-hidden="true" />
       <div class="timeline-body">
-        <p class="timeline-copy">
-          <strong>{item.degree}</strong>, {item.detail}
-        </p>
+        <p class="timeline-copy" set:html={summary(item)} />
         {(item.meta || item.period) && (
           <span class="timeline-meta">
             {item.meta &&
@@ -32,10 +33,15 @@ const { items } = Astro.props
               ) : (
                 item.meta
               ))}
-            {item.meta && item.period && " | "}
+            {item.meta && item.period && (
+              <span class="timeline-meta-sep" aria-hidden="true">
+                |
+              </span>
+            )}
             {item.period && <span class="timeline-period">{item.period}</span>}
           </span>
         )}
+        {item.cgpa && <span class="timeline-meta">CGPA: {item.cgpa}</span>}
       </div>
     </li>
   ))}
