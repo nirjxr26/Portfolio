@@ -30,7 +30,8 @@ export async function GET() {
       return {
         ...(entry.meta ? { institution: entry.meta } : {}),
         ...(entry.metaHref ? { url: entry.metaHref } : {}),
-        summary: `${entry.degree}, ${entry.detail}`,
+        summary: entry.detail ? `${entry.degree}, ${entry.detail}` : entry.degree,
+        ...(entry.cgpa ? { score: entry.cgpa } : {}),
         ...(startDate ? { startDate } : {}),
         ...(endDate ? { endDate } : {}),
       }
