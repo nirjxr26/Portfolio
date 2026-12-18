@@ -52,6 +52,7 @@
   font-family: var(--font-body);
   font-size: var(--font-size-body);
   letter-spacing: normal;
+  hyphens: manual;
 }
 
 .footer {
@@ -100,10 +101,6 @@
 @media (max-width: 800px) {
   .page-title {
     font-size: 30px;
-  }
-
-  .lead {
-    hyphens: auto;
   }
 
   .page-shell {
