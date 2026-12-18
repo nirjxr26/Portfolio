@@ -53,5 +53,6 @@
 }
 
 .timeline-period {
+  font-size: calc(var(--font-size-body) - 1px);
   font-variant-numeric: tabular-nums;
 }
