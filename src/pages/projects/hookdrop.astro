@@ -1,7 +1,6 @@
 ---
 import ProjectPage from "../../layouts/ProjectPage.astro"
 import Section from "../../components/ui/Section.astro"
-import TextLink from "../../components/ui/TextLink.astro"
 ---
 
 <ProjectPage
@@ -52,16 +51,6 @@ import TextLink from "../../components/ui/TextLink.astro"
     <p>
       Events live in memory, so a pod restart clears them. Committing the new image tag back into
       the Helm values is not automated yet, so tag promotion is still manual.
-    </p>
-  </Section>
-
-  <Section title="Where to find it">
-    <p>
-      The code is on{" "}
-      <TextLink href="https://github.com/nirjxr26/HookDrop" external>
-        GitHub
-      </TextLink>
-      .
     </p>
   </Section>
 </ProjectPage>

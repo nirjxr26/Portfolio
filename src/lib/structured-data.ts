@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto"
 import { SITE_NAME, SOCIAL_LINKS } from "../data/site"
 
-export interface BreadcrumbSchemaItem {
+interface BreadcrumbSchemaItem {
   label: string
   href?: string
 }
 
-export interface PageSchemaOptions {
+interface PageSchemaOptions {
   title: string
   description: string
   url: string

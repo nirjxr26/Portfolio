@@ -2,6 +2,9 @@ import { readdir, readFile, writeFile } from "node:fs/promises"
 import siteData from "../../src/data/site.json" with { type: "json" }
 import notesData from "../../src/data/notes.json" with { type: "json" }
 import { convert } from "html-to-text"
+import { escapeXml } from "../../src/lib/xml.ts"
+
+export { escapeXml }
 
 export const SITE_URL = siteData.url
 
@@ -60,8 +63,6 @@ export const asMarkdown = (html) =>
     .replace(/\[ +/g, "[")
     .replace(/ +\](?=\()/g, "]")
     .replace(/ +([.,])/g, "$1")
-export const escapeXml = (value) =>
-  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 
 const latestModified = () =>
   notesData
@@ -117,15 +118,10 @@ export function siteTextIntegration() {
     name: "site-text",
     hooks: {
       "astro:build:done": async ({ dir, pages }) => {
-        const paths = [
-          ...new Set(
-            pages.map(({ pathname }) => (pathname.startsWith("/") ? pathname : `/${pathname}`)),
-          ),
-        ]
-          .filter((path) => !/\.(html|md|txt|xml)$/.test(path) || path === "/404.html")
-          .filter((path) => path !== "/404" && path !== "/404/" && path !== "/404.html")
-          .filter((path) => !path.endsWith("/404"))
-          .filter((path) => path !== "/500" && path !== "/500/" && path !== "/500.html")
+        const paths = [...new Set(pages.map(({ pathname }) => `/${pathname.replace(/^\//, "")}`))]
+          .filter(
+            (path) => !/\/(404|500)(\/|\.html)?$/.test(path) && !/\.(html|md|txt|xml)$/.test(path),
+          )
           .map((path) => (path.endsWith("/") ? path : `${path}/`))
           .sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b)))
         const pageFiles = paths.map((path) =>
@@ -188,32 +184,32 @@ export function siteTextDevPlugin() {
     name: "site-text-dev",
     apply: "serve",
     configureServer(server) {
-      const files = { "/llms.txt": "llms.txt", "/index.md": "index.md" }
-      for (const [path, file] of Object.entries(files)) {
-        server.middlewares.use(path, async (request, response, next) => {
-          if (request.method !== "GET" && request.method !== "HEAD") return next()
-          try {
-            const contents = await readFile(new URL(`dist/${file}`, projectRoot), "utf8")
-            response.setHeader(
-              "Content-Type",
-              path.endsWith(".md") ? "text/markdown; charset=utf-8" : "text/plain; charset=utf-8",
-            )
-            response.end(request.method === "HEAD" ? undefined : contents)
-          } catch (error) {
-            next(error)
-          }
-        })
-      }
-      server.middlewares.use("/sitemap.xml", async (request, response, next) => {
+      const serve = (contentType, generate) => async (request, response, next) => {
         if (request.method !== "GET" && request.method !== "HEAD") return next()
         try {
-          const contents = buildSitemap(await listPagePaths())
-          response.setHeader("Content-Type", "application/xml; charset=utf-8")
+          const contents = await generate()
+          response.setHeader("Content-Type", contentType)
           response.end(request.method === "HEAD" ? undefined : contents)
         } catch (error) {
           next(error)
         }
-      })
+      }
+      for (const [path, file] of Object.entries({
+        "/llms.txt": "llms.txt",
+        "/index.md": "index.md",
+      })) {
+        server.middlewares.use(
+          path,
+          serve(
+            path.endsWith(".md") ? "text/markdown; charset=utf-8" : "text/plain; charset=utf-8",
+            () => readFile(new URL(`dist/${file}`, projectRoot), "utf8"),
+          ),
+        )
+      }
+      server.middlewares.use(
+        "/sitemap.xml",
+        serve("application/xml; charset=utf-8", async () => buildSitemap(await listPagePaths())),
+      )
     },
   }
 }

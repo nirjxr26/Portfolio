@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro"
+import { pageTitle } from "../../data/site"
 import TextLink from "../ui/TextLink.astro"
 import "../../styles/pages/not-found.css"
 
@@ -12,7 +13,7 @@ const { code, message } = Astro.props
 ---
 
 <BaseLayout
-  title={`${code} | Nirjar Goswami`}
+  title={pageTitle(code)}
   description={message}
   showFooter={false}
   robots="noindex, nofollow"

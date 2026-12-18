@@ -10,7 +10,7 @@ export function hashInlineScript(content) {
   return createHash("sha256").update(content).digest("base64")
 }
 
-export function extractHashesFromHtml(html) {
+function extractHashesFromHtml(html) {
   return [...html.matchAll(SCRIPT_PATTERN)].map((match) => hashInlineScript(match[1]))
 }
 
@@ -18,7 +18,7 @@ export function extractListedHashes(cspValue) {
   return [...cspValue.matchAll(HASH_PATTERN)].map((match) => match[1])
 }
 
-export function findCspValue(vercelConfig) {
+function findCspValue(vercelConfig) {
   for (const entry of vercelConfig.headers ?? []) {
     for (const header of entry.headers ?? []) {
       if (header.key?.toLowerCase() === "content-security-policy") return header.value
@@ -41,11 +41,7 @@ export function replaceCspHashesInText(text, hashes) {
   return text.replace(/'sha256-[^']+'(?:\s+'sha256-[^']+')*/g, replacement)
 }
 
-export function uniqueInOrder(values) {
-  return [...new Set(values)]
-}
-
-export async function collectPageHashes(distDir) {
+async function collectPageHashes(distDir) {
   const files = []
   async function walk(dir, prefix) {
     const entries = await readdir(dir, { withFileTypes: true })
@@ -77,7 +73,7 @@ async function main() {
     console.error("dist/ not found. Run npm run build first.")
     return 1
   }
-  const computed = uniqueInOrder(Object.values(byFile).flat())
+  const computed = [...new Set(Object.values(byFile).flat())]
   if (!computed.length) {
     console.error("No JSON-LD inline scripts found in dist/.")
     return 1

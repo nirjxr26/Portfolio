@@ -1,8 +1,8 @@
 import { noteUrl, sortedNotes } from "../lib/notes-feed"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../data/site"
+import { jsonResponse } from "../lib/http"
 
 export async function GET() {
-  const sorted = sortedNotes()
   const feed = {
     version: "https://jsonfeed.org/version/1.1",
     title: SITE_NAME,
@@ -12,7 +12,7 @@ export async function GET() {
     language: "en",
     favicon: SITE_URL + "/favicon.ico",
     authors: [{ name: SITE_NAME, url: SITE_URL + "/" }],
-    items: sorted.map((note) => {
+    items: sortedNotes().map((note) => {
       const url = noteUrl(note)
       return {
         id: url,
@@ -27,7 +27,5 @@ export async function GET() {
       }
     }),
   }
-  return new Response(JSON.stringify(feed, null, 2) + "\n", {
-    headers: { "Content-Type": "application/feed+json; charset=utf-8" },
-  })
+  return jsonResponse(feed, "application/feed+json; charset=utf-8")
 }

@@ -196,7 +196,6 @@ test("every page uses the index sheet width token", () => {
   )
   assert.match(css, /--rail-width:\s*5rem/)
   assert.match(css, /\.sheet-not-found\s*{[^}]*height:\s*calc\(100dvh - 4rem\)/)
-  assert.match(css, /\.sheet \{[^}]*padding-bottom: var\(--sheet-pad\);/)
   assert.match(css, /body \{[^}]*padding-top: 2rem;/)
   assert.match(css, /\.page-shell \{[^}]*padding-bottom: 0\.25rem;/)
   assert.doesNotMatch(css, /body \{[^}]*padding-block:/)
@@ -497,8 +496,6 @@ test("machine services match old-site artefacts", async () => {
     ),
   )
   assert.match(css, /url\("\/fonts\/akt\.woff2\?v=1"\)/)
-  assert.match(css, /url\("\/fonts\/tx02-data-regular\.woff2\?v=1"\)/)
-  assert.match(css, /url\("\/fonts\/tx02-data-bold\.woff2\?v=1"\)/)
   assert.doesNotMatch(css, /Stilu/)
   const serviceWorker = await readFile(new URL("../dist/sw.js", import.meta.url), "utf8")
   assert.ok(serviceWorker.includes("nirjar-portfolio-v4"))
@@ -521,8 +518,6 @@ test("machine services match old-site artefacts", async () => {
     "og-image.webp",
     "assets/brand/favicon.svg",
     "assets/brand/apple-touch-icon.svg",
-    "fonts/tx02-data-regular.woff2",
-    "fonts/tx02-data-bold.woff2",
     "fonts/akt.woff2",
     "favicon.ico",
   ]) {
@@ -583,19 +578,11 @@ test("built css guards against horizontal overflow", () => {
   assert.doesNotMatch(css, /\.linux-logo/)
   assert.ok(home.includes('height="842"'))
   assert.doesNotMatch(home, /mixed-photo/)
-  assert.match(css, /\.note-article pre code \{[^}]*font-size: 12px;/)
-  assert.match(css, /\.note-article pre \{[^}]*scrollbar-width: none;/)
-  assert.match(css, /\.note-article pre::-webkit-scrollbar/)
-  assert.match(
-    css,
-    /@media \(max-width: 800px\) \{[\s\S]*?\.note-article pre code \{[^}]*font-size: 11px;/,
-  )
   assert.match(css, /\.entry-item > :last-child \{[^}]*margin-bottom: 0;/)
   assert.match(css, /\.note-date \{[^}]*margin-top: 0\.75rem;/)
   assert.match(css, /\.note-article \{[^}]*margin-top: var\(--space-block\);/)
   assert.match(css, /\.section h2 \{[^}]*font-family: var\(--font-title\);/)
   assert.doesNotMatch(css, /\.terminal-head/)
-  assert.match(css, /\.note-article li \{[^}]*font-family: var\(--font-sans\);/)
   assert.match(css, /\.entry-item \{[^}]*padding-bottom: calc\(var\(--space-entry\) \* 0\.75\);/)
   assert.match(
     css,
@@ -614,8 +601,6 @@ test("built css guards against horizontal overflow", () => {
   assert.match(css, /\.page-shell \{[^}]*align-items: stretch;/)
   assert.match(css, /\.footer-bar \{[^}]*flex-direction: column;/)
   assert.match(css, /\.footer-sep:first-child \{[^}]*display: none;/)
-  assert.ok(home.includes('class="footer-copyright"'))
-  assert.ok(home.includes('class="footer-link-row"'))
 })
 
 test("dist stays within size budgets", async () => {

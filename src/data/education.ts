@@ -1,3 +1,5 @@
+import { externalLink } from "../lib/html"
+
 export interface EducationEntry {
   degree: string
   detail?: string
@@ -10,7 +12,7 @@ export interface EducationEntry {
 export const education: EducationEntry[] = [
   {
     degree: "Master of Science in Cybersecurity",
-    detail: `where I am currently learning cyber law, <a class="text-link" href="https://aws.amazon.com/what-is/grc/" target="_blank" rel="noopener noreferrer">GRC</a>, scripting and penetration testing.`,
+    detail: `where I am currently learning cyber law, ${externalLink("https://aws.amazon.com/what-is/grc/", "GRC")}, scripting and penetration testing.`,
     meta: "Gujarat Law Society University",
     metaHref: "https://www.glsuniversity.ac.in/",
     period: "2026–2028",

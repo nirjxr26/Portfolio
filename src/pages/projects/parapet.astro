@@ -1,12 +1,12 @@
 ---
 import ProjectPage from "../../layouts/ProjectPage.astro"
 import Section from "../../components/ui/Section.astro"
-import TextLink from "../../components/ui/TextLink.astro"
 ---
 
 <ProjectPage
   title="Parapet"
   description="Parapet is a Rust static site auditor that catches broken links, dead anchors, stale sitemap and llms.txt URLs, and CSP hash drift in your build output, without a browser."
+  publishedOn={{ href: "https://crates.io/crates/parapet", label: "crates.io" }}
 >
   <p class="lead">
     Parapet is a Rust static site auditor. It reads the built output directory, resolves every
@@ -56,20 +56,6 @@ import TextLink from "../../components/ui/TextLink.astro"
       parser, so unusual markup can slip past. It is not a replacement for a browser test: it cannot
       tell whether a button works or a layout breaks on a small screen. It was built for my own
       workflow, so expect to adapt it to your site's setup.
-    </p>
-  </Section>
-
-  <Section title="Where to find it">
-    <p>
-      The code is on{" "}
-      <TextLink href="https://github.com/nirjxr26/parapet" external>
-        GitHub
-      </TextLink>
-      , and it is published on{" "}
-      <TextLink href="https://crates.io/crates/parapet" external>
-        crates.io
-      </TextLink>
-      .
     </p>
   </Section>
 </ProjectPage>

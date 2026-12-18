@@ -1,0 +1,32 @@
+---
+import BaseLayout from "./BaseLayout.astro"
+import { notes } from "../data/notes"
+import { pageTitle } from "../data/site"
+import { formatDate } from "../lib/date"
+import "../styles/pages/notes.css"
+
+interface Props {
+  slug: string
+}
+
+const { slug } = Astro.props
+const note = notes.find((item) => item.slug === slug)!
+---
+
+<BaseLayout
+  title={pageTitle(note.title)}
+  description={note.description}
+  schemaType="BlogPosting"
+  headline={note.title}
+  datePublished={note.published}
+  dateModified={note.modified}
+  breadcrumbs={[{ label: "Home", href: "/" }, { label: note.title }]}
+>
+  <h2 class="note-title">{note.title}</h2>
+  <p class="lead note-date">
+    Published on: <time datetime={note.published}>{formatDate(note.published)}</time>
+  </p>
+  <article class="section note-article">
+    <slot />
+  </article>
+</BaseLayout>

@@ -8,7 +8,7 @@ interface Props {
 const { class: className } = Astro.props
 ---
 
-<nav class:list={["social-links", className]} aria-label="Social links">
+<nav class={className} aria-label="Social links">
   {socialIcons.map((social) => (
     <a
       class:list={[social.outline && "social-icon-outline"]}

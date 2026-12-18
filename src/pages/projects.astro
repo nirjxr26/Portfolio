@@ -2,11 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro"
 import TextLink from "../components/ui/TextLink.astro"
 import { projectAnchor, projects } from "../data/projects"
+import { pageTitle } from "../data/site"
 import "../styles/components/catalog.css"
 ---
 
 <BaseLayout
-  title="Projects | Nirjar Goswami"
+  title={pageTitle("Projects")}
   description="Personal projects, made to understand a tool or a technique that I wanted to learn, by building a working version of it."
   schemaType="CollectionPage"
   breadcrumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]}

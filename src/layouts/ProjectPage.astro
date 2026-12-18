@@ -1,19 +1,32 @@
 ---
 import BaseLayout from "./BaseLayout.astro"
+import Section from "../components/ui/Section.astro"
 import { projects } from "../data/projects"
+import { pageTitle } from "../data/site"
+import { externalLink } from "../lib/html"
 import "../styles/pages/project.css"
 
 interface Props {
   title: string
   description: string
+  releases?: boolean
+  publishedOn?: { href: string; label: string }
 }
 
-const { title, description } = Astro.props
+const { title, description, releases, publishedOn } = Astro.props
 const codeRepository = projects.find((project) => project.title === title)?.href
+const sourceLine =
+  codeRepository &&
+  `The code is on ${externalLink(codeRepository, "GitHub")}` +
+    (releases ? ", and releases are published there" : "") +
+    (publishedOn
+      ? `, and it is published on ${externalLink(publishedOn.href, publishedOn.label)}`
+      : "") +
+    "."
 ---
 
 <BaseLayout
-  title={`${title} | Nirjar Goswami`}
+  title={pageTitle(title)}
   description={description}
   schemaType="SoftwareApplication"
   codeRepository={codeRepository}
@@ -25,4 +38,9 @@ const codeRepository = projects.find((project) => project.title === title)?.href
 >
   <h1 class="page-title">{title}</h1>
   <slot />
+  {sourceLine && (
+    <Section title="Where to find it">
+      <p set:html={sourceLine} />
+    </Section>
+  )}
 </BaseLayout>
