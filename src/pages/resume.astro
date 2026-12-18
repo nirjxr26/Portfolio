@@ -2,8 +2,9 @@
 import "../styles/pages/resume.css"
 import PageHead from "../components/layout/PageHead.astro"
 import { createStructuredData } from "../lib/structured-data"
+import { pageTitle } from "../data/site"
 
-const title = "Resume | Nirjar Goswami"
+const title = pageTitle("Resume")
 const description = "Resume of Nirjar Goswami."
 const pageUrl = new URL("/resume/", Astro.site).href
 const structuredData = createStructuredData(new URL("/", Astro.site).href, {

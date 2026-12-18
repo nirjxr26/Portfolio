@@ -1,6 +1,6 @@
 import { SOCIAL_LINKS } from "./site"
 
-export interface SocialIcon {
+interface SocialIcon {
   href: string
   label: string
   external?: boolean

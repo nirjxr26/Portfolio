@@ -15,7 +15,6 @@
   width: 100%;
   background: var(--paper);
   padding: var(--sheet-pad);
-  padding-bottom: var(--sheet-pad);
   border-radius: var(--sheet-radius);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
 }
@@ -40,7 +39,6 @@
 .lead {
   margin: var(--space-block) 0 0;
   color: var(--ink);
-  font-size: inherit;
   text-align: justify;
 }
 

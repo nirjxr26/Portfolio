@@ -9,7 +9,6 @@
   color: var(--accent);
   font-size: clamp(1.2rem, 2.2vw, 1.5rem);
   font-weight: 600;
-  letter-spacing: 0.02em;
   line-height: 1.2;
   letter-spacing: 0.04em;
   text-transform: none;
@@ -23,6 +22,16 @@
   margin: 0 0 var(--space-para);
   color: var(--ink);
   text-align: justify;
+}
+
+.section ul,
+.section ol:not(.timeline) {
+  margin: 0 0 var(--space-para);
+  padding-left: 1.2rem;
+}
+
+.section li + li:not(.timeline-item) {
+  margin-top: 0.35rem;
 }
 
 @media (max-width: 800px) {

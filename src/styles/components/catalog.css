@@ -25,7 +25,6 @@
 
 .section .entry-title {
   margin: 0 0 0.5rem;
-  font-family: var(--font-sans);
   color: var(--ink);
   font-size: 1.25rem;
   font-weight: 700;

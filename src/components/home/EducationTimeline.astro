@@ -16,7 +16,7 @@ const summary = (item: EducationEntry) =>
   {items.map((item) => (
     <li class="timeline-item">
       <span class="timeline-dot" aria-hidden="true" />
-      <div class="timeline-body">
+      <div>
         <p class="timeline-copy" set:html={summary(item)} />
         {(item.meta || item.period) && (
           <span class="timeline-meta">

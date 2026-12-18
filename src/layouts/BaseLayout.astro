@@ -11,7 +11,6 @@ import { createStructuredData } from "../lib/structured-data"
 interface Props {
   title: string
   description?: string
-  name?: string
   showFooter?: boolean
   breadcrumbs?: BreadcrumbItem[]
   schemaType?: string
@@ -25,7 +24,6 @@ interface Props {
 const {
   title,
   description = SITE_DESCRIPTION,
-  name = SITE_NAME,
   showFooter = true,
   breadcrumbs = [{ label: "Home" }],
   schemaType = "WebPage",
@@ -36,10 +34,8 @@ const {
   robots,
 } = Astro.props
 const year = new Date().getFullYear()
-const isErrorPage = Astro.url.pathname.startsWith("/404") || Astro.url.pathname.startsWith("/500")
-const canonicalURL = isErrorPage
-  ? new URL("/", Astro.site)
-  : new URL(Astro.url.pathname, Astro.site)
+// Error pages have no footer and canonicalise to the home page.
+const canonicalURL = new URL(showFooter ? Astro.url.pathname : "/", Astro.site)
 const siteURL = new URL("/", Astro.site).href
 const structuredData = createStructuredData(siteURL, {
   title,
@@ -75,7 +71,7 @@ const footerLinks = [
     <link rel="preload" href="/fonts/akt.woff2?v=1" as="font" type="font/woff2" crossorigin />
     <script src="/register-sw.js" defer></script>
   </head>
-  <body id="top">
+  <body>
     <div class="page-shell">
       {showFooter && <SideRail />}
       <main class:list={["sheet", !showFooter && "sheet-not-found"]}>
@@ -91,10 +87,10 @@ const footerLinks = [
       {showFooter && (
         <div class="footer page-footer">
           <div class="footer-bar">
-            <span class="footer-copyright">
-              © {year} {name}. All rights reserved.
+            <span>
+              © {year} {SITE_NAME}. All rights reserved.
             </span>
-            <span class="footer-link-row">
+            <span>
               {footerLinks.map((link) => (
                 <>
                   <span class="footer-sep" aria-hidden="true">

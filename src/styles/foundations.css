@@ -6,22 +6,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "TX-02 Data";
-  src: url("/fonts/tx02-data-regular.woff2?v=1") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "TX-02 Data";
-  src: url("/fonts/tx02-data-bold.woff2?v=1") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   color-scheme: light;
   --page: #484848;
@@ -33,7 +17,6 @@
   --accent: #d97706;
   --link: #1a5fb4;
   --font-body: "Akt";
-  --font-sans: var(--font-body);
   --font-title: var(--font-body);
   --font-size-body: 15px;
   --rail-width: 5rem;
@@ -45,7 +28,6 @@
   --space-para: 1rem;
   --space-entry: 2rem;
   --space-tight: 0.35rem;
-  --panel: #f5f5f7;
   --ink-12: rgba(29, 29, 31, 0.12);
   --link-50: rgba(26, 95, 180, 0.5);
   --dot: #c7c7cb;
@@ -72,7 +54,7 @@ body {
   min-height: 100vh;
   background: var(--page);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: var(--font-size-body);
   line-height: 1.5;
   letter-spacing: -0.01em;

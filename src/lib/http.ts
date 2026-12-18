@@ -1,4 +1,4 @@
-export const jsonResponse = (data: unknown): Response =>
+export const jsonResponse = (data: unknown, contentType = "application/json; charset=utf-8") =>
   new Response(JSON.stringify(data, null, 2) + "\n", {
-    headers: { "Content-Type": "application/json; charset=utf-8" },
+    headers: { "Content-Type": contentType },
   })

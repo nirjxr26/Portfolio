@@ -1,12 +1,12 @@
 ---
 import ProjectPage from "../../layouts/ProjectPage.astro"
 import Section from "../../components/ui/Section.astro"
-import TextLink from "../../components/ui/TextLink.astro"
 ---
 
 <ProjectPage
   title="Trace"
   description="Trace is a local-first forensic case management and device inspection tool with a tamper-evident chain of custody: signed hash-chained audit ledger, write-protected imaging, CLI, TUI and MCP server."
+  releases
 >
   <p class="lead">
     Trace is a local-first forensic tool for data imaging and retrieval, and it is also my master's
@@ -85,16 +85,6 @@ import TextLink from "../../components/ui/TextLink.astro"
       talks to services, which apply the rules, which talk to the database, so the rules live in
       code and not in the interface. Tests run in CI on Ubuntu and Windows, with PostgreSQL 16
       integration tests.
-    </p>
-  </Section>
-
-  <Section title="Where to find it">
-    <p>
-      The code is on{" "}
-      <TextLink href="https://github.com/nirjxr26/Trace" external>
-        GitHub
-      </TextLink>
-      , and releases are published there.
     </p>
   </Section>
 </ProjectPage>
