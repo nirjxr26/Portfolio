@@ -18,7 +18,7 @@ const covers = import.meta.glob<{ default: ImageMetadata }>("../../assets/notes/
 })
 const coverFor = (slug: string) => covers[`../../assets/notes/games/${slug}.webp`].default
 const coverWidths = [240, 480]
-const coverSizes = "(max-width: 800px) calc((100vw - 3.75rem) / 3), 240px"
+const coverSizes = "(max-width: 800px) calc((100vw - 3.75rem) / 2), 240px"
 
 const gameGroups: GameGroup[] = [
   {
