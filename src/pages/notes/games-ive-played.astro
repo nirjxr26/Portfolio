@@ -1,0 +1,130 @@
+---
+import { Image } from "astro:assets"
+import type { ImageMetadata } from "astro"
+import NoteLayout from "../../layouts/NoteLayout.astro"
+
+interface Game {
+  title: string
+  slug: string
+}
+
+interface GameGroup {
+  title: string
+  games: Game[]
+}
+
+const covers = import.meta.glob<{ default: ImageMetadata }>("../../assets/notes/games/*.webp", {
+  eager: true,
+})
+const coverFor = (slug: string) => covers[`../../assets/notes/games/${slug}.webp`].default
+const coverWidths = [240, 480]
+const coverSizes = "(max-width: 800px) calc((100vw - 3.75rem) / 3), 240px"
+
+const gameGroups: GameGroup[] = [
+  {
+    title: "Rockstar Games",
+    games: [
+      { title: "Grand Theft Auto V (Enhanced)", slug: "gta-5" },
+      {
+        title: "Grand Theft Auto: The Trilogy - The Definitive Edition",
+        slug: "gta-trilogy-definitive",
+      },
+      { title: "Red Dead Redemption 2", slug: "red-dead-redemption-2" },
+      { title: "Grand Theft Auto Online", slug: "gta-online" },
+      { title: "Grand Theft Auto IV", slug: "gta-4" },
+      { title: "Grand Theft Auto: San Andreas", slug: "gta-san-andreas" },
+      { title: "Grand Theft Auto: Vice City", slug: "gta-vice-city" },
+      { title: "Grand Theft Auto III", slug: "gta-3" },
+    ],
+  },
+  {
+    title: "The Last of Us",
+    games: [
+      { title: "The Last of Us Part I", slug: "the-last-of-us-part-1" },
+      { title: "The Last of Us Part II", slug: "the-last-of-us-part-2" },
+    ],
+  },
+  {
+    title: "Open-World Action",
+    games: [
+      { title: "Dying Light: The Beast", slug: "dying-light-the-beast" },
+      { title: "Ghost of Tsushima", slug: "ghost-of-tsushima" },
+      { title: "Days Gone", slug: "days-gone" },
+    ],
+  },
+  {
+    title: "Racing",
+    games: [
+      { title: "Forza Horizon 6", slug: "forza-horizon-6" },
+      { title: "Forza Horizon 5", slug: "forza-horizon-5" },
+      { title: "Need for Speed: Most Wanted", slug: "need-for-speed-most-wanted" },
+    ],
+  },
+  {
+    title: "Far Cry",
+    games: [
+      { title: "Far Cry 5", slug: "far-cry-5" },
+      { title: "Far Cry 4", slug: "far-cry-4" },
+      { title: "Far Cry 3", slug: "far-cry-3" },
+    ],
+  },
+  {
+    title: "Just Cause",
+    games: [
+      { title: "Just Cause 3", slug: "just-cause-3" },
+      { title: "Just Cause 2", slug: "just-cause-2" },
+    ],
+  },
+  {
+    title: "Tomb Raider",
+    games: [
+      { title: "Shadow of the Tomb Raider", slug: "shadow-of-the-tomb-raider" },
+      { title: "Rise of the Tomb Raider", slug: "rise-of-the-tomb-raider" },
+    ],
+  },
+  {
+    title: "Resident Evil",
+    games: [
+      { title: "Resident Evil 4 (Remake)", slug: "resident-evil-4" },
+      { title: "Resident Evil Village", slug: "resident-evil-village" },
+      { title: "Resident Evil 3: Nemesis (Remake)", slug: "resident-evil-3" },
+      { title: "Resident Evil 2 (Remake)", slug: "resident-evil-2" },
+      { title: "Resident Evil 7: Biohazard", slug: "resident-evil-7" },
+      { title: "Resident Evil: Revelations 2", slug: "resident-evil-revelations-2" },
+      { title: "Resident Evil 6", slug: "resident-evil-6" },
+      { title: "Resident Evil: Revelations", slug: "resident-evil-revelations" },
+      { title: "Resident Evil 5", slug: "resident-evil-5" },
+    ],
+  },
+]
+---
+
+<NoteLayout>
+  <p>
+    I've been a big fan of games since childhood. We had a laptop with a GTX 980 Ti (GOATED), which
+    made playing all these games possible. I played on it for almost seven years before getting a
+    new laptop in 2024.
+  </p>
+  <p>Here's each and every game I played.</p>
+
+  <div class="game-groups">
+    {gameGroups.map((group) => (
+      <ul class="game-grid">
+        {group.games.map((game) => (
+          <li>
+            <Image
+              src={coverFor(game.slug)}
+              alt={`Cover art for ${game.title}`}
+              widths={coverWidths}
+              sizes={coverSizes}
+              format="webp"
+              quality={78}
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</NoteLayout>

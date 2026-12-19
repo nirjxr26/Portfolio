@@ -5,12 +5,9 @@ import { pageTitle } from "../data/site"
 import { formatDate } from "../lib/date"
 import "../styles/pages/notes.css"
 
-interface Props {
-  slug: string
-}
-
-const { slug } = Astro.props
-const note = notes.find((item) => item.slug === slug)!
+const slug = Astro.url.pathname.split("/").filter(Boolean).at(-1) ?? ""
+const note = notes.find((item) => item.slug === slug)
+if (!note) throw new Error(`No note metadata for "${slug}".`)
 ---
 
 <BaseLayout

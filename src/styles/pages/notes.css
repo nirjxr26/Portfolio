@@ -24,3 +24,31 @@
 .note-article {
   margin-top: var(--space-block);
 }
+
+.note-article .game-groups {
+  display: grid;
+  gap: var(--space-section);
+}
+
+.note-article .game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note-article .game-grid li + li {
+  margin-top: 0;
+}
+
+.note-article .game-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--hairline);
+}
