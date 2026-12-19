@@ -16,6 +16,10 @@ const note = await readFile(
   new URL("../dist/notes/pretty-is-not-the-same-as-clear/index.html", import.meta.url),
   "utf8",
 )
+const gamesNote = await readFile(
+  new URL("../dist/notes/games-ive-played/index.html", import.meta.url),
+  "utf8",
+)
 const sitemap = await readFile(new URL("../dist/sitemap.xml", import.meta.url), "utf8")
 const robots = await readFile(new URL("../dist/robots.txt", import.meta.url), "utf8")
 const llms = await readFile(new URL("../dist/llms.txt", import.meta.url), "utf8")
@@ -229,10 +233,72 @@ test("hover URL previews derive from href without duplicated data attributes", (
   assert.doesNotMatch(css, /data-url/)
 })
 
-test("home links to the standalone published note page", () => {
+test("home links to the standalone published note page", async () => {
   assert.match(home, /<h2>Notes<\/h2>/)
   assert.ok(home.includes('href="/notes/pretty-is-not-the-same-as-clear"'))
   assert.ok(home.includes("Pretty Is Not the Same as Clear"))
+  assert.ok(home.includes('href="/notes/games-ive-played"'))
+  assert.ok(home.includes("Games I&#39;ve Played"))
+  assert.ok(gamesNote.includes('<h2 class="note-title">Games I&#39;ve Played</h2>'))
+  assert.doesNotMatch(gamesNote, /<h3>|Open-World Action|Survival Horror|Racing|Total:/)
+  assert.doesNotMatch(gamesNote, /<figcaption>/)
+  assert.equal((gamesNote.match(/class="game-groups"/g) || []).length, 1)
+  assert.equal((gamesNote.match(/class="game-grid"/g) || []).length, 8)
+  const order = [
+    "Grand Theft Auto V (Enhanced)",
+    "Grand Theft Auto: The Trilogy - The Definitive Edition",
+    "Red Dead Redemption 2",
+    "Grand Theft Auto Online",
+    "Grand Theft Auto IV",
+    "Grand Theft Auto: San Andreas",
+    "Grand Theft Auto: Vice City",
+    "Grand Theft Auto III",
+    "The Last of Us Part I",
+    "The Last of Us Part II",
+    "Dying Light: The Beast",
+    "Ghost of Tsushima",
+    "Days Gone",
+    "Forza Horizon 6",
+    "Forza Horizon 5",
+    "Need for Speed: Most Wanted",
+    "Far Cry 5",
+    "Far Cry 4",
+    "Far Cry 3",
+    "Just Cause 3",
+    "Just Cause 2",
+    "Shadow of the Tomb Raider",
+    "Rise of the Tomb Raider",
+    "Resident Evil 4 (Remake)",
+    "Resident Evil Village",
+    "Resident Evil 3: Nemesis (Remake)",
+    "Resident Evil 2 (Remake)",
+    "Resident Evil 7: Biohazard",
+    "Resident Evil: Revelations 2",
+    "Resident Evil 6",
+    "Resident Evil: Revelations",
+    "Resident Evil 5",
+  ]
+  let cursor = 0
+  for (const title of order) {
+    const index = gamesNote.indexOf(`alt="Cover art for ${title}"`, cursor)
+    assert.ok(index >= cursor, title)
+    cursor = index
+  }
+  assert.equal((gamesNote.match(/<img /g) || []).length, 32)
+  assert.equal((gamesNote.match(/srcset="[^"]+ 240w, [^"]+ 480w"/g) || []).length, 32)
+  assert.equal((gamesNote.match(/loading="lazy" decoding="async"/g) || []).length, 32)
+  assert.doesNotMatch(gamesNote, /src="https?:/)
+  assert.ok(gamesNote.includes('alt="Cover art for Red Dead Redemption 2"'))
+  assert.ok(gamesNote.includes('alt="Cover art for The Last of Us Part II"'))
+  assert.ok(gamesNote.includes('alt="Cover art for Forza Horizon 6"'))
+  assert.ok(gamesNote.includes('alt="Cover art for Rise of the Tomb Raider"'))
+  assert.ok(gamesNote.includes('alt="Cover art for Shadow of the Tomb Raider"'))
+  assert.ok(gamesNote.includes('alt="Cover art for Need for Speed: Most Wanted"'))
+  const coverFiles = (await readdir(new URL("../dist/_astro/", import.meta.url))).filter((file) =>
+    file.endsWith(".webp"),
+  )
+  assert.equal(coverFiles.length, 64)
+  await assert.rejects(access(new URL("../dist/assets/notes/games/", import.meta.url)))
   assert.doesNotMatch(home, /I'd rather build something that answers their questions first/)
   assert.doesNotMatch(note, /<h1 class="page-title">Notes<\/h1>/)
   assert.ok(note.includes('<h2 class="note-title">Pretty Is Not the Same as Clear</h2>'))
@@ -337,7 +403,7 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
   assert.match(rss, /<rss version="2.0"/)
   assert.ok(rss.includes("<link>https://nirjar.me/notes/pretty-is-not-the-same-as-clear/</link>"))
   assert.ok(rss.includes("<pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>"))
-  assert.ok(rss.includes("<lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>"))
+  assert.ok(rss.includes("<lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>"))
   assert.ok(
     rss.includes(
       '<atom:link href="https://nirjar.me/rss.xml" rel="self" type="application/rss+xml" />',
@@ -345,12 +411,14 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
   )
   assert.equal(feedJson.version, "https://jsonfeed.org/version/1.1")
   assert.equal(feedJson.feed_url, "https://nirjar.me/feed.json")
-  assert.equal(feedJson.items.length, 2)
-  assert.equal(feedJson.items[0].url, "https://nirjar.me/notes/teaching-how-to-code-is-broken/")
-  assert.equal(feedJson.items[0].date_published, "2026-12-13T00:00:00Z")
-  assert.equal(feedJson.items[1].url, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/")
-  assert.equal(feedJson.items[1].date_published, "2026-12-03T00:00:00Z")
-  assert.equal(feedJson.items[1].date_modified, "2026-12-06T00:00:00Z")
+  assert.equal(feedJson.items.length, 3)
+  assert.equal(feedJson.items[0].url, "https://nirjar.me/notes/games-ive-played/")
+  assert.equal(feedJson.items[0].date_published, "2026-12-19T00:00:00Z")
+  assert.equal(feedJson.items[1].url, "https://nirjar.me/notes/teaching-how-to-code-is-broken/")
+  assert.equal(feedJson.items[1].date_published, "2026-12-13T00:00:00Z")
+  assert.equal(feedJson.items[2].url, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/")
+  assert.equal(feedJson.items[2].date_published, "2026-12-03T00:00:00Z")
+  assert.equal(feedJson.items[2].date_modified, "2026-12-06T00:00:00Z")
   assert.ok(sitemap.includes("<loc>https://nirjar.me/rss.xml</loc>"))
   assert.ok(sitemap.includes("<loc>https://nirjar.me/feed.json</loc>"))
 })
@@ -399,13 +467,14 @@ test("machine services match old-site artefacts", async () => {
   }
   assert.match(
     sitemap,
-    /<lastmod>2026-12-13<\/lastmod>\s*<changefreq>hourly<\/changefreq>\s*<priority>0\.5<\/priority>/,
+    /<lastmod>2026-12-19<\/lastmod>\s*<changefreq>hourly<\/changefreq>\s*<priority>0\.5<\/priority>/,
   )
   assert.ok(rss.includes("<generator>nirjar.me prerender</generator>"))
   assert.ok(rss.includes("<category>Design</category>"))
   assert.equal(feedJson.favicon, "https://nirjar.me/favicon.ico")
-  assert.deepEqual(feedJson.items[0].tags, ["Education"])
-  assert.deepEqual(feedJson.items[1].tags, ["Design"])
+  assert.deepEqual(feedJson.items[0].tags, ["Games"])
+  assert.deepEqual(feedJson.items[1].tags, ["Education"])
+  assert.deepEqual(feedJson.items[2].tags, ["Design"])
   assert.ok(llms.startsWith("# Nirjar Goswami\n"))
   assert.ok(llms.includes("- Email: nirjargoswami2626@gmail.com"))
   assert.ok(llms.includes("- RSS feed: https://nirjar.me/rss.xml"))
@@ -620,6 +689,6 @@ test("dist stays within size budgets", async () => {
     if (file.pathname.endsWith(".html")) assert.ok(size < 25 * 1024, file.pathname + " " + size)
     if (file.pathname.endsWith(".woff2")) assert.ok(size < 32 * 1024, file.pathname + " " + size)
   }
-  assert.ok(total < 1024 * 1024, "dist total " + total)
+  assert.ok(total < 4 * 1024 * 1024, "dist total " + total)
   assert.ok(!files.some((file) => file.pathname.includes("Stilu")))
 })
