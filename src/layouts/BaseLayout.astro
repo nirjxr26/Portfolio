@@ -11,7 +11,7 @@ import { createStructuredData } from "../lib/structured-data"
 interface Props {
   title: string
   description?: string
-  showFooter?: boolean
+  variant?: "page" | "error"
   breadcrumbs?: BreadcrumbItem[]
   schemaType?: string
   headline?: string
@@ -24,7 +24,7 @@ interface Props {
 const {
   title,
   description = SITE_DESCRIPTION,
-  showFooter = true,
+  variant = "page",
   breadcrumbs = [{ label: "Home" }],
   schemaType = "WebPage",
   headline,
@@ -34,8 +34,9 @@ const {
   robots,
 } = Astro.props
 const year = new Date().getFullYear()
-// Error pages have no footer and canonicalise to the home page.
-const canonicalURL = new URL(showFooter ? Astro.url.pathname : "/", Astro.site)
+// Error pages have no rail or footer and canonicalise to the home page.
+const showChrome = variant === "page"
+const canonicalURL = new URL(showChrome ? Astro.url.pathname : "/", Astro.site)
 const siteURL = new URL("/", Astro.site).href
 const structuredData = createStructuredData(siteURL, {
   title,
@@ -46,7 +47,7 @@ const structuredData = createStructuredData(siteURL, {
   datePublished,
   dateModified,
   codeRepository,
-  breadcrumbs: showFooter ? breadcrumbs : undefined,
+  breadcrumbs: showChrome ? breadcrumbs : undefined,
 })
 const footerLinks = [
   { label: "Resume", href: "/resume" },
@@ -73,18 +74,18 @@ const footerLinks = [
   </head>
   <body>
     <div class="page-shell">
-      {showFooter && <SideRail />}
-      <main class:list={["sheet", !showFooter && "sheet-not-found"]}>
+      {showChrome && <SideRail />}
+      <main class:list={["sheet", !showChrome && "sheet-not-found"]}>
         <div class="sheet-body">
           <slot />
         </div>
-        {showFooter && (
+        {showChrome && (
           <footer class="footer">
             <Breadcrumbs items={breadcrumbs} />
           </footer>
         )}
       </main>
-      {showFooter && (
+      {showChrome && (
         <div class="footer page-footer">
           <div class="footer-bar">
             <span>

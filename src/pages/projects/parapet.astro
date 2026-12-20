@@ -3,11 +3,7 @@ import ProjectPage from "../../layouts/ProjectPage.astro"
 import Section from "../../components/ui/Section.astro"
 ---
 
-<ProjectPage
-  title="Parapet"
-  description="Parapet is a Rust static site auditor that catches broken links, dead anchors, stale sitemap and llms.txt URLs, and CSP hash drift in your build output, without a browser."
-  publishedOn={{ href: "https://crates.io/crates/parapet", label: "crates.io" }}
->
+<ProjectPage project="parapet">
   <p class="lead">
     Parapet is a Rust static site auditor. It reads the built output directory, resolves every
     reference in memory and fails the build if anything does not line up: broken links, dead

@@ -31,6 +31,7 @@ const rss = await readFile(new URL("../dist/rss.xml", import.meta.url), "utf8")
 const feedJson = JSON.parse(await readFile(new URL("../dist/feed.json", import.meta.url), "utf8"))
 const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"))
 const cssFiles = [
+  "tokens.css",
   "foundations.css",
   "layout.css",
   "components/section.css",
@@ -39,6 +40,7 @@ const cssFiles = [
   "components/breadcrumbs.css",
   "components/catalog.css",
   "components/timeline.css",
+  "components/experience.css",
   "pages/home.css",
   "pages/notes.css",
   "pages/not-found.css",
@@ -239,7 +241,7 @@ test("home links to the standalone published note page", async () => {
   assert.ok(home.includes("Pretty Is Not the Same as Clear"))
   assert.ok(home.includes('href="/notes/games-ive-played"'))
   assert.ok(home.includes("Games I&#39;ve Played"))
-  assert.ok(gamesNote.includes('<h2 class="note-title">Games I&#39;ve Played</h2>'))
+  assert.ok(gamesNote.includes('<h1 class="note-title">Games I&#39;ve Played</h1>'))
   assert.doesNotMatch(gamesNote, /<h3>|Open-World Action|Survival Horror|Racing|Total:/)
   assert.doesNotMatch(gamesNote, /<figcaption>/)
   assert.equal((gamesNote.match(/class="game-groups"/g) || []).length, 1)
@@ -301,7 +303,7 @@ test("home links to the standalone published note page", async () => {
   await assert.rejects(access(new URL("../dist/assets/notes/games/", import.meta.url)))
   assert.doesNotMatch(home, /I'd rather build something that answers their questions first/)
   assert.doesNotMatch(note, /<h1 class="page-title">Notes<\/h1>/)
-  assert.ok(note.includes('<h2 class="note-title">Pretty Is Not the Same as Clear</h2>'))
+  assert.ok(note.includes('<h1 class="note-title">Pretty Is Not the Same as Clear</h1>'))
   assert.ok(note.includes('datetime="2026-12-03"'))
   assert.ok(note.includes('href="https://nirjxr26.github.io/Portfolio/"'))
   assert.doesNotMatch(note, /old-homepage|This is what my old one looked like/)
@@ -691,4 +693,36 @@ test("dist stays within size budgets", async () => {
   }
   assert.ok(total < 4 * 1024 * 1024, "dist total " + total)
   assert.ok(!files.some((file) => file.pathname.includes("Stilu")))
+})
+
+test("every built page keeps one h1 and accessible images and links", async () => {
+  const pages = []
+  async function walk(dir) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const child = new URL(entry.name + (entry.isDirectory() ? "/" : ""), dir)
+      if (entry.isDirectory()) await walk(child)
+      else if (entry.name.endsWith(".html"))
+        pages.push([child.pathname, await readFile(child, "utf8")])
+    }
+  }
+  await walk(new URL("../dist/", import.meta.url))
+  assert.equal(pages.length, 13)
+  for (const [path, page] of pages) {
+    const headings = (page.match(/<h1\b/g) || []).length
+    // The standalone resume page is only a full-screen PDF embed.
+    assert.equal(headings, path.endsWith("/resume/index.html") ? 0 : 1, path)
+    for (const img of page.matchAll(/<img\b[^>]*>/g)) {
+      assert.match(img[0], /\salt="[^"]*"/, path)
+    }
+    for (const anchor of page.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) {
+      const text = anchor[1]
+        .replace(/<[^>]+>/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+      assert.ok(
+        text || /\baria-label="[^"]+"/.test(anchor[0]),
+        path + ": " + anchor[0].slice(0, 80),
+      )
+    }
+  }
 })

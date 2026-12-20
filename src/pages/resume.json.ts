@@ -26,14 +26,17 @@ export async function GET() {
       ],
     },
     education: education.map((entry) => {
-      const [startDate, endDate] = (entry.period ?? "").split(/[\u2013-]/)
       return {
         ...(entry.meta ? { institution: entry.meta } : {}),
         ...(entry.metaHref ? { url: entry.metaHref } : {}),
-        summary: entry.detail ? `${entry.degree}, ${entry.detail}` : entry.degree,
+        summary: entry.detail?.length
+          ? `${entry.degree}, ${entry.detail
+              .map((part) => (typeof part === "string" ? part : part.label))
+              .join("")}`
+          : entry.degree,
         ...(entry.cgpa ? { score: entry.cgpa } : {}),
-        ...(startDate ? { startDate } : {}),
-        ...(endDate ? { endDate } : {}),
+        startDate: entry.start,
+        endDate: entry.end,
       }
     }),
     projects: projects.map((project) => ({

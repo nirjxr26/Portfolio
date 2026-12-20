@@ -3,10 +3,7 @@ import ProjectPage from "../../layouts/ProjectPage.astro"
 import Section from "../../components/ui/Section.astro"
 ---
 
-<ProjectPage
-  title="Kost"
-  description="Kost finds over-provisioned Kubernetes workloads and gives you the command to fix them: a single-pod Go agent with a read-only ClusterRole, Prometheus metrics, an embedded dashboard and Slack alerts."
->
+<ProjectPage project="kost">
   <p class="lead">
     Kost finds over-provisioned Kubernetes workloads and gives you the command to fix them. I made
     it to get hands-on with Go and revise DevSecOps. It runs inside the cluster as a single pod,

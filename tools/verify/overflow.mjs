@@ -28,9 +28,17 @@ const MIME = {
 const PAGES = [
   "/",
   "/projects/",
+  "/projects/bastion/",
+  "/projects/trace/",
+  "/projects/hookdrop/",
+  "/projects/kost/",
+  "/projects/parapet/",
   "/notes/pretty-is-not-the-same-as-clear/",
+  "/notes/teaching-how-to-code-is-broken/",
+  "/notes/games-ive-played/",
   "/resume/",
   "/404.html",
+  "/500.html",
 ]
 const WIDTHS = [1280, 850, 390, 360, 320]
 

@@ -3,10 +3,7 @@ import ProjectPage from "../../layouts/ProjectPage.astro"
 import Section from "../../components/ui/Section.astro"
 ---
 
-<ProjectPage
-  title="HookDrop"
-  description="HookDrop captures incoming webhooks and makes them inspectable in real time: named buckets, live SSE streams, trace IDs, and a Kubernetes delivery stack with Cosign, Kyverno, ArgoCD and OpenTelemetry."
->
+<ProjectPage project="hookdrop">
   <p class="lead">
     HookDrop is a mock webhook receiver in Go, built to understand CI/CD pipelines, GitOps and AWS
     ECR, and to get a small slice of DevSecOps. Post an event to a named bucket and it catches the
