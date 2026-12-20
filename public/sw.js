@@ -1,5 +1,5 @@
 // Service Worker for nirjar.me - Offline Reading & Performance
-const CACHE_NAME = "nirjar-portfolio-v4"
+const CACHE_NAME = "nirjar-portfolio-v5"
 
 const PRECACHE_ASSETS = ["/", "/site.webmanifest", "/assets/brand/favicon.svg"]
 
@@ -47,7 +47,6 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return
 
   // Cache-first only for hashed bundles and versioned fonts.
-  // Images under /assets/ stay network-first so updated images are never stale.
   if (url.pathname.startsWith("/_astro/") || url.pathname.startsWith("/fonts/")) {
     event.respondWith(
       (async () => {
@@ -74,14 +73,12 @@ self.addEventListener("fetch", (event) => {
     return
   }
 
-  // Other assets: network-first, falling back to cache.
+  // Other assets: show the cached copy immediately, refresh it in the background.
+  const network = fetch(request)
+    .then((response) => cacheResponse(request, response))
+    .catch(() => undefined)
+  event.waitUntil(network)
   event.respondWith(
-    (async () => {
-      try {
-        return await networkFirst(request)
-      } catch {
-        return caches.match(request)
-      }
-    })(),
+    (async () => (await caches.match(request)) || (await network) || Response.error())(),
   )
 })
