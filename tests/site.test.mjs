@@ -726,3 +726,17 @@ test("every built page keeps one h1 and accessible images and links", async () =
     }
   }
 })
+
+test("built stylesheets ship every component style", async () => {
+  const files = (await readdir(new URL("../dist/_astro/", import.meta.url))).filter((file) =>
+    file.endsWith(".css"),
+  )
+  const built = (
+    await Promise.all(
+      files.map((file) => readFile(new URL("../dist/_astro/" + file, import.meta.url), "utf8")),
+    )
+  ).join("\n")
+  for (const selector of [".experience-body", ".experience-logo", ".game-grid", ".timeline"]) {
+    assert.ok(built.includes(selector), selector)
+  }
+})
