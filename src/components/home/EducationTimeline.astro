@@ -1,5 +1,6 @@
 ---
 import type { EducationEntry } from "../../data/education"
+import TextLink from "../ui/TextLink.astro"
 import "../../styles/components/timeline.css"
 
 interface Props {
@@ -7,9 +8,6 @@ interface Props {
 }
 
 const { items } = Astro.props
-
-const summary = (item: EducationEntry) =>
-  `<strong>${item.degree}</strong>${item.detail ? `, ${item.detail}` : ""}`
 ---
 
 <ol class="timeline">
@@ -17,30 +15,42 @@ const summary = (item: EducationEntry) =>
     <li class="timeline-item">
       <span class="timeline-dot" aria-hidden="true" />
       <div>
-        <p class="timeline-copy" set:html={summary(item)} />
-        {(item.meta || item.period) && (
-          <span class="timeline-meta">
-            {item.meta &&
-              (item.metaHref ? (
-                <a
-                  class="timeline-link"
-                  href={item.metaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {item.meta}
-                </a>
-              ) : (
-                item.meta
-              ))}
-            {item.meta && item.period && (
-              <span class="timeline-meta-sep" aria-hidden="true">
-                |
-              </span>
-            )}
-            {item.period && <span class="timeline-period">{item.period}</span>}
+        <p class="timeline-copy">
+          <strong>{item.degree}</strong>
+          {item.detail?.length ? ", " : null}
+          {item.detail?.map((part) =>
+            typeof part === "string" ? (
+              part
+            ) : (
+              <TextLink href={part.href} external>
+                {part.label}
+              </TextLink>
+            ),
+          )}
+        </p>
+        <span class="timeline-meta">
+          {item.meta &&
+            (item.metaHref ? (
+              <a
+                class="timeline-link"
+                href={item.metaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {item.meta}
+              </a>
+            ) : (
+              item.meta
+            ))}
+          {item.meta && (
+            <span class="timeline-meta-sep" aria-hidden="true">
+              |
+            </span>
+          )}
+          <span class="timeline-period">
+            {item.start}–{item.end}
           </span>
-        )}
+        </span>
         {item.cgpa && <span class="timeline-meta">CGPA: {item.cgpa}</span>}
       </div>
     </li>

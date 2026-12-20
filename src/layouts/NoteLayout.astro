@@ -19,7 +19,7 @@ if (!note) throw new Error(`No note metadata for "${slug}".`)
   dateModified={note.modified}
   breadcrumbs={[{ label: "Home", href: "/" }, { label: note.title }]}
 >
-  <h2 class="note-title">{note.title}</h2>
+  <h1 class="note-title">{note.title}</h1>
   <p class="lead note-date">
     Published on: <time datetime={note.published}>{formatDate(note.published)}</time>
   </p>

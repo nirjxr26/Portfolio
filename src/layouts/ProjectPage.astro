@@ -1,46 +1,49 @@
 ---
 import BaseLayout from "./BaseLayout.astro"
 import Section from "../components/ui/Section.astro"
-import { projects } from "../data/projects"
+import TextLink from "../components/ui/TextLink.astro"
+import { projectAnchor, projects } from "../data/projects"
 import { pageTitle } from "../data/site"
-import { externalLink } from "../lib/html"
-import "../styles/pages/project.css"
 
 interface Props {
-  title: string
-  description: string
-  releases?: boolean
-  publishedOn?: { href: string; label: string }
+  project: string
 }
 
-const { title, description, releases, publishedOn } = Astro.props
-const codeRepository = projects.find((project) => project.title === title)?.href
-const sourceLine =
-  codeRepository &&
-  `The code is on ${externalLink(codeRepository, "GitHub")}` +
-    (releases ? ", and releases are published there" : "") +
-    (publishedOn
-      ? `, and it is published on ${externalLink(publishedOn.href, publishedOn.label)}`
-      : "") +
-    "."
+const { project: slug } = Astro.props
+const entry = projects.find((project) => projectAnchor(project) === slug)
+if (!entry) throw new Error(`No project data for "${slug}".`)
+const page = entry.page
 ---
 
 <BaseLayout
-  title={pageTitle(title)}
-  description={description}
+  title={pageTitle(entry.title)}
+  description={page?.description ?? entry.description}
   schemaType="SoftwareApplication"
-  codeRepository={codeRepository}
+  codeRepository={entry.href}
   breadcrumbs={[
     { label: "Home", href: "/" },
     { label: "Projects", href: "/projects" },
-    { label: title },
+    { label: entry.title },
   ]}
 >
-  <h1 class="page-title">{title}</h1>
+  <h1 class="page-title">{entry.title}</h1>
   <slot />
-  {sourceLine && (
-    <Section title="Where to find it">
-      <p set:html={sourceLine} />
-    </Section>
-  )}
+  <Section title="Where to find it">
+    <p>
+      The code is on{" "}
+      <TextLink href={entry.href} external>
+        GitHub
+      </TextLink>
+      {page?.releases ? ", and releases are published there" : null}
+      {page?.publishedOn ? (
+        <>
+          , and it is published on{" "}
+          <TextLink href={page.publishedOn.href} external>
+            {page.publishedOn.label}
+          </TextLink>
+        </>
+      ) : null}
+      .
+    </p>
+  </Section>
 </BaseLayout>

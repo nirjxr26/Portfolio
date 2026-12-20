@@ -94,9 +94,7 @@
   .page-footer {
     padding: 0 1.25rem 0.5rem;
   }
-}
 
-@media (max-width: 800px) {
   .page-title {
     font-size: 30px;
   }
