@@ -9,6 +9,7 @@ import { noteHref, notes } from "../data/notes"
 import { projectAnchor, projectUrl, projects } from "../data/projects"
 import toolsLogo from "../assets/logos/tools.svg"
 import langsLogo from "../assets/logos/langs.svg"
+import gtx980TiPhoto from "../assets/misc/gtx-980-ti.webp"
 import { SITE_HOME_DESCRIPTION } from "../data/site"
 import "../styles/pages/notes-list.css"
 
@@ -134,13 +135,42 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
     <EducationTimeline entries={education} />
   </Block>
 
+  <Block title="Misc">
+    <LogoText
+      src={gtx980TiPhoto.src}
+      alt="NVIDIA GeForce GTX 980 Ti graphics card"
+      width={gtx980TiPhoto.width}
+      height={gtx980TiPhoto.height}
+    >
+      <p>
+        I've been a gaming fanatic since I was a kid. We had a laptop with a GTX 980 Ti, and I
+        played on it for almost seven years. If you're curious, here's the list of{" "}
+        <span class="link-with-punctuation">
+          <TextLink href="/notes/games-ive-played">Games I've Played</TextLink>.
+        </span>
+      </p>
+      <p>
+        This website is built to do one job: show what I can offer. Nothing more, because lately
+        I've become seriously allergic to{" "}
+        <span class="link-with-punctuation">
+          <TextLink href="https://motherfuckingwebsite.com/" external>
+            obese websites
+          </TextLink>
+          .
+        </span>
+      </p>
+    </LogoText>
+  </Block>
+
   <Block title="Notes">
     <div class="notes-list">
-      {notes.map((note) => (
-        <p>
-          <TextLink href={noteHref(note)}>{note.title}</TextLink>
-        </p>
-      ))}
+      {notes
+        .filter((note) => note.slug !== "games-ive-played")
+        .map((note) => (
+          <p>
+            <TextLink href={noteHref(note)}>{note.title}</TextLink>
+          </p>
+        ))}
     </div>
   </Block>
 </BaseLayout>

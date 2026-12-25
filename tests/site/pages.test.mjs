@@ -148,12 +148,13 @@ test("education entries link to official university websites", () => {
   }
 })
 
-test("unused fonts and university logos are not deployed", async () => {
+test("unused fonts and education logos are not deployed", async () => {
   for (const file of [
     "../../dist/fonts/Teko-Bold.ttf",
     "../../dist/fonts/Teko-SemiBold.ttf",
     "../../dist/fonts/f-m100.woff2",
     "../../dist/assets/education/charusat.png",
+    "../../dist/assets/education/charusat.webp",
     "../../dist/assets/education/gls.webp",
   ]) {
     await assert.rejects(access(new URL(file, import.meta.url)))
@@ -165,68 +166,83 @@ test("home links to the standalone published note page", async () => {
   assert.ok(home.includes('href="/notes/pretty-is-not-the-same-as-clear"'))
   assert.ok(home.includes("Pretty Is Not the Same as Clear"))
   assert.ok(home.includes('href="/notes/games-ive-played"'))
-  assert.ok(home.includes("Games I&#39;ve Played"))
+  assert.ok(home.includes("Games I've Played"))
+  // Games lives in Misc above Notes, not in the Notes list itself.
+  assert.ok(home.indexOf("<h2>Misc</h2>") < home.indexOf("<h2>Notes</h2>"))
+  assert.doesNotMatch(
+    home.slice(home.indexOf('class="notes-list"')),
+    /href="\/notes\/games-ive-played"/,
+  )
   assert.ok(gamesNote.includes('<h1 class="note-title">Games I&#39;ve Played</h1>'))
   assert.doesNotMatch(gamesNote, /<h3>|Open-World Action|Survival Horror|Racing|Total:/)
   assert.doesNotMatch(gamesNote, /<figcaption>/)
   assert.equal((gamesNote.match(/class="games"/g) || []).length, 1)
-  assert.equal((gamesNote.match(/class="game-row"/g) || []).length, 8)
+  assert.equal((gamesNote.match(/class="game-row"/g) || []).length, 15)
   const order = [
-    "Grand Theft Auto V (Enhanced)",
-    "Grand Theft Auto: The Trilogy - The Definitive Edition",
+    "GTA III",
+    "GTA: Vice City",
+    "GTA: San Andreas",
+    "GTA IV",
+    "GTA Online",
     "Red Dead Redemption 2",
-    "Grand Theft Auto Online",
-    "Grand Theft Auto IV",
-    "Grand Theft Auto: San Andreas",
-    "Grand Theft Auto: Vice City",
-    "Grand Theft Auto III",
-    "The Last of Us Part I",
-    "The Last of Us Part II",
-    "Dying Light: The Beast",
-    "Ghost of Tsushima",
-    "Days Gone",
-    "Forza Horizon 6",
-    "Forza Horizon 5",
-    "Need for Speed: Most Wanted",
-    "Far Cry 5",
-    "Far Cry 4",
-    "Far Cry 3",
-    "Just Cause 3",
-    "Just Cause 2",
-    "Shadow of the Tomb Raider",
-    "Rise of the Tomb Raider",
-    "Resident Evil 4 (Remake)",
-    "Resident Evil Village",
-    "Resident Evil 3: Nemesis (Remake)",
-    "Resident Evil 2 (Remake)",
-    "Resident Evil 7: Biohazard",
-    "Resident Evil: Revelations 2",
-    "Resident Evil 6",
-    "Resident Evil: Revelations",
+    "GTA: The Trilogy - The Definitive Edition",
+    "GTA V (Enhanced)",
+    "COD 4: Modern Warfare",
+    "COD: World at War",
+    "COD: Modern Warfare 2",
+    "COD: Black Ops",
+    "COD: Modern Warfare 3",
+    "COD: Black Ops II",
+    "COD: Ghosts",
+    "COD: Advanced Warfare",
+    "COD: Black Ops III",
     "Resident Evil 5",
+    "Resident Evil: Revelations",
+    "Resident Evil 6",
+    "Resident Evil: Revelations 2",
+    "Resident Evil 7: Biohazard",
+    "Resident Evil 2 (Remake)",
+    "Resident Evil 3: Nemesis (Remake)",
+    "Resident Evil Village",
+    "Resident Evil 4 (Remake)",
+    "Rise of the Tomb Raider",
+    "Shadow of the Tomb Raider",
+    "Far Cry 3",
+    "Far Cry 4",
+    "Far Cry 5",
+    "The Last of Us Part II",
+    "The Last of Us Part I",
+    "Need for Speed: Most Wanted",
+    "Forza Horizon 5",
+    "Forza Horizon 6",
+    "Prince of Persia",
+    "Prince of Persia: The Forgotten Sands",
+    "Watch Dogs",
+    "Watch Dogs 2",
+    "Just Cause 2",
+    "Just Cause 3",
+    "Days Gone",
+    "Ghost of Tsushima",
+    "Dying Light: The Beast",
+    "Prototype",
+    "Prototype 2",
+    "Total Overdose",
+    "Project I.G.I.",
+    "Project I.G.I. 2: Covert Strike",
+    "Assassin's Creed: Brotherhood",
+    "Assassin's Creed: Revelations",
+    "Assassin's Creed IV: Black Flag",
+    "Assassin's Creed Unity",
+    "Assassin's Creed Syndicate",
   ]
   let cursor = 0
   for (const title of order) {
-    const index = gamesNote.indexOf(`alt="Cover art for ${title}"`, cursor)
+    const renderedTitle = title.replaceAll("'", "&#39;")
+    const index = gamesNote.indexOf(renderedTitle, cursor)
     assert.ok(index >= cursor, title)
     cursor = index
   }
-  assert.equal((gamesNote.match(/<img /g) || []).length, 32)
-  assert.equal((gamesNote.match(/srcset="[^"]+ 240w, [^"]+ 480w"/g) || []).length, 32)
-  assert.doesNotMatch(gamesNote, /loading="lazy"/)
-  assert.equal((gamesNote.match(/loading="eager"/g) || []).length, 32)
-  assert.equal((gamesNote.match(/decoding="async"/g) || []).length, 32)
-  assert.doesNotMatch(gamesNote, /src="https?:/)
-  assert.ok(gamesNote.includes('alt="Cover art for Red Dead Redemption 2"'))
-  assert.ok(gamesNote.includes('alt="Cover art for The Last of Us Part II"'))
-  assert.ok(gamesNote.includes('alt="Cover art for Forza Horizon 6"'))
-  assert.ok(gamesNote.includes('alt="Cover art for Rise of the Tomb Raider"'))
-  assert.ok(gamesNote.includes('alt="Cover art for Shadow of the Tomb Raider"'))
-  assert.ok(gamesNote.includes('alt="Cover art for Need for Speed: Most Wanted"'))
-  const coverFiles = (await readdir(new URL("../../dist/_astro/", import.meta.url))).filter(
-    (file) => file.endsWith(".webp"),
-  )
-  assert.equal(coverFiles.length, 64)
+  assert.doesNotMatch(gamesNote, /<img\b|srcset=|loading=|decoding=/)
   await assert.rejects(access(new URL("../../dist/assets/notes/games/", import.meta.url)))
   assert.doesNotMatch(home, /I'd rather build something that answers their questions first/)
   assert.doesNotMatch(note, /<h1 class="page-title">Notes<\/h1>/)
