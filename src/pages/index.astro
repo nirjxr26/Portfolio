@@ -1,37 +1,39 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import EducationTimeline from "../components/home/EducationTimeline.astro"
-import ExperienceBlock from "../components/home/ExperienceBlock.astro"
-import Section from "../components/ui/Section.astro"
+import LogoText from "../components/home/LogoText.astro"
+import Block from "../components/ui/Block.astro"
 import TextLink from "../components/ui/TextLink.astro"
 import { education } from "../data/education"
 import { noteHref, notes } from "../data/notes"
-import { projectAnchor, projectPage, projects } from "../data/projects"
+import { projectAnchor, projectUrl, projects } from "../data/projects"
+import toolsLogo from "../assets/logos/tools.svg"
+import langsLogo from "../assets/logos/langs.svg"
 import { SITE_HOME_DESCRIPTION } from "../data/site"
-import "../styles/pages/home.css"
+import "../styles/pages/notes-list.css"
 
 const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
-  const project = projects.find((item) => item.title === name)!
+  const project = projects.find((candidate) => candidate.title === name)!
   return {
     ...project,
     anchor: projectAnchor(project),
-    page: projectPage(project),
-    body: project.description.replace(new RegExp(`^${project.title}\\s+`), ""),
+    url: projectUrl(project),
+    text: project.summary.replace(new RegExp(`^${project.title}\\s+`), ""),
   }
 })
 ---
 
 <BaseLayout title="Nirjar Goswami" description={SITE_HOME_DESCRIPTION} schemaType="ProfilePage">
   <h1 class="page-title">Nirjar Goswami</h1>
-  <p class="lead">
+  <p class="intro">
     Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and cybersecurity. My
     interests are fairly broad: learning how these areas fit together rather than specializing in
     one of them.
   </p>
 
-  <Section title="What I Work With">
-    <ExperienceBlock
-      src="/assets/images/logos/mixed.svg"
+  <Block title="Tools">
+    <LogoText
+      src={toolsLogo.src}
       alt="AWS, MLflow, Grafana, Datadog and Ghidra"
       width={163}
       height={842}
@@ -78,15 +80,15 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
         Because most of this runs on Linux, I'm comfortable with the terminal, shell scripting,
         networking and managing those environments.
       </p>
-    </ExperienceBlock>
-  </Section>
+    </LogoText>
+  </Block>
 
-  <Section title="Selected Projects">
+  <Block title="Selected Projects">
     <p>These are the two projects I put the most effort into and spent most of my time on.</p>
     {featuredProjects.map((project) => (
       <p>
-        <TextLink href={project.page ?? `/projects#${project.anchor}`}>{project.title}</TextLink>{" "}
-        {project.body}
+        <TextLink href={project.url ?? `/projects#${project.anchor}`}>{project.title}</TextLink>{" "}
+        {project.text}
       </p>
     ))}
     <p>
@@ -105,15 +107,10 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
       </TextLink>
       , or browse the <TextLink href="/projects">Projects</TextLink> page.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="Programming Languages">
-    <ExperienceBlock
-      src="/assets/images/logos/rust.svg"
-      alt="Rust, C++, Python and Go logos"
-      width={116}
-      height={390}
-    >
+  <Block title="Languages">
+    <LogoText src={langsLogo.src} alt="Rust, C++, Python and Go logos" width={116} height={390}>
       <p>
         I am learning Rust at the moment and am about halfway through it; recent work such as{" "}
         <TextLink href="/projects/parapet">Parapet</TextLink> is built around it. I taught myself Go
@@ -130,14 +127,14 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
         I also learnt Bash for scripting, YAML for configuration, while C, C++, C#, Java, &amp; PHP
         were part of the bachelor syllabus, so I have hands-on experience with all of them.
       </p>
-    </ExperienceBlock>
-  </Section>
+    </LogoText>
+  </Block>
 
-  <Section title="Education">
-    <EducationTimeline items={education} />
-  </Section>
+  <Block title="Education">
+    <EducationTimeline entries={education} />
+  </Block>
 
-  <Section title="Notes">
+  <Block title="Notes">
     <div class="notes-list">
       {notes.map((note) => (
         <p>
@@ -145,5 +142,5 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
         </p>
       ))}
     </div>
-  </Section>
+  </Block>
 </BaseLayout>

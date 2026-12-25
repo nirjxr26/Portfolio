@@ -16,7 +16,7 @@ const CONTACT_LINES = [
   "- X (Twitter): " + siteData.socials.x,
   "- Instagram: " + siteData.socials.instagram,
   "- Email: " + siteData.socials.email.replace(/^mailto:/, ""),
-  "- Resume: " + SITE_URL + siteData.socials.resume,
+  "- Resume: " + SITE_URL + siteData.resume,
   "- RSS feed: " + SITE_URL + "/rss.xml",
 ]
 
@@ -27,7 +27,7 @@ const textSelectors = [
 ]
 export const asSiteText = (html) =>
   convert(html, {
-    baseElements: { selectors: [".sheet-body"], returnDomByDefault: false },
+    baseElements: { selectors: [".page-body"], returnDomByDefault: false },
     selectors: textSelectors,
     wordwrap: false,
   })
@@ -46,7 +46,7 @@ const markdownHeading = (level) => (elem, walk, builder) => {
 }
 export const asMarkdown = (html) =>
   convert(html, {
-    baseElements: { selectors: [".sheet-body"], returnDomByDefault: false },
+    baseElements: { selectors: [".page-body"], returnDomByDefault: false },
     formatters: {
       markdownLink,
       markdownH1: markdownHeading(1),
@@ -66,14 +66,14 @@ export const asMarkdown = (html) =>
 
 const latestModified = () =>
   notesData
-    .map((note) => note.modified)
+    .map((note) => note.modifiedDate)
     .sort()
     .at(-1) ?? new Date().toISOString().slice(0, 10)
 
 const buildSitemap = (paths) => {
   const modified = latestModified()
   const noteLastModified = Object.fromEntries(
-    notesData.map((note) => ["/notes/" + note.slug + "/", note.modified]),
+    notesData.map((note) => ["/notes/" + note.slug + "/", note.modifiedDate]),
   )
   const pageSitemapMeta = {
     "/": { changefreq: "weekly", priority: "1.0" },
@@ -113,9 +113,9 @@ const buildSitemap = (paths) => {
   )
 }
 
-export function siteTextIntegration() {
+export function siteFilesIntegration() {
   return {
-    name: "site-text",
+    name: "site-files",
     hooks: {
       "astro:build:done": async ({ dir, pages }) => {
         const paths = [...new Set(pages.map(({ pathname }) => `/${pathname.replace(/^\//, "")}`))]
@@ -179,9 +179,9 @@ const listPagePaths = async (dir = new URL("src/pages/", projectRoot), prefix = 
   return paths
 }
 
-export function siteTextDevPlugin() {
+export function siteFilesDevPlugin() {
   return {
-    name: "site-text-dev",
+    name: "site-files-dev",
     apply: "serve",
     configureServer(server) {
       const serve = (contentType, generate) => async (request, response, next) => {

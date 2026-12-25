@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro"
 import { pageTitle } from "../../data/site"
 import TextLink from "../ui/TextLink.astro"
-import "../../styles/pages/not-found.css"
+import "../../styles/pages/error.css"
 
 interface Props {
   code: string
@@ -18,9 +18,9 @@ const { code, message } = Astro.props
   variant="error"
   robots="noindex, nofollow"
 >
-  <div class="not-found">
+  <div class="error">
     <h1 class="page-title">{code}</h1>
-    <p class="lead">{message}</p>
+    <p class="intro">{message}</p>
     <p>
       <TextLink href="/">Go to Home</TextLink> or{" "}
       <TextLink href="/projects">View Projects</TextLink>.

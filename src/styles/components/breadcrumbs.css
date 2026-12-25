@@ -1,23 +1,23 @@
-.breadcrumbs {
+.crumbs {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.5rem 2rem;
-  padding-block: var(--space-para) 0;
+  padding-block: var(--space-sm) 0;
 }
 
-.breadcrumbs-label {
+.crumbs-name {
   color: var(--ink);
   font-weight: 700;
 }
 
-.breadcrumbs-trail {
+.crumbs-path {
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
 }
 
-.breadcrumbs ol {
+.crumbs ol {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
@@ -28,34 +28,34 @@
   text-align: left;
 }
 
-.breadcrumbs li {
+.crumbs li {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.breadcrumb-prefix,
-.breadcrumb-sep {
-  color: var(--muted);
+.crumbs-prefix,
+.crumbs-sep {
+  color: var(--muted-ink);
 }
 
 @media (max-width: 800px) {
-  .breadcrumbs {
+  .crumbs {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.35rem;
   }
 
-  .breadcrumbs-trail {
+  .crumbs-path {
     width: 100%;
     flex-wrap: wrap;
   }
 
-  .breadcrumb-prefix {
+  .crumbs-prefix {
     white-space: nowrap;
   }
 
-  .breadcrumbs ol {
+  .crumbs ol {
     flex: 1;
     min-width: 0;
     gap: 0.35rem 0.5rem;

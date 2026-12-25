@@ -1,9 +1,9 @@
 ---
-import "../styles/tokens.css"
-import "../styles/pages/resume.css"
-import PageHead from "../components/layout/PageHead.astro"
+import DocumentLayout from "../layouts/DocumentLayout.astro"
 import { createStructuredData } from "../lib/structured-data"
 import { pageTitle } from "../data/site"
+import "../styles/tokens.css"
+import "../styles/pages/resume.css"
 
 const title = pageTitle("Resume")
 const description = "Resume of Nirjar Goswami."
@@ -15,23 +15,17 @@ const structuredData = createStructuredData(new URL("/", Astro.site).href, {
 })
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <PageHead
-      title={title}
-      description={description}
-      canonicalURL={pageUrl}
-      structuredData={structuredData}
-    />
-  </head>
-  <body class="resume-page-body">
-    <iframe
-      class="resume-embed resume-standalone"
-      src="/resume.pdf"
-      title="Resume of Nirjar Goswami"
-    >
-      <p>Your browser cannot display the PDF inline. <a href="/resume.pdf">Download the resume</a>.</p>
-    </iframe>
-  </body>
-</html>
+<DocumentLayout
+  title={title}
+  description={description}
+  canonicalURL={pageUrl}
+  structuredData={structuredData}
+  bodyClass="resume-body"
+>
+  <h1 class="visually-hidden">Resume of Nirjar Goswami</h1>
+  <iframe class="resume-frame" src="/resume.pdf" title="Resume of Nirjar Goswami">
+    <p>
+      Your browser cannot display the PDF inline. <a href="/resume.pdf">Download the resume</a>.
+    </p>
+  </iframe>
+</DocumentLayout>

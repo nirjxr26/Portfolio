@@ -1,11 +1,11 @@
-.section {
-  margin-top: var(--space-section);
+.block {
+  margin-top: var(--space-xl);
   margin-bottom: 0;
 }
 
-.section h2 {
-  margin: 0 0 var(--space-block);
-  font-family: var(--font-title);
+.block h2 {
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-body);
   color: var(--accent);
   font-size: clamp(1.2rem, 2.2vw, 1.5rem);
   font-weight: 600;
@@ -14,28 +14,28 @@
   text-transform: none;
 }
 
-.section-main > :last-child {
+.block > :last-child {
   margin-bottom: 0;
 }
 
-.section p {
-  margin: 0 0 var(--space-para);
+.block p {
+  margin: 0 0 var(--space-sm);
   color: var(--ink);
   text-align: justify;
 }
 
-.section ul,
-.section ol:not(.timeline) {
-  margin: 0 0 var(--space-para);
+.block ul,
+.block ol:not(.timeline) {
+  margin: 0 0 var(--space-sm);
   padding-left: 1.2rem;
 }
 
-.section li + li:not(.timeline-item) {
+.block li + li:not(.timeline-item) {
   margin-top: 0.35rem;
 }
 
 @media (max-width: 800px) {
-  .section h2 {
+  .block h2 {
     font-size: 24px;
   }
 }

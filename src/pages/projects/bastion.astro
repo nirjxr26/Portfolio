@@ -1,10 +1,10 @@
 ---
 import ProjectPage from "../../layouts/ProjectPage.astro"
-import Section from "../../components/ui/Section.astro"
+import Block from "../../components/ui/Block.astro"
 ---
 
 <ProjectPage project="bastion">
-  <p class="lead">
+  <p class="intro">
     Bastion is a self-hosted identity and access management platform. It handles authentication,
     policy-driven authorization, MFA, session control and audit logging, and it runs an ML service
     that scores every login attempt in real time. I built it because I wanted to understand how an
@@ -13,7 +13,7 @@ import Section from "../../components/ui/Section.astro"
     the account problem and taught me nothing.
   </p>
 
-  <Section title="How it fits together">
+  <Block title="Architecture">
     <p>
       Bastion is a monorepo with three runtimes. <code>apps/api</code> is an Express service on
       Node.js, <code>apps/dashboard</code> is a React 19 admin UI built with Vite and Tailwind, and{" "}
@@ -22,9 +22,9 @@ import Section from "../../components/ui/Section.astro"
       <code>platform/</code>. It runs on Kubernetes with Kustomize overlays and Helm, provisioned
       with Terraform on AWS, and PostgreSQL 17 with Prisma is the data layer.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="Sign-in and sessions">
+  <Block title="Sign-in and sessions">
     <p>
       Credentials are email and password, plus Google and GitHub OAuth. A successful login gets a
       JWT access token and a refresh token, both in secure cookies, and TOTP MFA is available with
@@ -32,9 +32,9 @@ import Section from "../../components/ui/Section.astro"
       revoking one does not log out the other devices. Sensitive operations (password change,
       account deletion, privileged token actions) require step-up reauthentication first.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="Permissions">
+  <Block title="Permissions">
     <p>
       Permissions are modeled with RBAC across users, roles, groups and policies. The evaluator
       collects every policy that applies to a request, whether attached directly, inherited through
@@ -44,17 +44,17 @@ import Section from "../../components/ui/Section.astro"
       result for one user, so an access review does not mean reading four layers of configuration by
       hand. Around this sit organization-level admin controls, scoped API keys and rate limiting.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="Audit logs">
+  <Block title="Audit logs">
     <p>
       Audit logging is treated as a control, not a log file. Entries are filterable, exportable and
       streamable, and security events raise alerts. If a permission changes or a session is revoked,
       the record of it is part of the feature, not an afterthought.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="Login risk scoring">
+  <Block title="Login risk scoring">
     <p>
       Every login is scored on the audit event's action, category, result and duration. FastAPI runs
       the payload through a scikit-learn pipeline (impute, scale, encode) into an Isolation Forest,
@@ -68,9 +68,9 @@ import Section from "../../components/ui/Section.astro"
       the joblib file in memory, with no pod restart. If scoring is unavailable, authentication
       still proceeds with a neutral score.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="Shipping a change">
+  <Block title="Pipeline">
     <ul>
       <li>
         <strong>CI trigger:</strong> a push or pull request that touches <code>apps/api</code>,
@@ -95,9 +95,9 @@ import Section from "../../components/ui/Section.astro"
         touches the cluster, and a rollback is a revert.
       </li>
     </ul>
-  </Section>
+  </Block>
 
-  <Section title="Security and monitoring">
+  <Block title="Security and monitoring">
     <p>
       Containers run as UID 10001 with all capabilities dropped and privilege escalation disallowed,
       and application code is read-only. Falco watches syscalls and forwards alerts to Datadog,
@@ -106,14 +106,14 @@ import Section from "../../components/ui/Section.astro"
       through Express into FastAPI, and a local Prometheus, Loki and Grafana stack covers auth
       rates, latency, error rates and model health.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="What it doesn't do">
+  <Block title="Limits">
     <p>
       The risk model is small and has not been validated on held-out data, so its score is a signal
       that triggers step-up authentication, not a verdict on a user. When scoring is down, logins
       continue with a neutral score, which means the model is a layer on top of the auth rules and
       not a gate in front of them.
     </p>
-  </Section>
+  </Block>
 </ProjectPage>

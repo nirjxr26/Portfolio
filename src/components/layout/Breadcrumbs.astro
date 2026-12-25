@@ -14,10 +14,10 @@ interface Props {
 const { items } = Astro.props
 ---
 
-<nav class="breadcrumbs" aria-label="Breadcrumb">
-  <span class="breadcrumbs-label">Navigation</span>
-  <div class="breadcrumbs-trail">
-    <span class="breadcrumb-prefix" aria-hidden="true">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <span class="crumbs-name">Navigation</span>
+  <div class="crumbs-path">
+    <span class="crumbs-prefix" aria-hidden="true">
       ~ /
     </span>
     <ol>
@@ -26,7 +26,7 @@ const { items } = Astro.props
         return (
           <li>
             {index > 0 && (
-              <span class="breadcrumb-sep" aria-hidden="true">
+              <span class="crumbs-sep" aria-hidden="true">
                 /
               </span>
             )}

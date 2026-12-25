@@ -4,18 +4,18 @@ import TextLink from "../ui/TextLink.astro"
 import "../../styles/components/timeline.css"
 
 interface Props {
-  items: EducationEntry[]
+  entries: EducationEntry[]
 }
 
-const { items } = Astro.props
+const { entries } = Astro.props
 ---
 
 <ol class="timeline">
-  {items.map((item) => (
+  {entries.map((item) => (
     <li class="timeline-item">
       <span class="timeline-dot" aria-hidden="true" />
-      <div>
-        <p class="timeline-copy">
+      <div class="timeline-text">
+        <p class="degree">
           <strong>{item.degree}</strong>
           {item.detail?.length ? ", " : null}
           {item.detail?.map((part) =>
@@ -28,22 +28,22 @@ const { items } = Astro.props
             ),
           )}
         </p>
-        <span class="timeline-meta">
-          {item.meta &&
-            (item.metaHref ? (
+        <span class="school">
+          {item.school &&
+            (item.schoolUrl ? (
               <a
-                class="timeline-link"
-                href={item.metaHref}
+                class="text-link plain"
+                href={item.schoolUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {item.meta}
+                {item.school}
               </a>
             ) : (
-              item.meta
+              item.school
             ))}
-          {item.meta && (
-            <span class="timeline-meta-sep" aria-hidden="true">
+          {item.school && (
+            <span class="school-sep" aria-hidden="true">
               |
             </span>
           )}
@@ -51,7 +51,7 @@ const { items } = Astro.props
             {item.start}–{item.end}
           </span>
         </span>
-        {item.cgpa && <span class="timeline-meta">CGPA: {item.cgpa}</span>}
+        {item.cgpa && <span class="cgpa">CGPA: {item.cgpa}</span>}
       </div>
     </li>
   ))}

@@ -3,24 +3,24 @@
     "slug": "games-ive-played",
     "title": "Games I've Played",
     "description": "Here's each and every game I played.",
-    "published": "2026-12-19",
-    "modified": "2026-12-19",
+    "publishedDate": "2026-12-19",
+    "modifiedDate": "2026-12-19",
     "category": "Games"
   },
   {
     "slug": "teaching-how-to-code-is-broken",
     "title": "Teaching How to Code Is Broken",
     "description": "Why teaching programming as a tour of language features fails, and a case for teaching around one growing problem instead.",
-    "published": "2026-12-13",
-    "modified": "2026-12-13",
+    "publishedDate": "2026-12-13",
+    "modifiedDate": "2026-12-13",
     "category": "Education"
   },
   {
     "slug": "pretty-is-not-the-same-as-clear",
     "title": "Pretty Is Not the Same as Clear",
     "description": "A note on why clarity matters more than visual appeal in website or portfolio.",
-    "published": "2026-12-03",
-    "modified": "2026-12-06",
+    "publishedDate": "2026-12-03",
+    "modifiedDate": "2026-12-06",
     "category": "Design"
   }
 ]

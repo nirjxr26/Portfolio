@@ -1,29 +1,29 @@
-.entry-list {
+.project-list {
   display: grid;
   gap: 0;
 }
 
-.entry-item {
-  padding-bottom: calc(var(--space-entry) * 0.75);
+.project {
+  padding-bottom: calc(var(--space-lg) * 0.75);
 }
 
-.entry-item > :last-child {
+.project > :last-child {
   margin-bottom: 0;
 }
 
-.entry-links {
+.project-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
 }
 
-.entry-item + .entry-item {
-  padding-top: calc(var(--space-entry) * 0.75);
-  border-top: 1px solid var(--ink-12);
+.project + .project {
+  padding-top: calc(var(--space-lg) * 0.75);
+  border-top: 1px solid var(--line-soft);
 }
 
-.section .entry-title {
+.block .project-name {
   margin: 0 0 0.5rem;
   color: var(--ink);
   font-size: 1.25rem;
@@ -35,13 +35,13 @@
   text-transform: none;
 }
 
-.entry-title-link {
+.project-name a {
   color: inherit;
   text-decoration: none;
 }
 
-.entry-title-link:hover,
-.entry-title-link:focus-visible {
+.project-name a:hover,
+.project-name a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 2px;
 }

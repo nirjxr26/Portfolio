@@ -1,5 +1,5 @@
 import { defineConfig } from "astro/config"
-import { SITE_URL, siteTextDevPlugin, siteTextIntegration } from "./tools/astro/site-text.mjs"
+import { SITE_URL, siteFilesDevPlugin, siteFilesIntegration } from "./tools/astro/site-files.mjs"
 
 export default defineConfig({
   site: SITE_URL,
@@ -7,9 +7,9 @@ export default defineConfig({
   devToolbar: {
     enabled: false,
   },
-  integrations: [siteTextIntegration()],
+  integrations: [siteFilesIntegration()],
   vite: {
-    plugins: [siteTextDevPlugin()],
+    plugins: [siteFilesDevPlugin()],
     server: {
       headers: {
         "Cache-Control": "no-cache",

@@ -4,8 +4,8 @@ export interface Note {
   slug: string
   title: string
   description: string
-  published: string
-  modified: string
+  publishedDate: string
+  modifiedDate: string
   category: string
 }
 
@@ -19,12 +19,12 @@ const validateNotes = (data: Note[]): Note[] => {
     if (!note.title || !note.description) {
       throw new Error(`Note "${note.slug}" needs a title and a description.`)
     }
-    for (const field of ["published", "modified"] as const) {
+    for (const field of ["publishedDate", "modifiedDate"] as const) {
       if (!ISO_DATE.test(note[field]) || Number.isNaN(Date.parse(note[field]))) {
         throw new Error(`Note "${note.slug}" has an invalid ${field} date: ${note[field]}`)
       }
     }
-    if (note.modified < note.published) {
+    if (note.modifiedDate < note.publishedDate) {
       throw new Error(`Note "${note.slug}" was modified before it was published.`)
     }
   }

@@ -1,4 +1,4 @@
-.rail {
+.side {
   position: sticky;
   top: 0;
   z-index: 20;
@@ -11,38 +11,38 @@
   gap: 2rem;
   padding-top: 9rem;
   padding-bottom: 6rem;
-  color: var(--rail-ink);
+  color: var(--page-ink);
 }
 
-.rail-home {
+.home-link {
   display: block;
   width: 1.5rem;
   height: 1.5rem;
-  color: var(--rail-ink);
+  color: var(--page-ink);
 }
 
-.rail-home svg {
+.home-link svg {
   display: block;
   width: 100%;
   height: 100%;
   fill: currentColor;
 }
 
-.rail-socials {
+.socials {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
   margin-top: auto;
 }
 
-.rail-socials a {
+.socials a {
   display: block;
   width: 1.25rem;
   height: 1.25rem;
-  color: var(--rail-ink);
+  color: var(--page-ink);
 }
 
-.rail-socials svg {
+.socials svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -50,7 +50,7 @@
 }
 
 @media (max-width: 800px) {
-  .rail {
+  .side {
     position: relative;
     z-index: 20;
     height: auto;
@@ -61,20 +61,28 @@
     gap: 1rem;
   }
 
-  .rail-home {
+  .home-link {
     width: 1.125rem;
     height: 1.125rem;
   }
 
-  .rail-socials a {
+  .socials a {
     width: 1.125rem;
     height: 1.125rem;
   }
 
-  .rail-socials {
+  .socials {
     flex-direction: row;
     gap: 1rem;
     margin-top: 0;
     margin-left: auto;
   }
+}
+
+.icon-outline svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }

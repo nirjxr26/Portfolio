@@ -1,17 +1,19 @@
 ---
+import "../../styles/components/links.css"
+
 interface Props {
   href: string
   external?: boolean
-  label?: string
+  ariaLabel?: string
 }
 
-const { href, external = false, label } = Astro.props
+const { href, external = false, ariaLabel } = Astro.props
 ---
 
 <a
   href={href}
   class="text-link"
-  aria-label={label}
+  aria-label={ariaLabel}
   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
 >
   <slot />

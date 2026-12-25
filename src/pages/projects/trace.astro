@@ -1,10 +1,10 @@
 ---
 import ProjectPage from "../../layouts/ProjectPage.astro"
-import Section from "../../components/ui/Section.astro"
+import Block from "../../components/ui/Block.astro"
 ---
 
 <ProjectPage project="trace">
-  <p class="lead">
+  <p class="intro">
     Trace is a local-first forensic tool for data imaging and retrieval, and it is also my master's
     project. It opens a case, logs every action and chains each record to the one before it, so the
     record of who handled the evidence does not depend on someone writing it by hand. It runs on
@@ -12,16 +12,16 @@ import Section from "../../components/ui/Section.astro"
     database schema may still change between releases.
   </p>
 
-  <Section title="Why it exists">
+  <Block title="Why it exists">
     <p>
       Evidence is only as useful as the record of who handled it, when, where and why. In our
       research we did not find a tool that keeps that record in one place with a tamper-evident
       audit trail, and that is the gap we want to fill. Trace is air-gap-ready: all state and
       evidence stay on your machine or in a database you choose, with no telemetry.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="What it does">
+  <Block title="What it does">
     <p>
       <strong>Cases.</strong> Each case gets a number like <code>2026-CR-0001</code> that never
       changes, and moves through three states: open, under review and closed. A closed case stays
@@ -53,9 +53,9 @@ import Section from "../../components/ui/Section.astro"
       rotated, and retired keys still verify old entries. This is tamper-evident, not tamper-proof:
       it shows that something changed, not that nothing could.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="How you use it">
+  <Block title="Using it">
     <p>
       There is an interactive shell (<code>trace</code>), a scriptable CLI built with Typer, a
       full-screen console (<code>trace tui</code>) with tabs for cases, devices, imaging and audit,
@@ -65,22 +65,22 @@ import Section from "../../components/ui/Section.astro"
       destructive MCP tools need an admin operator and an echo confirmation, which is a check, not a
       human approval.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="Updates and releases">
+  <Block title="Releases">
     <p>
       Updates are signed and verified before they install, staged with a health check, and rolled
       back if something fails. The database is backed up before any migration. Releases are
       reproducible and published with checksums and an SBOM.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="How it is built">
+  <Block title="Stack">
     <p>
       Python 3.12+ with Typer, Textual, SQLAlchemy and SQLite or PostgreSQL. The interface only
       talks to services, which apply the rules, which talk to the database, so the rules live in
       code and not in the interface. Tests run in CI on Ubuntu and Windows, with PostgreSQL 16
       integration tests.
     </p>
-  </Section>
+  </Block>
 </ProjectPage>

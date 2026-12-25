@@ -1,0 +1,29 @@
+---
+import PageHead from "../components/layout/PageHead.astro"
+
+interface Props {
+  title: string
+  description: string
+  canonicalURL: URL | string
+  structuredData: string
+  robots?: string
+  ogType?: "website" | "article"
+  datePublished?: string
+  dateModified?: string
+  withFeeds?: boolean
+  bodyClass?: string
+}
+
+const { bodyClass, ...headProps } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <PageHead {...headProps} />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

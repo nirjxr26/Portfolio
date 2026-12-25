@@ -1,7 +1,7 @@
 import { education } from "../data/education"
 import { projects } from "../data/projects"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "../data/site"
-import { jsonResponse } from "../lib/http"
+import { jsonResponse } from "../lib/json"
 import { latestModified } from "../lib/notes-feed"
 
 export async function GET() {
@@ -27,8 +27,8 @@ export async function GET() {
     },
     education: education.map((entry) => {
       return {
-        ...(entry.meta ? { institution: entry.meta } : {}),
-        ...(entry.metaHref ? { url: entry.metaHref } : {}),
+        ...(entry.school ? { institution: entry.school } : {}),
+        ...(entry.schoolUrl ? { url: entry.schoolUrl } : {}),
         summary: entry.detail?.length
           ? `${entry.degree}, ${entry.detail
               .map((part) => (typeof part === "string" ? part : part.label))
@@ -41,8 +41,8 @@ export async function GET() {
     }),
     projects: projects.map((project) => ({
       name: project.title,
-      description: project.description,
-      url: project.href,
+      description: project.summary,
+      url: project.repo,
     })),
   })
 }

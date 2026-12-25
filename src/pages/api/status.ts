@@ -1,4 +1,4 @@
-import { jsonResponse } from "../../lib/http"
+import { jsonResponse } from "../../lib/json"
 
 export async function GET() {
   return jsonResponse({

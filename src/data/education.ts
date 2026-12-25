@@ -1,10 +1,10 @@
-export type EducationDetail = string | { label: string; href: string }
+export type DetailPart = string | { label: string; href: string }
 
 export interface EducationEntry {
   degree: string
-  detail?: EducationDetail[]
-  meta?: string
-  metaHref?: string
+  detail?: DetailPart[]
+  school?: string
+  schoolUrl?: string
   start: string
   end: string
   cgpa?: string
@@ -18,8 +18,8 @@ export const education: EducationEntry[] = [
       { label: "GRC", href: "https://aws.amazon.com/what-is/grc/" },
       ", scripting and penetration testing.",
     ],
-    meta: "Gujarat Law Society University",
-    metaHref: "https://www.glsuniversity.ac.in/",
+    school: "Gujarat Law Society University",
+    schoolUrl: "https://www.glsuniversity.ac.in/",
     start: "2026",
     end: "2028",
   },
@@ -28,8 +28,8 @@ export const education: EducationEntry[] = [
     detail: [
       "where I learnt the fundamentals of computer science and achieved an overall CGPA of 9/10.",
     ],
-    meta: "Charotar Science and Technology University",
-    metaHref: "https://www.charusat.ac.in/",
+    school: "Charotar Science and Technology University",
+    schoolUrl: "https://www.charusat.ac.in/",
     start: "2023",
     end: "2026",
   },
