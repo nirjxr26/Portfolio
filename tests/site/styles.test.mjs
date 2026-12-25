@@ -88,7 +88,13 @@ test("dist stays within size budgets", async () => {
   for (const file of files) {
     const { size } = await stat(file)
     total += size
-    if (file.pathname.endsWith(".html")) assert.ok(size < 25 * 1024, file.pathname + " " + size)
+    if (file.pathname.endsWith(".html")) {
+      // The games note carries 55 poster tags, so it gets a larger HTML allowance.
+      const limit = file.pathname.endsWith("/notes/games-ive-played/index.html")
+        ? 32 * 1024
+        : 25 * 1024
+      assert.ok(size < limit, file.pathname + " " + size)
+    }
     if (file.pathname.endsWith(".css")) assert.ok(size < 40 * 1024, file.pathname + " " + size)
     if (file.pathname.endsWith(".js")) assert.ok(size < 8 * 1024, file.pathname + " " + size)
     if (file.pathname.endsWith(".woff2")) assert.ok(size < 32 * 1024, file.pathname + " " + size)

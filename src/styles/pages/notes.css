@@ -27,13 +27,13 @@
 
 .note .games {
   display: grid;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
 }
 
 .note .game-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -43,18 +43,10 @@
   margin-top: 0;
 }
 
-.note .game-row img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  border-radius: 4px;
-  background: var(--hairline);
-}
-
-@media (max-width: 800px) {
-  .note .game-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.note .game-row li {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+  color: var(--ink);
+  line-height: 1.35;
 }

@@ -1,6 +1,5 @@
 ---
 import type { EducationEntry } from "../../data/education"
-import TextLink from "../ui/TextLink.astro"
 import "../../styles/components/timeline.css"
 
 interface Props {
@@ -17,16 +16,6 @@ const { entries } = Astro.props
       <div class="timeline-text">
         <p class="degree">
           <strong>{item.degree}</strong>
-          {item.detail?.length ? ", " : null}
-          {item.detail?.map((part) =>
-            typeof part === "string" ? (
-              part
-            ) : (
-              <TextLink href={part.href} external>
-                {part.label}
-              </TextLink>
-            ),
-          )}
         </p>
         <span class="school">
           {item.school &&
@@ -43,13 +32,17 @@ const { entries } = Astro.props
               item.school
             ))}
           {item.school && (
-            <span class="school-sep" aria-hidden="true">
+            <span class="school-separator" aria-hidden="true">
               |
             </span>
           )}
-          <span class="timeline-period">
-            {item.start}–{item.end}
-          </span>
+          {item.isCurrent ? (
+            <span class="current-status">Currently</span>
+          ) : (
+            <span class="timeline-period">
+              {item.start}–{item.end}
+            </span>
+          )}
         </span>
         {item.cgpa && <span class="cgpa">CGPA: {item.cgpa}</span>}
       </div>

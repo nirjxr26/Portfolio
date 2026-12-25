@@ -27,3 +27,7 @@ a:focus-visible {
   text-decoration-color: currentColor;
   text-underline-offset: 2px;
 }
+
+.link-with-punctuation {
+  white-space: nowrap;
+}

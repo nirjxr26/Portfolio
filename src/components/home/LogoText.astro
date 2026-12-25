@@ -13,7 +13,15 @@ const { src, alt, width, height } = Astro.props
 
 <div class="logo-text">
   <div class="logo-text-logo">
-    <img src={src} alt={alt} width={width} height={height} loading="eager" decoding="async" />
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      fetchpriority="low"
+      loading="eager"
+      decoding="async"
+    />
   </div>
   <div class="logo-text-body">
     <slot />

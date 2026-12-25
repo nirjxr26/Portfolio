@@ -29,11 +29,7 @@ export async function GET() {
       return {
         ...(entry.school ? { institution: entry.school } : {}),
         ...(entry.schoolUrl ? { url: entry.schoolUrl } : {}),
-        summary: entry.detail?.length
-          ? `${entry.degree}, ${entry.detail
-              .map((part) => (typeof part === "string" ? part : part.label))
-              .join("")}`
-          : entry.degree,
+        summary: entry.degree,
         ...(entry.cgpa ? { score: entry.cgpa } : {}),
         startDate: entry.start,
         endDate: entry.end,
