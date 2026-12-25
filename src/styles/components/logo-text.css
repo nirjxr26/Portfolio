@@ -1,18 +1,18 @@
-.experience-body {
+.logo-text {
   --logo-width: min(4.3rem, 27%);
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--logo-width);
   align-items: stretch;
-  gap: var(--space-block);
+  gap: var(--space-md);
 }
 
-.experience-copy {
+.logo-text-body {
   grid-column: 1;
   grid-row: 1;
   min-width: 0;
 }
 
-.experience-logo-wrap {
+.logo-text-logo {
   grid-column: 2;
   grid-row: 1;
   position: relative;
@@ -21,7 +21,7 @@
   overflow: hidden;
 }
 
-.experience-logo {
+.logo-text-logo img {
   position: absolute;
   inset: 0;
   display: block;
@@ -31,20 +31,20 @@
   object-position: center;
 }
 
-.experience-copy > p:last-child {
+.logo-text-body > p:last-child {
   margin-bottom: 0;
 }
 
 @media (max-width: 800px) {
-  .experience-body {
+  .logo-text {
     display: flow-root;
   }
 
-  .experience-logo-wrap {
+  .logo-text-logo {
     display: contents;
   }
 
-  .experience-logo {
+  .logo-text-logo img {
     position: static;
     float: right;
     width: var(--logo-width);

@@ -11,9 +11,9 @@ const { class: className } = Astro.props
 <nav class={className} aria-label="Social links">
   {socialIcons.map((social) => (
     <a
-      class:list={[social.outline && "social-icon-outline"]}
+      class:list={[social.stroke && "icon-outline"]}
       href={social.href}
-      aria-label={social.label}
+      aria-label={social.ariaLabel}
       {...(social.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">

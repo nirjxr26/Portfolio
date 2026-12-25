@@ -1,10 +1,10 @@
 ---
 import ProjectPage from "../../layouts/ProjectPage.astro"
-import Section from "../../components/ui/Section.astro"
+import Block from "../../components/ui/Block.astro"
 ---
 
 <ProjectPage project="hookdrop">
-  <p class="lead">
+  <p class="intro">
     HookDrop is a mock webhook receiver in Go, built to understand CI/CD pipelines, GitOps and AWS
     ECR, and to get a small slice of DevSecOps. Post an event to a named bucket and it catches the
     request, stores it and streams it live, with an SSE latency under 35 ms. The app is small on
@@ -12,7 +12,7 @@ import Section from "../../components/ui/Section.astro"
     GitOps and OpenTelemetry traces into Tempo.
   </p>
 
-  <Section title="What it does">
+  <Block title="What it does">
     <p>
       <code>POST /h/ </code> stores an event with its full headers, body and source IP.{" "}
       <code>GET /h/ </code> lists the latest 50 for that bucket, and <code>GET /h/ /stream</code> is
@@ -22,9 +22,9 @@ import Section from "../../components/ui/Section.astro"
       OpenTelemetry spans per request. <code>/healthz</code> and <code>/readyz</code> cover liveness
       and readiness.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="The pipeline">
+  <Block title="Pipeline">
     <p>
       A push or pull request to main runs CI: build, <code>go test -race</code>,{" "}
       <code>golangci-lint</code>, then Trivy scans the image and the Helm chart. On merge, CI pushes
@@ -33,21 +33,21 @@ import Section from "../../components/ui/Section.astro"
       verifies the signature at the cluster boundary, so an unsigned image is rejected before it
       runs.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="How it is built">
+  <Block title="Stack">
     <p>
       Go with <code>net/http</code> and Zerolog, OpenTelemetry with the OTLP gRPC exporter, and a
       distroless runtime image built from an Alpine builder. The Helm chart has resource limits, an
       HPA, a ServiceMonitor and a PrometheusRule. The service account token is not auto-mounted, and
       the NetworkPolicy allows only the app and ArgoCD namespaces, with OTLP egress.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="What it doesn't do">
+  <Block title="Limits">
     <p>
       Events live in memory, so a pod restart clears them. Committing the new image tag back into
       the Helm values is not automated yet, so tag promotion is still manual.
     </p>
-  </Section>
+  </Block>
 </ProjectPage>

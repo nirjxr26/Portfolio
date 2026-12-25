@@ -11,7 +11,7 @@ export async function GET() {
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <description>${escapeXml(note.description)}</description>${category}
-      <pubDate>${new Date(note.published + "T00:00:00Z").toUTCString()}</pubDate>
+      <pubDate>${new Date(note.publishedDate + "T00:00:00Z").toUTCString()}</pubDate>
     </item>`
   })
   const lastBuild = latestModified()

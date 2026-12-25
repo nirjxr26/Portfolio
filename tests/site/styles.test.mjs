@@ -1,0 +1,112 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { home, projects, css, readFile, readdir, stat } from "./support/site.mjs"
+
+test("every page uses the index main width token", () => {
+  assert.match(css, /--main-width:\s*828px/)
+  assert.match(
+    css,
+    /\.layout\s*{[^}]*grid-template-columns:\s*var\(--side-width\) minmax\(0, var\(--main-width\)\)/,
+  )
+  assert.match(css, /--side-width:\s*5rem/)
+  assert.match(css, /\.page-error\s*{[^}]*height:\s*calc\(100dvh - 4rem\)/)
+  assert.match(css, /body \{[^}]*padding-top: 2rem;/)
+  assert.match(css, /\.layout \{[^}]*padding-bottom: 0\.25rem;/)
+  assert.doesNotMatch(css, /body \{[^}]*padding-block:/)
+  assert.match(css, /\.layout \{[^}]*margin: 0 auto;/)
+  assert.doesNotMatch(css, /\.layout \{[^}]*margin: 2rem auto;/)
+  assert.match(css, /\.page-error \{[^}]*height: calc\(100dvh - 2rem\);/)
+  assert.match(css, /@media \(max-width: 800px\) \{[\s\S]*?main \{[^}]*padding: var\(--main-pad\);/)
+  assert.match(css, /\.project-list \{[^}]*gap: 0;/)
+  assert.match(css, /\.note-title \{[^}]*margin: 0;/)
+  assert.doesNotMatch(css, /\.block\+\.block/)
+  assert.match(css, /html \{[^}]*overflow-x: clip;[^}]*height: 100%;/)
+  assert.match(css, /body \{[^}]*overflow-x: clip;/)
+  assert.doesNotMatch(css, /content:\s*attr\(href\)/)
+  assert.match(css, /body \{[^}]*overflow-y: auto;/)
+  assert.match(css, /\.side \{[^}]*grid-row: 1 \/ -1;/)
+})
+
+test("hover URL previews derive from href without duplicated data attributes", () => {
+  assert.ok(home.includes('href="https://mlflow.org"'))
+  assert.ok(home.includes('href="/projects/bastion"'))
+  assert.ok(home.includes('href="https://github.com/nirjxr26"'))
+  assert.ok(home.includes('href="/resume"'))
+  assert.ok(projects.includes('href="https://github.com/nirjxr26/Bastion"'))
+  assert.doesNotMatch(css, /#0b3d75/)
+  assert.doesNotMatch(home, /data-url=/)
+  assert.doesNotMatch(projects, /data-url=/)
+  assert.doesNotMatch(css, /content:\s*attr\(href\)/)
+  assert.doesNotMatch(css, /data-url/)
+})
+
+test("built css guards against horizontal overflow", () => {
+  assert.match(css, /html \{[^}]*overflow-x: clip;/)
+  assert.match(css, /body \{[^}]*overflow-x: clip;/)
+  assert.match(css, /\.layout \{[^}]*minmax\(0, var\(--main-width\)\)/)
+  assert.match(css, /\.logo-text-logo img \{[^}]*height: 100%;[^}]*object-fit: contain;/)
+  assert.doesNotMatch(css, /100vw/)
+  assert.doesNotMatch(css, /\.linux-logo/)
+  assert.ok(home.includes('height="842"'))
+  assert.doesNotMatch(home, /mixed-photo/)
+  assert.match(css, /\.project > :last-child \{[^}]*margin-bottom: 0;/)
+  assert.match(css, /\.note-date \{[^}]*margin-top: 0\.75rem;/)
+  assert.match(css, /\.note \{[^}]*margin-top: var\(--space-md\);/)
+  assert.match(css, /\.block h2 \{[^}]*font-family: var\(--font-body\);/)
+  assert.doesNotMatch(css, /\.terminal-head/)
+  assert.match(css, /\.project \{[^}]*padding-bottom: calc\(var\(--space-lg\) \* 0\.75\);/)
+  assert.match(
+    css,
+    /\.project \+ \.project \{[^}]*padding-top: calc\(var\(--space-lg\) \* 0\.75\);/,
+  )
+  assert.match(css, /main \{[^}]*border-radius: var\(--main-radius\);/)
+  assert.match(css, /\.layout \{[^}]*min-height: 100svh;/)
+  assert.match(css, /body \{[^}]*min-height: 100svh;/)
+  assert.match(css, /\.layout \{[^}]*min-height: 100vh;[^}]*min-height: 100svh;/)
+  assert.match(css, /\.side \{[^}]*justify-content: space-between;/)
+  assert.match(css, /html \{[^}]*height: auto;/)
+  assert.match(css, /main \{[^}]*padding-top: 1\.5rem;/)
+  assert.match(css, /\.side \{[^}]*padding: 0\.75rem 1\.25rem;/)
+  assert.match(css, /main \{[^}]*flex: 1;/)
+  assert.match(css, /\.layout \{[^}]*padding-bottom: 0;/)
+  assert.match(css, /\.layout \{[^}]*align-items: stretch;/)
+  assert.match(css, /\.foot-bar \{[^}]*flex-direction: column;/)
+  assert.match(css, /\.foot-sep:first-child \{[^}]*display: none;/)
+})
+
+test("dist stays within size budgets", async () => {
+  const files = []
+  async function walk(dir) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const child = new URL(entry.name + (entry.isDirectory() ? "/" : ""), dir)
+      if (entry.isDirectory()) await walk(child)
+      else files.push(child)
+    }
+  }
+  await walk(new URL("../../dist/", import.meta.url))
+  let total = 0
+  for (const file of files) {
+    const { size } = await stat(file)
+    total += size
+    if (file.pathname.endsWith(".html")) assert.ok(size < 25 * 1024, file.pathname + " " + size)
+    if (file.pathname.endsWith(".css")) assert.ok(size < 40 * 1024, file.pathname + " " + size)
+    if (file.pathname.endsWith(".js")) assert.ok(size < 8 * 1024, file.pathname + " " + size)
+    if (file.pathname.endsWith(".woff2")) assert.ok(size < 32 * 1024, file.pathname + " " + size)
+  }
+  assert.ok(total < 4 * 1024 * 1024, "dist total " + total)
+  assert.ok(!files.some((file) => file.pathname.includes("Stilu")))
+})
+
+test("built stylesheets ship every component style", async () => {
+  const files = (await readdir(new URL("../../dist/_astro/", import.meta.url))).filter((file) =>
+    file.endsWith(".css"),
+  )
+  const built = (
+    await Promise.all(
+      files.map((file) => readFile(new URL("../../dist/_astro/" + file, import.meta.url), "utf8")),
+    )
+  ).join("\n")
+  for (const selector of [".logo-text", ".logo-text-logo", ".game-row", ".timeline"]) {
+    assert.ok(built.includes(selector), selector)
+  }
+})

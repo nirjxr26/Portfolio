@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "./BaseLayout.astro"
-import Section from "../components/ui/Section.astro"
+import Block from "../components/ui/Block.astro"
 import TextLink from "../components/ui/TextLink.astro"
 import { projectAnchor, projects } from "../data/projects"
 import { pageTitle } from "../data/site"
@@ -10,40 +10,40 @@ interface Props {
 }
 
 const { project: slug } = Astro.props
-const entry = projects.find((project) => projectAnchor(project) === slug)
-if (!entry) throw new Error(`No project data for "${slug}".`)
-const page = entry.page
+const projectData = projects.find((project) => projectAnchor(project) === slug)
+if (!projectData) throw new Error(`No project data for "${slug}".`)
+const detail = projectData.detail
 ---
 
 <BaseLayout
-  title={pageTitle(entry.title)}
-  description={page?.description ?? entry.description}
+  title={pageTitle(projectData.title)}
+  description={detail?.intro ?? projectData.summary}
   schemaType="SoftwareApplication"
-  codeRepository={entry.href}
+  codeRepository={projectData.repo}
   breadcrumbs={[
     { label: "Home", href: "/" },
     { label: "Projects", href: "/projects" },
-    { label: entry.title },
+    { label: projectData.title },
   ]}
 >
-  <h1 class="page-title">{entry.title}</h1>
+  <h1 class="page-title">{projectData.title}</h1>
   <slot />
-  <Section title="Where to find it">
+  <Block title="Code">
     <p>
       The code is on{" "}
-      <TextLink href={entry.href} external>
+      <TextLink href={projectData.repo} external>
         GitHub
       </TextLink>
-      {page?.releases ? ", and releases are published there" : null}
-      {page?.publishedOn ? (
+      {detail?.hasReleases ? ", and releases are published there" : null}
+      {detail?.publishedOn ? (
         <>
           , and it is published on{" "}
-          <TextLink href={page.publishedOn.href} external>
-            {page.publishedOn.label}
+          <TextLink href={detail.publishedOn.href} external>
+            {detail.publishedOn.label}
           </TextLink>
         </>
       ) : null}
       .
     </p>
-  </Section>
+  </Block>
 </BaseLayout>

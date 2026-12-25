@@ -48,7 +48,7 @@ describe("notes feed helpers", () => {
     const sorted = sortedNotes()
     assert.equal(sorted.length, notes.length)
     for (let i = 1; i < sorted.length; i++) {
-      assert.ok(sorted[i - 1].published >= sorted[i].published)
+      assert.ok(sorted[i - 1].publishedDate >= sorted[i].publishedDate)
     }
   })
 

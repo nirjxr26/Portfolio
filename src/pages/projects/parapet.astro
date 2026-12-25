@@ -1,10 +1,10 @@
 ---
 import ProjectPage from "../../layouts/ProjectPage.astro"
-import Section from "../../components/ui/Section.astro"
+import Block from "../../components/ui/Block.astro"
 ---
 
 <ProjectPage project="parapet">
-  <p class="lead">
+  <p class="intro">
     Parapet is a Rust static site auditor. It reads the built output directory, resolves every
     reference in memory and fails the build if anything does not line up: broken links, dead
     anchors, stale sitemap URLs and CSP hash drift. I wrote it because these breakages are silent
@@ -13,7 +13,7 @@ import Section from "../../components/ui/Section.astro"
     file and reference.
   </p>
 
-  <Section title="What it checks">
+  <Block title="What it checks">
     <p>
       <strong>Links and anchors,</strong> in two passes: every <code>id</code> and <code> </code> is
       indexed first, then every <code>#fragment</code> is resolved against its target page. It
@@ -33,9 +33,9 @@ import Section from "../../components/ui/Section.astro"
       every URL in <code>llms.txt</code> has to resolve to a real generated route, and the canonical
       domain is detected from the sitemap itself.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="Performance">
+  <Block title="Performance">
     <p>
       On a static site with 17 prerendered pages and 272 links and assets, it takes about 110 ms and
       under 12 MB of memory. Playwright or Cypress take 30 to 60 seconds and 400 to 800 MB for the
@@ -43,9 +43,9 @@ import Section from "../../components/ui/Section.astro"
       starting up, which is the point: the browser was doing work this problem never needed. Results
       vary with site size and hardware.
     </p>
-  </Section>
+  </Block>
 
-  <Section title="What it doesn't do">
+  <Block title="Limits">
     <p>
       It only sees static output, so ids or links created by JavaScript at runtime are invisible to
       it. External URLs are not requested. HTML is scanned with pattern matching and not a full
@@ -53,5 +53,5 @@ import Section from "../../components/ui/Section.astro"
       tell whether a button works or a layout breaks on a small screen. It was built for my own
       workflow, so expect to adapt it to your site's setup.
     </p>
-  </Section>
+  </Block>
 </ProjectPage>

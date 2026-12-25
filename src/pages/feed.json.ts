@@ -1,6 +1,6 @@
 import { noteUrl, sortedNotes } from "../lib/notes-feed"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../data/site"
-import { jsonResponse } from "../lib/http"
+import { jsonResponse } from "../lib/json"
 
 export async function GET() {
   const feed = {
@@ -21,8 +21,8 @@ export async function GET() {
         content_text: note.description,
         summary: note.description,
         ...(note.category ? { tags: [note.category] } : {}),
-        date_published: note.published + "T00:00:00Z",
-        date_modified: note.modified + "T00:00:00Z",
+        date_published: note.publishedDate + "T00:00:00Z",
+        date_modified: note.modifiedDate + "T00:00:00Z",
         authors: [{ name: SITE_NAME, url: SITE_URL + "/" }],
       }
     }),

@@ -1,6 +1,6 @@
 .note-title {
   margin: 0;
-  font-family: var(--font-title);
+  font-family: var(--font-body);
   color: var(--ink);
   font-size: clamp(1.4rem, 2.8vw, 2rem);
   font-weight: 600;
@@ -10,27 +10,27 @@
 
 .note-date {
   margin-top: 0.75rem;
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 0.8125rem;
 }
 
-.note-article h3 {
-  margin: var(--space-block) 0 0.5rem;
+.note h3 {
+  margin: var(--space-md) 0 0.5rem;
   font-size: 1.0625rem;
   font-weight: 700;
   color: var(--ink);
 }
 
-.note-article {
-  margin-top: var(--space-block);
+.note {
+  margin-top: var(--space-md);
 }
 
-.note-article .game-groups {
+.note .games {
   display: grid;
-  gap: var(--space-section);
+  gap: var(--space-xl);
 }
 
-.note-article .game-grid {
+.note .game-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
@@ -39,11 +39,11 @@
   list-style: none;
 }
 
-.note-article .game-grid li + li {
+.note .game-row li + li {
   margin-top: 0;
 }
 
-.note-article .game-grid img {
+.note .game-row img {
   display: block;
   width: 100%;
   height: auto;
@@ -54,7 +54,7 @@
 }
 
 @media (max-width: 800px) {
-  .note-article .game-grid {
+  .note .game-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

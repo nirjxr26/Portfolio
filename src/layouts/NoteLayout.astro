@@ -6,7 +6,7 @@ import { formatDate } from "../lib/date"
 import "../styles/pages/notes.css"
 
 const slug = Astro.url.pathname.split("/").filter(Boolean).at(-1) ?? ""
-const note = notes.find((item) => item.slug === slug)
+const note = notes.find((candidate) => candidate.slug === slug)
 if (!note) throw new Error(`No note metadata for "${slug}".`)
 ---
 
@@ -15,15 +15,15 @@ if (!note) throw new Error(`No note metadata for "${slug}".`)
   description={note.description}
   schemaType="BlogPosting"
   headline={note.title}
-  datePublished={note.published}
-  dateModified={note.modified}
+  datePublished={note.publishedDate}
+  dateModified={note.modifiedDate}
   breadcrumbs={[{ label: "Home", href: "/" }, { label: note.title }]}
 >
   <h1 class="note-title">{note.title}</h1>
-  <p class="lead note-date">
-    Published on: <time datetime={note.published}>{formatDate(note.published)}</time>
+  <p class="note-date">
+    Published on: <time datetime={note.publishedDate}>{formatDate(note.publishedDate)}</time>
   </p>
-  <article class="section note-article">
+  <article class="note">
     <slot />
   </article>
 </BaseLayout>

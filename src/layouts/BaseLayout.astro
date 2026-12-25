@@ -1,12 +1,12 @@
 ---
 import "../styles/global.css"
 import Breadcrumbs from "../components/layout/Breadcrumbs.astro"
-import PageHead from "../components/layout/PageHead.astro"
-import SideRail from "../components/layout/SideRail.astro"
+import Sidebar from "../components/layout/Sidebar.astro"
 import type { BreadcrumbItem } from "../components/layout/Breadcrumbs.astro"
 import TextLink from "../components/ui/TextLink.astro"
 import { SITE_DESCRIPTION, SITE_NAME } from "../data/site"
 import { createStructuredData } from "../lib/structured-data"
+import DocumentLayout from "./DocumentLayout.astro"
 
 interface Props {
   title: string
@@ -34,9 +34,9 @@ const {
   robots,
 } = Astro.props
 const year = new Date().getFullYear()
-// Error pages have no rail or footer and canonicalise to the home page.
-const showChrome = variant === "page"
-const canonicalURL = new URL(showChrome ? Astro.url.pathname : "/", Astro.site)
+// Error pages have no sidebar or footer and canonicalise to the home page.
+const showRailAndFooter = variant === "page"
+const canonicalURL = new URL(showRailAndFooter ? Astro.url.pathname : "/", Astro.site)
 const siteURL = new URL("/", Astro.site).href
 const structuredData = createStructuredData(siteURL, {
   title,
@@ -47,7 +47,7 @@ const structuredData = createStructuredData(siteURL, {
   datePublished,
   dateModified,
   codeRepository,
-  breadcrumbs: showChrome ? breadcrumbs : undefined,
+  breadcrumbs: showRailAndFooter ? breadcrumbs : undefined,
 })
 const footerLinks = [
   { label: "Resume", href: "/resume" },
@@ -55,55 +55,51 @@ const footerLinks = [
 ]
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <PageHead
-      title={title}
-      description={description}
-      canonicalURL={canonicalURL}
-      structuredData={structuredData}
-      robots={robots}
-      ogType={schemaType === "BlogPosting" ? "article" : "website"}
-      datePublished={datePublished}
-      dateModified={dateModified}
-      withFeeds
-    />
+<DocumentLayout
+  title={title}
+  description={description}
+  canonicalURL={canonicalURL}
+  structuredData={structuredData}
+  robots={robots}
+  ogType={schemaType === "BlogPosting" ? "article" : "website"}
+  datePublished={datePublished}
+  dateModified={dateModified}
+  withFeeds
+>
+  <Fragment slot="head">
     <link rel="preload" href="/fonts/akt.woff2?v=1" as="font" type="font/woff2" crossorigin />
     <script src="/register-sw.js" defer></script>
-  </head>
-  <body>
-    <div class="page-shell">
-      {showChrome && <SideRail />}
-      <main class:list={["sheet", !showChrome && "sheet-not-found"]}>
-        <div class="sheet-body">
-          <slot />
-        </div>
-        {showChrome && (
-          <footer class="footer">
-            <Breadcrumbs items={breadcrumbs} />
-          </footer>
-        )}
-      </main>
-      {showChrome && (
-        <div class="footer page-footer">
-          <div class="footer-bar">
-            <span>
-              © {year} {SITE_NAME}. All rights reserved.
-            </span>
-            <span>
-              {footerLinks.map((link) => (
-                <>
-                  <span class="footer-sep" aria-hidden="true">
-                    |
-                  </span>
-                  <TextLink href={link.href}>{link.label}</TextLink>
-                </>
-              ))}
-            </span>
-          </div>
-        </div>
+  </Fragment>
+  <div class="layout">
+    {showRailAndFooter && <Sidebar />}
+    <main class:list={[!showRailAndFooter && "page-error"]}>
+      <div class="page-body">
+        <slot />
+      </div>
+      {showRailAndFooter && (
+        <footer class="crumbs-foot">
+          <Breadcrumbs items={breadcrumbs} />
+        </footer>
       )}
-    </div>
-  </body>
-</html>
+    </main>
+    {showRailAndFooter && (
+      <div class="site-foot">
+        <div class="foot-bar">
+          <span>
+            © {year} {SITE_NAME}. All rights reserved.
+          </span>
+          <span>
+            {footerLinks.map((link) => (
+              <>
+                <span class="foot-sep" aria-hidden="true">
+                  |
+                </span>
+                <TextLink href={link.href}>{link.label}</TextLink>
+              </>
+            ))}
+          </span>
+        </div>
+      </div>
+    )}
+  </div>
+</DocumentLayout>

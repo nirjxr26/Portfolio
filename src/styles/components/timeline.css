@@ -21,7 +21,7 @@
   grid-template-columns: 14px minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
-  margin-bottom: var(--space-entry);
+  margin-bottom: var(--space-lg);
 }
 
 .timeline-item:last-child {
@@ -33,22 +33,23 @@
   height: 10px;
   margin: 8px 0 0 1.5px;
   border-radius: 50%;
-  background: var(--dot);
+  background: var(--timeline-dot);
 }
 
-.section .timeline-copy {
+.block .degree {
   margin: 0;
 }
 
-.timeline-meta {
+.school,
+.cgpa {
   display: block;
-  margin-top: var(--space-tight);
-  color: var(--muted);
+  margin-top: var(--space-xs);
+  color: var(--muted-ink);
   font-size: var(--font-size-body);
   letter-spacing: normal;
 }
 
-.timeline-meta-sep {
+.school-sep {
   margin-inline: 0.45rem;
 }
 

@@ -1,7 +1,7 @@
-.sheet-not-found {
+.page-error {
   grid-column: 1 / -1;
   justify-self: center;
-  width: min(100%, var(--sheet-width));
+  width: min(100%, var(--main-width));
   display: grid;
   place-items: center;
   height: calc(100dvh - 4rem);
@@ -9,23 +9,23 @@
   text-align: center;
 }
 
-.not-found {
+.error {
   display: grid;
   justify-items: center;
   gap: 1rem;
   max-width: 34rem;
 }
 
-.not-found > * {
+.error > * {
   margin: 0;
 }
 
-.not-found .lead {
+.error .intro {
   text-align: center;
 }
 
 @media (max-width: 800px) {
-  .sheet-not-found {
+  .page-error {
     height: calc(100dvh - 2rem);
     min-height: 0;
   }

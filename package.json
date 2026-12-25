@@ -12,7 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "verify:site": "node tools/verify/site.mjs",
-    "test": "npm run build && node --test tests/*.test.mjs && tsx --test tests/unit.test.ts",
+    "test": "npm run build && node --test tests/*.test.mjs tests/site/*.test.mjs && tsx --test tests/unit.test.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -21,7 +21,13 @@
     "verify:overflow": "node tools/verify/overflow.mjs"
   },
   "dependencies": {
-    "astro": "7.5.1"
+    "astro": "7.5.3"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
+    "htmlparser2": "^12.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

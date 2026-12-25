@@ -1,0 +1,70 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { home, projects, note, sitemap, notFound, rss, feedJson, css } from "./support/site.mjs"
+
+test("pages advertise RSS and JSON feeds and the feeds list published notes", () => {
+  for (const page of [home, projects, note, notFound]) {
+    assert.ok(
+      page.includes(
+        '<link rel="alternate" type="application/rss+xml" title="Nirjar Goswami" href="/rss.xml">',
+      ),
+    )
+    assert.ok(
+      page.includes(
+        '<link rel="alternate" type="application/feed+json" title="Nirjar Goswami" href="/feed.json">',
+      ),
+    )
+  }
+  assert.match(rss, /<rss version="2.0"/)
+  assert.ok(rss.includes("<link>https://nirjar.me/notes/pretty-is-not-the-same-as-clear/</link>"))
+  assert.ok(rss.includes("<pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>"))
+  assert.ok(rss.includes("<lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>"))
+  assert.ok(
+    rss.includes(
+      '<atom:link href="https://nirjar.me/rss.xml" rel="self" type="application/rss+xml" />',
+    ),
+  )
+  assert.equal(feedJson.version, "https://jsonfeed.org/version/1.1")
+  assert.equal(feedJson.feed_url, "https://nirjar.me/feed.json")
+  assert.equal(feedJson.items.length, 3)
+  assert.equal(feedJson.items[0].url, "https://nirjar.me/notes/games-ive-played/")
+  assert.equal(feedJson.items[0].date_published, "2026-12-19T00:00:00Z")
+  assert.equal(feedJson.items[1].url, "https://nirjar.me/notes/teaching-how-to-code-is-broken/")
+  assert.equal(feedJson.items[1].date_published, "2026-12-13T00:00:00Z")
+  assert.equal(feedJson.items[2].url, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/")
+  assert.equal(feedJson.items[2].date_published, "2026-12-03T00:00:00Z")
+  assert.equal(feedJson.items[2].date_modified, "2026-12-06T00:00:00Z")
+  assert.ok(sitemap.includes("<loc>https://nirjar.me/rss.xml</loc>"))
+  assert.ok(sitemap.includes("<loc>https://nirjar.me/feed.json</loc>"))
+})
+
+test("footer mentions RSS right after Resume", () => {
+  for (const page of [home, projects, note]) {
+    const footer = page.slice(page.indexOf('class="foot-bar"'))
+    assert.ok(footer.length > 0)
+    const resume = footer.indexOf("Resume")
+    const rss = footer.indexOf("RSS")
+    assert.ok(resume >= 0)
+    assert.ok(rss > resume)
+    assert.ok(footer.includes('href="/rss.xml"'))
+  }
+})
+
+test("footer bar ends at RSS with no connect links row", () => {
+  for (const page of [home, projects, note]) {
+    const footer = page.slice(page.indexOf('class="foot-bar"'))
+    assert.ok(footer.length > 0)
+    assert.doesNotMatch(footer, /footer-links/)
+    assert.doesNotMatch(footer, />Email</)
+  }
+  assert.ok(home.includes('class="home-link"'))
+  assert.ok(home.includes('aria-label="Home"'))
+  assert.doesNotMatch(css, /\.footer-links/)
+  assert.match(
+    css,
+    /\.intro,\s*\.block p,\s*\.block ul,\s*\.block ol,\s*\.degree \{[^}]*font-family: var\(--font-body\);[^}]*font-size: var\(--font-size-body\);/,
+  )
+  assert.match(css, /\.home-link \{[^}]*display: block/)
+  assert.match(css, /@media \(max-width: 800px\) \{[\s\S]*?width: 1\.125rem/)
+  assert.match(css, /\.side \{[^}]*padding-top: 9rem/)
+})
