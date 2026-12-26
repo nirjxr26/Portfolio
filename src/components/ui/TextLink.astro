@@ -5,16 +5,18 @@ interface Props {
   href: string
   external?: boolean
   ariaLabel?: string
+  trailing?: string
 }
 
-const { href, external = false, ariaLabel } = Astro.props
+const { href, external = false, ariaLabel, trailing = "" } = Astro.props
 ---
 
 <a
   href={href}
-  class="text-link"
+  class={trailing ? "text-link link-with-punctuation" : "text-link"}
   aria-label={ariaLabel}
   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
 >
   <slot />
+  {trailing && <span class="link-trailing-punctuation">{trailing}</span>}
 </a>

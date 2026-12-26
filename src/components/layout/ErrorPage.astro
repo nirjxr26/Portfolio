@@ -23,7 +23,9 @@ const { code, message } = Astro.props
     <p class="intro">{message}</p>
     <p>
       <TextLink href="/">Go to Home</TextLink> or{" "}
-      <TextLink href="/projects">View Projects</TextLink>.
+      <TextLink href="/projects" trailing=".">
+        View Projects
+      </TextLink>
     </p>
   </div>
 </BaseLayout>

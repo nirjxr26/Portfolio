@@ -31,3 +31,8 @@ a:focus-visible {
 .link-with-punctuation {
   white-space: nowrap;
 }
+
+.link-trailing-punctuation {
+  display: inline-block;
+  text-decoration: none;
+}
