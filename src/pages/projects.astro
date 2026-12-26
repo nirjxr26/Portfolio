@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import TextLink from "../components/ui/TextLink.astro"
-import { projectAnchor, projectUrl, projects } from "../data/projects"
+import { projectAnchor, projects } from "../data/projects"
 import { pageTitle } from "../data/site"
 import "../styles/components/project-list.css"
 ---
@@ -19,29 +19,17 @@ import "../styles/components/project-list.css"
   </p>
   <section aria-label="All projects">
     <div class="project-list">
-      {projects.map((project) => {
-        const url = projectUrl(project)
-        return (
-          <article class="project" id={projectAnchor(project)}>
-            <h2 class="project-name">{url ? <a href={url}>{project.title}</a> : project.title}</h2>
-            <p>{project.summary}</p>
-            <p class="project-links">
-              {url && (
-                <TextLink href={url} ariaLabel={`Read more about ${project.title}`}>
-                  Read More
-                </TextLink>
-              )}
-              <TextLink
-                href={project.repo}
-                ariaLabel={`View source code: ${project.title}`}
-                external
-              >
-                View source code
-              </TextLink>
-            </p>
-          </article>
-        )
-      })}
+      {projects.map((project) => (
+        <article class="project" id={projectAnchor(project)}>
+          <h2 class="project-name">{project.title}</h2>
+          <p>{project.summary}</p>
+          <p class="project-links">
+            <TextLink href={project.repo} ariaLabel={`View source code: ${project.title}`} external>
+              View source code
+            </TextLink>
+          </p>
+        </article>
+      ))}
     </div>
   </section>
 </BaseLayout>

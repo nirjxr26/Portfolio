@@ -1,5 +1,6 @@
 // Service Worker for nirjar.me - Offline Reading & Performance
-const CACHE_NAME = "nirjar-portfolio-v5"
+const CACHE_NAME = "nirjar-portfolio-v7"
+const IS_LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname)
 
 const PRECACHE_ASSETS = ["/", "/site.webmanifest", "/assets/brand/favicon.svg"]
 
@@ -16,6 +17,7 @@ const networkFirst = async (request) => cacheResponse(request, await fetch(reque
 
 self.addEventListener("install", (event) => {
   self.skipWaiting()
+  if (IS_LOCAL) return
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME)
@@ -33,6 +35,11 @@ self.addEventListener("activate", (event) => {
     (async () => {
       await self.clients.claim()
       const keys = await caches.keys()
+      if (IS_LOCAL) {
+        await self.registration.unregister()
+        await Promise.all(keys.map((key) => caches.delete(key)))
+        return
+      }
       await Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
     })(),
   )
@@ -40,7 +47,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const { request } = event
-  if (request.method !== "GET") return
+  if (IS_LOCAL || request.method !== "GET") return
 
   const url = new URL(request.url)
   // Skip external analytics, edge APIs and non-same-origin calls.

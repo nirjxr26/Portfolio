@@ -134,7 +134,7 @@ test("machine services match old-site artefacts", async () => {
   assert.match(css, /url\("\/fonts\/akt\.woff2\?v=1"\)/)
   assert.doesNotMatch(css, /Stilu/)
   const serviceWorker = await readFile(new URL("../../dist/sw.js", import.meta.url), "utf8")
-  assert.ok(serviceWorker.includes("nirjar-portfolio-v5"))
+  assert.ok(serviceWorker.includes("nirjar-portfolio-v7"))
   assert.ok(serviceWorker.includes('startsWith("/_astro/")'))
   assert.ok(serviceWorker.includes('startsWith("/fonts/")'))
   assert.ok(!serviceWorker.includes('"/_assets/"'))
@@ -151,16 +151,24 @@ test("machine services match old-site artefacts", async () => {
     "site.webmanifest",
     "sw.js",
     "register-sw.js",
-    "og-image.webp",
     "assets/brand/favicon.svg",
     "assets/brand/apple-touch-icon.svg",
+    "assets/brand/favicons/favicon-192x192.svg",
+    "assets/brand/favicons/favicon-512x512.svg",
     "fonts/akt.woff2",
     "favicon.ico",
   ]) {
     await access(new URL("../../dist/" + file, import.meta.url))
   }
+  const faviconSvg = await readFile(
+    new URL("../../dist/assets/brand/favicon.svg", import.meta.url),
+    "utf8",
+  )
+  assert.ok(faviconSvg.includes('fill="#000"'))
+  assert.ok(!faviconSvg.includes("#2878ff"))
+  await assert.rejects(access(new URL("../../dist/og-image.webp", import.meta.url)))
   assert.ok(
-    home.includes('<link rel="icon" href="/favicon.ico?v=3" sizes="any" type="image/x-icon">'),
+    home.includes('<link rel="icon" href="/favicon.ico?v=5" sizes="any" type="image/x-icon">'),
   )
   assert.ok(
     home.includes(
@@ -169,8 +177,8 @@ test("machine services match old-site artefacts", async () => {
   )
   assert.doesNotMatch(home, /favicon-32x32|favicon-16x16/)
   assert.ok(home.includes('<link rel="manifest" href="/site.webmanifest">'))
-  assert.ok(home.includes('<meta property="og:image" content="https://nirjar.me/og-image.webp">'))
-  assert.ok(home.includes('<meta name="twitter:card" content="summary_large_image">'))
+  assert.doesNotMatch(home, /og:image|twitter:image|og-image/i)
+  assert.ok(home.includes('<meta name="twitter:card" content="summary">'))
   assert.ok(home.includes('<meta name="twitter:site" content="@nirjxr">'))
   assert.ok(home.includes('src="/register-sw.js"'))
   assert.ok(home.includes("script-src 'self'"))

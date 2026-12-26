@@ -6,10 +6,9 @@ import Block from "../components/ui/Block.astro"
 import TextLink from "../components/ui/TextLink.astro"
 import { education } from "../data/education"
 import { noteHref, notes } from "../data/notes"
-import { projectAnchor, projectUrl, projects } from "../data/projects"
+import { projectAnchor, projects } from "../data/projects"
 import toolsLogo from "../assets/logos/tools.svg"
 import langsLogo from "../assets/logos/langs.svg"
-import gtx980TiPhoto from "../assets/misc/gtx-980-ti.webp"
 import { SITE_HOME_DESCRIPTION } from "../data/site"
 import "../styles/pages/notes-list.css"
 
@@ -18,7 +17,6 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
   return {
     ...project,
     anchor: projectAnchor(project),
-    url: projectUrl(project),
     text: project.summary.replace(new RegExp(`^${project.title}\\s+`), ""),
   }
 })
@@ -38,6 +36,7 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
       alt="AWS, MLflow, Grafana, Datadog and Ghidra"
       width={163}
       height={842}
+      loading="eager"
     >
       <p>
         I've worked with DevOps tools such as Docker, Kubernetes, Argo CD, Jenkins, GitHub Actions,
@@ -87,25 +86,24 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
     <p>These are the two projects I put the most effort into and spent most of my time on.</p>
     {featuredProjects.map((project) => (
       <p>
-        <TextLink href={project.url ?? `/projects#${project.anchor}`}>{project.title}</TextLink>{" "}
-        {project.text}
+        <TextLink href={`/projects#${project.anchor}`}>{project.title}</TextLink> {project.text}
       </p>
     ))}
     <p>
-      Besides these, <TextLink href="/projects/hookdrop">HookDrop</TextLink> is a Go webhook
-      receiver with a GitOps pipeline around it, <TextLink href="/projects/kost">Kost</TextLink>{" "}
+      Besides these, <TextLink href="/projects#hookdrop">HookDrop</TextLink> is a Go webhook
+      receiver with a GitOps pipeline around it, <TextLink href="/projects#kost">Kost</TextLink>{" "}
       finds over-provisioned Kubernetes workloads and tells you how to fix them,{" "}
       <TextLink href="/projects#deploylens">DeployLens</TextLink> puts GitHub Actions and AWS
-      CodeDeploy on a single timeline, and <TextLink href="/projects/parapet">Parapet</TextLink> is
+      CodeDeploy on a single timeline, and <TextLink href="/projects#parapet">Parapet</TextLink> is
       a Rust tool that checks a built static site for broken anchors, dead sitemap URLs and CSP hash
       mismatches.
     </p>
     <p>
-      I've worked on several more projects. You can find more of my work on{" "}
-      <TextLink href="https://github.com/nirjxr26" external trailing=",">
+      Read about several other <TextLink href="/projects">projects</TextLink> I’ve made, or see them
+      on{" "}
+      <TextLink href="https://github.com/nirjxr26" external trailing=".">
         GitHub
       </TextLink>
-      or browse the <TextLink href="/projects">Projects</TextLink> page.
     </p>
   </Block>
 
@@ -113,16 +111,16 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
     <LogoText src={langsLogo.src} alt="Rust, C++, Python and Go logos" width={116} height={390}>
       <p>
         I am learning Rust at the moment and am about halfway through it; recent work such as{" "}
-        <TextLink href="/projects/parapet">Parapet</TextLink> is built around it. I taught myself Go
-        and used it for my other projects such as <TextLink href="/projects/kost">Kost</TextLink>{" "}
+        <TextLink href="/projects#parapet">Parapet</TextLink> is built around it. I taught myself Go
+        and used it for my other projects such as <TextLink href="/projects#kost">Kost</TextLink>{" "}
         and{" "}
-        <TextLink href="/projects/hookdrop" trailing=".">
+        <TextLink href="/projects#hookdrop" trailing=".">
           HookDrop
         </TextLink>
       </p>
       <p>
         At university I learnt Python for automation &amp; scripting, and I used it in{" "}
-        <TextLink href="/projects/bastion" trailing=",">
+        <TextLink href="/projects#bastion" trailing=",">
           Bastion
         </TextLink>{" "}
         where a FastAPI service scores every login with an Isolation Forest model, and MLflow tracks
@@ -140,27 +138,26 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
   </Block>
 
   <Block title="Misc">
-    <LogoText
-      src={gtx980TiPhoto.src}
-      alt="NVIDIA GeForce GTX 980 Ti graphics card"
-      width={gtx980TiPhoto.width}
-      height={gtx980TiPhoto.height}
-    >
-      <p>
-        I've been a gaming fanatic since I was a kid. We had a laptop with a GTX 980 Ti, and I
-        played on it for almost seven years. If you're curious, here's the list of{" "}
-        <TextLink href="/notes/games-ive-played" trailing=".">
-          Games I've Played
-        </TextLink>
-      </p>
-      <p>
-        This website is built to do one job: show what I can offer. Nothing more, because lately
-        I've become seriously allergic to{" "}
-        <TextLink href="https://motherfuckingwebsite.com/" external trailing=".">
-          obese websites
-        </TextLink>
-      </p>
-    </LogoText>
+    <p>
+      I've been a gaming fanatic since I was a kid. We had a laptop with a GTX 960M, and I played on
+      it for almost seven years. If you're curious, here's the list of{" "}
+      <TextLink href="/notes/games-ive-played" trailing=".">
+        games I've played
+      </TextLink>
+    </p>
+    <p>
+      It wasn't all screen time, though. I dabbled in painting, and painted enough that my
+      handwriting became a paragon of neatness and when I was younger I also took cricket coaching,
+      danced, swam and loved LEGO.
+    </p>
+    <p>
+      These days I like doing things that do their job without the extra weight, and this website is
+      one of them. Its job is to show what I can offer, and nothing more, because lately I've become
+      seriously allergic to{" "}
+      <TextLink href="https://motherfuckingwebsite.com/" external trailing=".">
+        obese websites
+      </TextLink>
+    </p>
   </Block>
 
   <Block title="Notes">

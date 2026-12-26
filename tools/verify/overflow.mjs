@@ -28,11 +28,6 @@ const MIME = {
 const PAGES = [
   "/",
   "/projects/",
-  "/projects/bastion/",
-  "/projects/trace/",
-  "/projects/hookdrop/",
-  "/projects/kost/",
-  "/projects/parapet/",
   "/notes/pretty-is-not-the-same-as-clear/",
   "/notes/teaching-how-to-code-is-broken/",
   "/notes/games-ive-played/",

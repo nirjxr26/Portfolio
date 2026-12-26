@@ -2,11 +2,6 @@ export interface Project {
   title: string
   summary: string
   repo: string
-  detail?: {
-    intro: string
-    hasReleases?: boolean
-    publishedOn?: { href: string; label: string }
-  }
 }
 
 export const projects: Project[] = [
@@ -15,52 +10,30 @@ export const projects: Project[] = [
     summary:
       "Bastion was specifically made because I wanted to understand how an IAM system works. It is a self-hosted identity & access platform with auth, policy enforcement, MFA, session control and audit logging, backed by an MLOps pipeline for real-time threat detection and automated model retraining, alongside a complete DevSecOps pipeline.",
     repo: "https://github.com/nirjxr26/Bastion",
-    detail: {
-      intro:
-        "Bastion is a self-hosted identity and access management platform: authentication, policy-driven authorization, MFA, session control, audit logging and an ML threat score, with a GitOps pipeline around it.",
-    },
   },
   {
     title: "Trace",
     summary:
       "Trace is a local-first TUI forensic tool for data imaging and retrieval, currently in development, and also my master's project. Evidence is only as useful as the record of who handled it, when, where and why. In our research we did not find a tool that keeps that record in one place with a tamper-evident audit trail, and that is the gap we want to fill.",
     repo: "https://github.com/nirjxr26/Trace",
-    detail: {
-      intro:
-        "Trace is a local-first forensic case management and device inspection tool with a tamper-evident chain of custody: signed hash-chained audit ledger, write-protected imaging, CLI, TUI and MCP server.",
-      hasReleases: true,
-    },
   },
   {
     title: "HookDrop",
     summary:
       "A mock webhook receiver in Go, built to understand CI/CD pipelines, GitOps and AWS, and kept small on purpose. POST to a bucket URL and it catches, stores and streams the request live, under 35 ms. The real work is the pipeline around it: ECR, Trivy, Cosign, ArgoCD and OpenTelemetry.",
     repo: "https://github.com/nirjxr26/HookDrop",
-    detail: {
-      intro:
-        "HookDrop captures incoming webhooks and makes them inspectable in real time: named buckets, live SSE streams, trace IDs, and a Kubernetes delivery stack with Cosign, Kyverno, ArgoCD and OpenTelemetry.",
-    },
   },
   {
     title: "Kost",
     summary:
       "Finds over-provisioned Kubernetes workloads and gives you the command to fix them. It runs as a single pod, with no database and a small built-in dashboard. Waste is detected against a $5/month threshold, with right-sizing and Slack alerts. The image is about 25 MB, written in Go.",
     repo: "https://github.com/nirjxr26/Kost",
-    detail: {
-      intro:
-        "Kost finds over-provisioned Kubernetes workloads and gives you the command to fix them: a single-pod Go agent with a read-only ClusterRole, Prometheus metrics, an embedded dashboard and Slack alerts.",
-    },
   },
   {
     title: "Parapet",
     summary:
       "Parapet is a Rust tool that checks your built static site for broken anchors, dead sitemap URLs and CSP hash mismatches, without needing a browser.",
     repo: "https://github.com/nirjxr26/parapet",
-    detail: {
-      intro:
-        "Parapet is a Rust static site auditor that catches broken links, dead anchors, stale sitemap and llms.txt URLs, and CSP hash drift in your build output, without a browser.",
-      publishedOn: { href: "https://crates.io/crates/parapet", label: "crates.io" },
-    },
   },
   {
     title: "Canopy",
@@ -96,6 +69,3 @@ export const projects: Project[] = [
 
 export const projectAnchor = (project: Project): string =>
   project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")
-
-export const projectUrl = (project: Project): string | undefined =>
-  project.detail ? `/projects/${projectAnchor(project)}` : undefined

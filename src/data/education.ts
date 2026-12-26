@@ -19,7 +19,7 @@ export const education: EducationEntry[] = [
   },
   {
     degree: "Bachelor of Computer Applications",
-    school: "Charotar Science and Technology University",
+    school: "Charotar University of Science and Technology",
     schoolUrl: "https://www.charusat.ac.in/",
     start: "2023",
     end: "2026",
