@@ -26,7 +26,6 @@ const {
   withFeeds = false,
 } = Astro.props
 
-const ogImageURL = new URL("/og-image.webp", Astro.site)
 const twitterHandle = "@" + new URL(SOCIAL_LINKS.x).pathname.replace(/^\//, "")
 const cspHash = structuredDataHash(structuredData)
 ---
@@ -44,7 +43,7 @@ const cspHash = structuredDataHash(structuredData)
 <meta name="author" content={SITE_NAME} />
 <meta name="robots" content={robots} />
 <link rel="canonical" href={canonicalURL} />
-<link rel="icon" href="/favicon.ico?v=3" sizes="any" type="image/x-icon" />
+<link rel="icon" href="/favicon.ico?v=5" sizes="any" type="image/x-icon" />
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
 {withFeeds && (
@@ -61,16 +60,9 @@ const cspHash = structuredDataHash(structuredData)
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
-<meta property="og:image" content={ogImageURL} />
-<meta property="og:image:type" content="image/webp" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={title} />
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={ogImageURL} />
-<meta name="twitter:image:alt" content={title} />
 <meta name="twitter:site" content={twitterHandle} />
 <meta name="twitter:creator" content={twitterHandle} />
 <meta name="color-scheme" content="light" />

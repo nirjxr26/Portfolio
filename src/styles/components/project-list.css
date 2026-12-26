@@ -7,6 +7,10 @@
   padding-bottom: calc(var(--space-lg) * 0.75);
 }
 
+.project:first-child {
+  padding-top: calc(var(--space-lg) * 0.75);
+}
+
 .project > :last-child {
   margin-bottom: 0;
 }
@@ -23,7 +27,7 @@
   border-top: 1px solid var(--line-soft);
 }
 
-.block .project-name {
+.project .project-name {
   margin: 0 0 0.5rem;
   color: var(--ink);
   font-size: 1.25rem;
@@ -33,15 +37,4 @@
   overflow-wrap: normal;
   hyphens: manual;
   text-transform: none;
-}
-
-.project-name a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.project-name a:hover,
-.project-name a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }

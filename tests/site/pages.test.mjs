@@ -54,10 +54,11 @@ test("production pages keep their main landmark and restrictive policy", () => {
 })
 
 test("featured project links resolve to distinct project entries", () => {
-  for (const name of ["bastion", "trace"]) {
-    assert.ok(home.includes(`/projects/${name}`))
-    assert.ok(projects.includes(`id="${name}"`))
+  for (const name of ["Bastion", "Trace"]) {
+    assert.ok(home.includes(`/projects#${name.toLowerCase()}`))
+    assert.ok(projects.includes(`id="${name.toLowerCase()}"`))
   }
+  assert.equal((home.match(/href="\/projects\//g) || []).length, 0)
 })
 
 test("project source links have distinct accessible labels", () => {
@@ -87,6 +88,7 @@ test("SEO metadata and crawler files identify both pages", () => {
     assert.match(page, /<meta name="description" content="[^"]+"/)
     assert.match(page, /<meta property="og:title" content="[^"]+"/)
     assert.ok(page.includes(`<meta property="og:url" content="${url}">`))
+    assert.doesNotMatch(page, /og:image|twitter:image/)
     assert.ok(sitemap.includes(`<loc>${url}</loc>`))
   }
   assert.match(robots, /Sitemap: https:\/\/nirjar\.me\/sitemap\.xml/)
@@ -166,7 +168,7 @@ test("home links to the standalone published note page", async () => {
   assert.ok(home.includes('href="/notes/pretty-is-not-the-same-as-clear"'))
   assert.ok(home.includes("Pretty Is Not the Same as Clear"))
   assert.ok(home.includes('href="/notes/games-ive-played"'))
-  assert.ok(home.includes("Games I've Played"))
+  assert.ok(home.includes("games I've played"))
   // Games lives in Misc above Notes, not in the Notes list itself.
   assert.ok(home.indexOf("<h2>Misc</h2>") < home.indexOf("<h2>Notes</h2>"))
   assert.doesNotMatch(
@@ -348,7 +350,7 @@ test("every built page keeps one h1 and accessible images and links", async () =
     }
   }
   await walk(new URL("../../dist/", import.meta.url))
-  assert.equal(pages.length, 13)
+  assert.equal(pages.length, 8)
   for (const [path, page] of pages) {
     const headings = (page.match(/<h1\b/g) || []).length
     assert.equal(headings, 1, path)

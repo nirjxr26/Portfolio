@@ -6,12 +6,14 @@ interface Props {
   alt: string
   width: number
   height: number
+  class?: string
+  loading?: "eager" | "lazy"
 }
 
-const { src, alt, width, height } = Astro.props
+const { src, alt, width, height, class: className, loading = "lazy" } = Astro.props
 ---
 
-<div class="logo-text">
+<div class={className ? `logo-text ${className}` : "logo-text"}>
   <div class="logo-text-logo">
     <img
       src={src}
@@ -19,7 +21,7 @@ const { src, alt, width, height } = Astro.props
       width={width}
       height={height}
       fetchpriority="low"
-      loading="eager"
+      loading={loading}
       decoding="async"
     />
   </div>

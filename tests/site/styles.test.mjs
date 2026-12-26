@@ -29,7 +29,7 @@ test("every page uses the index main width token", () => {
 
 test("hover URL previews derive from href without duplicated data attributes", () => {
   assert.ok(home.includes('href="https://mlflow.org"'))
-  assert.ok(home.includes('href="/projects/bastion"'))
+  assert.ok(home.includes('href="/projects#bastion"'))
   assert.ok(home.includes('href="https://github.com/nirjxr26"'))
   assert.ok(home.includes('href="/resume"'))
   assert.ok(projects.includes('href="https://github.com/nirjxr26/Bastion"'))
@@ -55,6 +55,7 @@ test("built css guards against horizontal overflow", () => {
   assert.match(css, /\.block h2 \{[^}]*font-family: var\(--font-body\);/)
   assert.doesNotMatch(css, /\.terminal-head/)
   assert.match(css, /\.project \{[^}]*padding-bottom: calc\(var\(--space-lg\) \* 0\.75\);/)
+  assert.match(css, /\.project:first-child \{[^}]*padding-top: calc\(var\(--space-lg\) \* 0\.75\);/)
   assert.match(
     css,
     /\.project \+ \.project \{[^}]*padding-top: calc\(var\(--space-lg\) \* 0\.75\);/,
@@ -100,6 +101,8 @@ test("dist stays within size budgets", async () => {
     if (file.pathname.endsWith(".woff2")) assert.ok(size < 32 * 1024, file.pathname + " " + size)
   }
   assert.ok(total < 4 * 1024 * 1024, "dist total " + total)
+  const favicon = await stat(new URL("../../dist/favicon.ico", import.meta.url))
+  assert.ok(favicon.size < 8 * 1024, "favicon.ico " + favicon.size)
   assert.ok(!files.some((file) => file.pathname.includes("Stilu")))
 })
 
