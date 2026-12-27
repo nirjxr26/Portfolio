@@ -4,12 +4,15 @@ export async function GET() {
   return jsonResponse({
     status: "ok",
     service: "nirjar.me",
+    kind: "build-info",
+    snapshot: true,
     environment: import.meta.env.PROD ? "production" : "development",
-    timestamp: new Date().toISOString(),
+    generated_at: new Date().toISOString(),
+    note: "Build-time snapshot. Checks describe build configuration, not live probes.",
     checks: {
-      edge_routing: "ok",
-      security_headers: "enforced",
-      static_assets: "ok",
+      build: "ok",
+      security_headers: "configured",
+      static_assets: "generated",
     },
   })
 }

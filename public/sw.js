@@ -1,8 +1,8 @@
 // Service Worker for nirjar.me - Offline Reading & Performance
-const CACHE_NAME = "nirjar-portfolio-v7"
+const CACHE_NAME = "nirjar-portfolio-v8"
 const IS_LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname)
 
-const PRECACHE_ASSETS = ["/", "/site.webmanifest", "/assets/brand/favicon.svg"]
+const PRECACHE_ASSETS = ["/", "/site.webmanifest", "/assets/brand/favicon.svg?v=6"]
 
 const cacheResponse = async (request, response) => {
   const noStore = (response?.headers.get("cache-control") || "").includes("no-store")

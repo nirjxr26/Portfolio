@@ -46,7 +46,7 @@ test("production pages keep their main landmark and restrictive policy", () => {
     )
     assert.ok(
       schema["@graph"].some(
-        (item) => item["@type"] === "WebSite" && item.url === "https://nirjar.me/",
+        (item) => item["@type"] === "WebSite" && item.url === "https://www.nirjar.me/",
       ),
     )
     assert.ok(schema["@graph"].some((item) => item["@type"] === schemaType))
@@ -55,10 +55,14 @@ test("production pages keep their main landmark and restrictive policy", () => {
 
 test("featured project links resolve to distinct project entries", () => {
   for (const name of ["Bastion", "Trace"]) {
-    assert.ok(home.includes(`/projects#${name.toLowerCase()}`))
+    assert.ok(home.includes(`/projects/#${name.toLowerCase()}`))
     assert.ok(projects.includes(`id="${name.toLowerCase()}"`))
   }
-  assert.equal((home.match(/href="\/projects\//g) || []).length, 0)
+  const anchorLinks = [...home.matchAll(/href="\/projects\/#([^"]+)"/g)].map((match) => match[1])
+  assert.ok(anchorLinks.length >= 2)
+  for (const anchor of new Set(anchorLinks)) {
+    assert.ok(projects.includes(`id="${anchor}"`), anchor)
+  }
 })
 
 test("project source links have distinct accessible labels", () => {
@@ -80,9 +84,9 @@ test("project source links have distinct accessible labels", () => {
 
 test("SEO metadata and crawler files identify both pages", () => {
   for (const [page, url] of [
-    [home, "https://nirjar.me/"],
-    [projects, "https://nirjar.me/projects/"],
-    [note, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/"],
+    [home, "https://www.nirjar.me/"],
+    [projects, "https://www.nirjar.me/projects/"],
+    [note, "https://www.nirjar.me/notes/pretty-is-not-the-same-as-clear/"],
   ]) {
     assert.ok(page.includes(`<link rel="canonical" href="${url}">`))
     assert.match(page, /<meta name="description" content="[^"]+"/)
@@ -91,10 +95,10 @@ test("SEO metadata and crawler files identify both pages", () => {
     assert.doesNotMatch(page, /og:image|twitter:image/)
     assert.ok(sitemap.includes(`<loc>${url}</loc>`))
   }
-  assert.match(robots, /Sitemap: https:\/\/nirjar\.me\/sitemap\.xml/)
+  assert.match(robots, /Sitemap: https:\/\/www\.nirjar\.me\/sitemap\.xml/)
   assert.doesNotMatch(sitemap, /404|index\.md|robots\.txt/)
   assert.match(notFound, /<h1 class="page-title">404<\/h1>/)
-  assert.ok(notFound.includes('href="/projects"'))
+  assert.ok(notFound.includes('href="/projects/"'))
   assert.doesNotMatch(notFound, /<aside class="rail"/)
   assert.ok(home.includes("socials"))
   assert.ok(projects.includes("socials"))
@@ -136,8 +140,8 @@ test("crawler rules, humans.txt and llms.txt reflect the built site", () => {
 
 test("resume PDF is built, shown inline on the resume page, and linked from the site footer", async () => {
   await access(new URL("../../dist/resume.pdf", import.meta.url))
-  assert.ok(home.includes('href="/resume"'))
-  assert.ok(projects.includes('href="/resume"'))
+  assert.ok(home.includes('href="/resume/"'))
+  assert.ok(projects.includes('href="/resume/"'))
   assert.ok(resumePage.includes('src="/resume.pdf"'))
   assert.ok(resumePage.includes('href="/resume.pdf"'))
   assert.ok(resumePage.includes("resume-frame"))
@@ -165,9 +169,9 @@ test("unused fonts and education logos are not deployed", async () => {
 
 test("home links to the standalone published note page", async () => {
   assert.match(home, /<h2>Notes<\/h2>/)
-  assert.ok(home.includes('href="/notes/pretty-is-not-the-same-as-clear"'))
+  assert.ok(home.includes('href="/notes/pretty-is-not-the-same-as-clear/"'))
   assert.ok(home.includes("Pretty Is Not the Same as Clear"))
-  assert.ok(home.includes('href="/notes/games-ive-played"'))
+  assert.ok(home.includes('href="/notes/games-ive-played/"'))
   assert.ok(home.includes("games I've played"))
   // Games lives in Misc above Notes, not in the Notes list itself.
   assert.ok(home.indexOf("<h2>Misc</h2>") < home.indexOf("<h2>Notes</h2>"))
@@ -255,7 +259,9 @@ test("home links to the standalone published note page", async () => {
   assert.ok(
     note.replace(/\s+/g, " ").includes("rather build something that answers their questions first"),
   )
-  assert.ok(sitemap.includes("<loc>https://nirjar.me/notes/pretty-is-not-the-same-as-clear/</loc>"))
+  assert.ok(
+    sitemap.includes("<loc>https://www.nirjar.me/notes/pretty-is-not-the-same-as-clear/</loc>"),
+  )
   assert.ok(llms.includes("Pretty Is Not the Same as Clear"))
 })
 
@@ -285,21 +291,21 @@ test("pages expose robots meta, with noindex on the 404 page", () => {
 
 test("content pages emit BreadcrumbList schema matching visible breadcrumbs", () => {
   const cases = [
-    [home, [["Home", "https://nirjar.me/"]]],
+    [home, [["Home", "https://www.nirjar.me/"]]],
     [
       projects,
       [
-        ["Home", "https://nirjar.me/"],
-        ["Projects", "https://nirjar.me/projects/"],
+        ["Home", "https://www.nirjar.me/"],
+        ["Projects", "https://www.nirjar.me/projects/"],
       ],
     ],
     [
       note,
       [
-        ["Home", "https://nirjar.me/"],
+        ["Home", "https://www.nirjar.me/"],
         [
           "Pretty Is Not the Same as Clear",
-          "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/",
+          "https://www.nirjar.me/notes/pretty-is-not-the-same-as-clear/",
         ],
       ],
     ],
@@ -336,7 +342,7 @@ test("note BlogPosting schema includes dateModified", () => {
 
 test("home external links and error canonical", () => {
   assert.match(home, /href="https:\/\/mlflow\.org"[^>]*target="_blank"/)
-  assert.ok(notFound.includes('<link rel="canonical" href="https://nirjar.me/">'))
+  assert.ok(notFound.includes('<link rel="canonical" href="https://www.nirjar.me/">'))
 })
 
 test("every built page keeps one h1 and accessible images and links", async () => {

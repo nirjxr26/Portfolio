@@ -29,9 +29,9 @@ test("every page uses the index main width token", () => {
 
 test("hover URL previews derive from href without duplicated data attributes", () => {
   assert.ok(home.includes('href="https://mlflow.org"'))
-  assert.ok(home.includes('href="/projects#bastion"'))
+  assert.ok(home.includes('href="/projects/#bastion"'))
   assert.ok(home.includes('href="https://github.com/nirjxr26"'))
-  assert.ok(home.includes('href="/resume"'))
+  assert.ok(home.includes('href="/resume/"'))
   assert.ok(projects.includes('href="https://github.com/nirjxr26/Bastion"'))
   assert.doesNotMatch(css, /#0b3d75/)
   assert.doesNotMatch(home, /data-url=/)
@@ -67,7 +67,7 @@ test("built css guards against horizontal overflow", () => {
   assert.match(css, /\.side \{[^}]*justify-content: space-between;/)
   assert.match(css, /html \{[^}]*height: auto;/)
   assert.match(css, /main \{[^}]*padding-top: 1\.5rem;/)
-  assert.match(css, /\.side \{[^}]*padding: 0\.75rem 1\.25rem;/)
+  assert.match(css, /\.side \{[^}]*padding: 0\.25rem 0\.5rem;/)
   assert.match(css, /main \{[^}]*flex: 1;/)
   assert.match(css, /\.layout \{[^}]*padding-bottom: 0;/)
   assert.match(css, /\.layout \{[^}]*align-items: stretch;/)

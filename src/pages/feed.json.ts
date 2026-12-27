@@ -10,7 +10,7 @@ export async function GET() {
     feed_url: SITE_URL + "/feed.json",
     description: SITE_DESCRIPTION,
     language: "en",
-    favicon: SITE_URL + "/favicon.ico",
+    favicon: SITE_URL + "/favicon.ico?v=6",
     authors: [{ name: SITE_NAME, url: SITE_URL + "/" }],
     items: sortedNotes().map((note) => {
       const url = noteUrl(note)

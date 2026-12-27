@@ -1,6 +1,6 @@
 /* TEAM */
 Developer & Designer: Nirjar Goswami
-Site: https://nirjar.me
+Site: https://www.nirjar.me
 Contact: nirjargoswami2626@gmail.com
 Location: Ahmedabad, Gujarat, India
 GitHub: https://github.com/nirjxr26
@@ -15,5 +15,5 @@ Standards: HTML5, CSS3, JSON-LD, Open Graph, RSS 2.0, RFC 9116, RFC 9309
 Stack: Astro, TypeScript, CSS
 Source: https://github.com/nirjxr26/Portfolio
 Hosting: Vercel
-Security policy: https://nirjar.me/.well-known/security.txt
-RSS feed: https://nirjar.me/rss.xml
+Security policy: https://www.nirjar.me/.well-known/security.txt
+RSS feed: https://www.nirjar.me/rss.xml

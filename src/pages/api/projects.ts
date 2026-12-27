@@ -7,7 +7,7 @@ export async function GET() {
       name: project.title,
       summary: project.summary,
       repo: project.repo,
-      case_study: "/projects#" + projectAnchor(project),
+      case_study: "/projects/#" + projectAnchor(project),
     })),
   })
 }

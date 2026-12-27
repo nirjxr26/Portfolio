@@ -16,26 +16,30 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
     )
   }
   assert.match(rss, /<rss version="2.0"/)
-  assert.ok(rss.includes("<link>https://nirjar.me/notes/pretty-is-not-the-same-as-clear/</link>"))
+  assert.ok(
+    rss.includes("<link>https://www.nirjar.me/notes/pretty-is-not-the-same-as-clear/</link>"),
+  )
   assert.ok(rss.includes("<pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>"))
   assert.ok(rss.includes("<lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>"))
   assert.ok(
     rss.includes(
-      '<atom:link href="https://nirjar.me/rss.xml" rel="self" type="application/rss+xml" />',
+      '<atom:link href="https://www.nirjar.me/rss.xml" rel="self" type="application/rss+xml" />',
     ),
   )
   assert.equal(feedJson.version, "https://jsonfeed.org/version/1.1")
-  assert.equal(feedJson.feed_url, "https://nirjar.me/feed.json")
+  assert.equal(feedJson.feed_url, "https://www.nirjar.me/feed.json")
   assert.equal(feedJson.items.length, 3)
-  assert.equal(feedJson.items[0].url, "https://nirjar.me/notes/games-ive-played/")
+  assert.equal(feedJson.items[0].url, "https://www.nirjar.me/notes/games-ive-played/")
   assert.equal(feedJson.items[0].date_published, "2026-12-19T00:00:00Z")
-  assert.equal(feedJson.items[1].url, "https://nirjar.me/notes/teaching-how-to-code-is-broken/")
+  assert.equal(feedJson.items[1].url, "https://www.nirjar.me/notes/teaching-how-to-code-is-broken/")
   assert.equal(feedJson.items[1].date_published, "2026-12-13T00:00:00Z")
-  assert.equal(feedJson.items[2].url, "https://nirjar.me/notes/pretty-is-not-the-same-as-clear/")
+  assert.equal(
+    feedJson.items[2].url,
+    "https://www.nirjar.me/notes/pretty-is-not-the-same-as-clear/",
+  )
   assert.equal(feedJson.items[2].date_published, "2026-12-03T00:00:00Z")
   assert.equal(feedJson.items[2].date_modified, "2026-12-06T00:00:00Z")
-  assert.ok(sitemap.includes("<loc>https://nirjar.me/rss.xml</loc>"))
-  assert.ok(sitemap.includes("<loc>https://nirjar.me/feed.json</loc>"))
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/www\.nirjar\.me\/(rss\.xml|feed\.json)<\/loc>/)
 })
 
 test("footer mentions RSS right after Resume", () => {
@@ -64,7 +68,8 @@ test("footer bar ends at RSS with no connect links row", () => {
     css,
     /\.intro,\s*\.block p,\s*\.block ul,\s*\.block ol,\s*\.degree \{[^}]*font-family: var\(--font-body\);[^}]*font-size: var\(--font-size-body\);/,
   )
-  assert.match(css, /\.home-link \{[^}]*display: block/)
+  assert.match(css, /\.home-link,\s*\.socials a \{[^}]*width: 2\.75rem;[^}]*height: 2\.75rem;/)
   assert.match(css, /@media \(max-width: 800px\) \{[\s\S]*?width: 1\.125rem/)
-  assert.match(css, /\.side \{[^}]*padding-top: 9rem/)
+  assert.match(css, /\.side a:focus-visible \{[^}]*outline-color: #fff;/)
+  assert.match(css, /\.side \{[^}]*padding: 0\.25rem 0\.5rem;/)
 })

@@ -5,6 +5,39 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "^nirjar\\.me$"
+        }
+      ],
+      "destination": "https://www.nirjar.me/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/vaultlock-logo-fetching",
+      "has": [
+        {
+          "type": "host",
+          "value": "^blog\\.nirjar\\.me$"
+        }
+      ],
+      "destination": "https://www.nirjar.me/projects/#vaultlock",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "^blog\\.nirjar\\.me$"
+        }
+      ],
+      "destination": "https://www.nirjar.me/",
+      "permanent": true
+    },
+    {
       "source": "/security.txt",
       "destination": "/.well-known/security.txt",
       "permanent": true
@@ -27,6 +60,156 @@
     {
       "source": "/favicon-512x512.svg",
       "destination": "/assets/brand/favicons/favicon-512x512.svg",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/resume",
+      "destination": "/resume/",
+      "permanent": true
+    },
+    {
+      "source": "/notes/:slug",
+      "destination": "/notes/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/articles",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/a-100ms-rust-site-verifier",
+      "destination": "/projects/#parapet",
+      "permanent": true
+    },
+    {
+      "source": "/articles/how-vaultlock-reliably-fetches-brand-logos",
+      "destination": "/projects/#vaultlock",
+      "permanent": true
+    },
+    {
+      "source": "/articles/coding-is-taught-wrong-and-ai-exposed-it",
+      "destination": "/notes/teaching-how-to-code-is-broken/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/making-technical-debt-visible-with-sonarqube",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/why-i-switched-to-zed",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/all-in-one-vcredist-installer",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/context-engineering-why-agents-md-beats-a-better-model",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/rethinking-my-git-workflow",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/ai-agents-have-permissions-now-but-whos-in-control",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/legal",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/notes",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/notes/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/works",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/works/trace",
+      "destination": "/projects/#trace",
+      "permanent": true
+    },
+    {
+      "source": "/works/kost",
+      "destination": "/projects/#kost",
+      "permanent": true
+    },
+    {
+      "source": "/works/bastion",
+      "destination": "/projects/#bastion",
+      "permanent": true
+    },
+    {
+      "source": "/works/hookdrop",
+      "destination": "/projects/#hookdrop",
+      "permanent": true
+    },
+    {
+      "source": "/works/:slug",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/works/:slug/",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/kost",
+      "destination": "/projects/#kost",
+      "permanent": true
+    },
+    {
+      "source": "/projects/kost/",
+      "destination": "/projects/#kost",
+      "permanent": true
+    },
+    {
+      "source": "/projects/parapet",
+      "destination": "/projects/#parapet",
+      "permanent": true
+    },
+    {
+      "source": "/projects/parapet/",
+      "destination": "/projects/#parapet",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug/",
+      "destination": "/projects/",
       "permanent": true
     }
   ],
@@ -80,11 +263,29 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; object-src 'none'; script-src 'self' 'sha256-DUsJQFg6B8gnsR13DyQrY/qIREMoWPxWZYimTysJE0I=' 'sha256-+bAqngDQK2oCFtgz4LXr9Ndt5aWasnjQvIb7ju8Pf60=' 'sha256-aFk3Wj5Rj19cp6xvESkrU1ot+iVaQMrOHZhp+jSuJsM=' 'sha256-KjCC6EQdsj2jZxG/wCR923Vw+x9Lo/ehsv0JlNkbMrM=' 'sha256-WxlwDH8mEBL2oIe75rdUHIHA9pJVlazOn81fUtuXcSA=' 'sha256-MF4YUdcfVeQwYpTR0X7/dSuleJ5rygMsp7zFBQkGeG0=' 'sha256-B+pP8mDgQ359TZoydC+1yXX69QC4EkiOn7HptHUJHcw=' 'sha256-qwGvSx3lwLNbh/SnGhub4WzmjFm43q3JXVGXXk4o1Ng='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests; block-all-mixed-content"
+          "value": "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; object-src 'none'; script-src 'self' 'sha256-s5wq3IBcqscGzdX9gRmQ5OL+UrIJdoj2KHxKhjcoa8U=' 'sha256-WR9IcCWkYonytahD+nDE7i9Q43PoPn/1VQHBQd5QhIM=' 'sha256-Yc+vam7scVlbA7l1dSVUJ8K4PrrrY1vTxb0fAYoTWII=' 'sha256-Eyq0vimJCnop8YRyi9t15mQZmpeywChkEvzx9iS2ITY=' 'sha256-vXih/9rEP0f3VIKHE0NH5Sj210UP4yFCxTaU4Ky1EXs=' 'sha256-n5BGZ8NEcwihiSM9XLJ2m4q4SI9/MXW1KUMOv55ve0E=' 'sha256-yz65m4Hx3UwVcgvNDVAYXEyoqZ5CcSSjaG7r2TsR7yM=' 'sha256-4xwa/QOOQO0UfN9kyRUlLEaFRCmigupelriD7druE2U='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests; block-all-mixed-content"
         },
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/api/status",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/api/projects",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
         }
       ]
     },
@@ -102,7 +303,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },

@@ -85,11 +85,6 @@ const buildSitemap = (paths) => {
       lastmod: noteLastModified[path] ?? modified,
       ...(pageSitemapMeta[path] ?? { changefreq: "monthly", priority: "0.8" }),
     })),
-    { loc: SITE_URL + "/feed.json", lastmod: modified, changefreq: "weekly", priority: "0.6" },
-    { loc: SITE_URL + "/rss.xml", lastmod: modified, changefreq: "weekly", priority: "0.6" },
-    { loc: SITE_URL + "/resume.json", lastmod: modified, changefreq: "monthly", priority: "0.6" },
-    { loc: SITE_URL + "/api/status", lastmod: modified, changefreq: "hourly", priority: "0.5" },
-    { loc: SITE_URL + "/api/projects", lastmod: modified, changefreq: "weekly", priority: "0.6" },
   ]
   const entry = (item) =>
     "  <url>\n" +

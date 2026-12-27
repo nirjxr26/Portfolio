@@ -6,10 +6,10 @@ import { createStructuredData, structuredDataHash } from "../src/lib/structured-
 
 describe("structured data", () => {
   it("builds a graph with person, website and page nodes", () => {
-    const json = createStructuredData("https://nirjar.me/", {
+    const json = createStructuredData("https://www.nirjar.me/", {
       title: "Example | Nirjar Goswami",
       description: "Example description.",
-      url: "https://nirjar.me/example/",
+      url: "https://www.nirjar.me/example/",
       type: "WebPage",
       breadcrumbs: [{ label: "Home", href: "/" }, { label: "Example" }],
     })
@@ -20,15 +20,20 @@ describe("structured data", () => {
   })
 
   it("includes dateModified on BlogPosting only when provided", () => {
-    const base = { title: "T", description: "D", url: "https://nirjar.me/x/", type: "BlogPosting" }
+    const base = {
+      title: "T",
+      description: "D",
+      url: "https://www.nirjar.me/x/",
+      type: "BlogPosting",
+    }
     const withDate = JSON.parse(
-      createStructuredData("https://nirjar.me/", { ...base, dateModified: "2026-01-02" }),
+      createStructuredData("https://www.nirjar.me/", { ...base, dateModified: "2026-01-02" }),
     )
     const posting = withDate["@graph"].find(
       (node: { [key: string]: unknown }) => node["@type"] === "BlogPosting",
     )
     assert.equal(posting.dateModified, "2026-01-02")
-    const withoutDate = JSON.parse(createStructuredData("https://nirjar.me/", base))
+    const withoutDate = JSON.parse(createStructuredData("https://www.nirjar.me/", base))
     const plain = withoutDate["@graph"].find(
       (node: { [key: string]: unknown }) => node["@type"] === "BlogPosting",
     )
@@ -53,7 +58,7 @@ describe("notes feed helpers", () => {
   })
 
   it("builds absolute note URLs and latest modified date", () => {
-    assert.equal(noteUrl(notes[0]), "https://nirjar.me/notes/" + notes[0].slug + "/")
+    assert.equal(noteUrl(notes[0]), "https://www.nirjar.me/notes/" + notes[0].slug + "/")
     assert.equal(latestModified(), "2026-12-19")
   })
 })
