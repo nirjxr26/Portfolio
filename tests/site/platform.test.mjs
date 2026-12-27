@@ -23,29 +23,30 @@ import {
 
 test("machine services match old-site artefacts", async () => {
   for (const url of [
-    "https://nirjar.me/resume/",
-    "https://nirjar.me/feed.json",
-    "https://nirjar.me/rss.xml",
-    "https://nirjar.me/resume.json",
-    "https://nirjar.me/api/status",
-    "https://nirjar.me/api/projects",
+    "https://www.nirjar.me/",
+    "https://www.nirjar.me/notes/games-ive-played/",
+    "https://www.nirjar.me/notes/pretty-is-not-the-same-as-clear/",
+    "https://www.nirjar.me/notes/teaching-how-to-code-is-broken/",
+    "https://www.nirjar.me/projects/",
+    "https://www.nirjar.me/resume/",
   ]) {
     assert.ok(sitemap.includes("<loc>" + url + "</loc>"), url)
   }
-  assert.match(
-    sitemap,
-    /<lastmod>2026-12-19<\/lastmod>\s*<changefreq>hourly<\/changefreq>\s*<priority>0\.5<\/priority>/,
-  )
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 6)
+  for (const url of ["/feed.json", "/rss.xml", "/resume.json", "/api/status", "/api/projects"]) {
+    assert.ok(!sitemap.includes("<loc>https://www.nirjar.me" + url + "</loc>"), url)
+  }
+  assert.doesNotMatch(sitemap, /<changefreq>hourly<\/changefreq>/)
   assert.ok(rss.includes("<generator>nirjar.me prerender</generator>"))
   assert.ok(rss.includes("<category>Design</category>"))
-  assert.equal(feedJson.favicon, "https://nirjar.me/favicon.ico")
+  assert.equal(feedJson.favicon, "https://www.nirjar.me/favicon.ico?v=6")
   assert.deepEqual(feedJson.items[0].tags, ["Games"])
   assert.deepEqual(feedJson.items[1].tags, ["Education"])
   assert.deepEqual(feedJson.items[2].tags, ["Design"])
   assert.ok(llms.startsWith("# Nirjar Goswami\n"))
   assert.ok(llms.includes("- Email: nirjargoswami2626@gmail.com"))
-  assert.ok(llms.includes("- RSS feed: https://nirjar.me/rss.xml"))
-  assert.ok(indexMd.includes('rss: "https://nirjar.me/rss.xml"'))
+  assert.ok(llms.includes("- RSS feed: https://www.nirjar.me/rss.xml"))
+  assert.ok(indexMd.includes('rss: "https://www.nirjar.me/rss.xml"'))
   const rssHeaders = vercel.headers.find((header) => header.source === "/rss.xml")
   assert.ok(
     rssHeaders.headers.some(
@@ -59,8 +60,8 @@ test("machine services match old-site artefacts", async () => {
     ),
   )
   assert.match(humans, /RFC 9116/)
-  assert.ok(humans.includes("Security policy: https://nirjar.me/.well-known/security.txt"))
-  assert.ok(humans.includes("RSS feed: https://nirjar.me/rss.xml"))
+  assert.ok(humans.includes("Security policy: https://www.nirjar.me/.well-known/security.txt"))
+  assert.ok(humans.includes("RSS feed: https://www.nirjar.me/rss.xml"))
   assert.ok(humans.includes("Hosting: Vercel"))
   const resumeJson = JSON.parse(
     await readFile(new URL("../../dist/resume.json", import.meta.url), "utf8"),
@@ -77,19 +78,25 @@ test("machine services match old-site artefacts", async () => {
   )
   assert.equal(apiStatus.status, "ok")
   assert.equal(apiStatus.service, "nirjar.me")
-  assert.equal(apiStatus.checks.security_headers, "enforced")
+  assert.equal(apiStatus.kind, "build-info")
+  assert.equal(apiStatus.snapshot, true)
+  assert.match(apiStatus.generated_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/)
+  assert.equal("timestamp" in apiStatus, false)
+  assert.equal(apiStatus.checks.build, "ok")
+  assert.equal(apiStatus.checks.security_headers, "configured")
+  assert.equal(apiStatus.checks.static_assets, "generated")
   const apiProjects = JSON.parse(
     await readFile(new URL("../../dist/api/projects", import.meta.url), "utf8"),
   )
   assert.equal(apiProjects.projects.length, 10)
-  assert.equal(apiProjects.projects[0].case_study, "/projects#bastion")
+  assert.equal(apiProjects.projects[0].case_study, "/projects/#bastion")
   const security = await readFile(
     new URL("../../dist/.well-known/security.txt", import.meta.url),
     "utf8",
   )
   assert.ok(security.includes("Contact: mailto:nirjargoswami2626@gmail.com"))
   assert.match(security, /^Expires: /m)
-  assert.ok(security.includes("Canonical: https://nirjar.me/.well-known/security.txt"))
+  assert.ok(security.includes("Canonical: https://www.nirjar.me/.well-known/security.txt"))
   assert.ok(
     vercel.redirects.some(
       (redirect) =>
@@ -110,14 +117,24 @@ test("machine services match old-site artefacts", async () => {
     vercel.headers.indexOf(pdfHeaders) >
       vercel.headers.findIndex((header) => header.source === "/(.*)"),
   )
+  for (const source of ["/api/status", "/api/projects"]) {
+    const apiHeaders = vercel.headers.find((header) => header.source === source)
+    assert.ok(
+      apiHeaders.headers.some(
+        (header) =>
+          header.key === "Content-Type" && header.value === "application/json; charset=utf-8",
+      ),
+      source,
+    )
+  }
   for (const source of ["/assets/(.*)"]) {
     const cacheHeaders = vercel.headers.find((header) => header.source === source)
     assert.ok(
       cacheHeaders.headers.some(
         (header) =>
           header.key === "Cache-Control" &&
-          header.value.includes("must-revalidate") &&
-          !header.value.includes("immutable"),
+          header.value.includes("max-age=31536000") &&
+          header.value.includes("immutable"),
       ),
       source,
     )
@@ -134,7 +151,8 @@ test("machine services match old-site artefacts", async () => {
   assert.match(css, /url\("\/fonts\/akt\.woff2\?v=1"\)/)
   assert.doesNotMatch(css, /Stilu/)
   const serviceWorker = await readFile(new URL("../../dist/sw.js", import.meta.url), "utf8")
-  assert.ok(serviceWorker.includes("nirjar-portfolio-v7"))
+  assert.ok(serviceWorker.includes("nirjar-portfolio-v8"))
+  assert.ok(serviceWorker.includes('"/assets/brand/favicon.svg?v=6"'))
   assert.ok(serviceWorker.includes('startsWith("/_astro/")'))
   assert.ok(serviceWorker.includes('startsWith("/fonts/")'))
   assert.ok(!serviceWorker.includes('"/_assets/"'))
@@ -153,8 +171,11 @@ test("machine services match old-site artefacts", async () => {
     "register-sw.js",
     "assets/brand/favicon.svg",
     "assets/brand/apple-touch-icon.svg",
+    "assets/brand/apple-touch-icon.png",
     "assets/brand/favicons/favicon-192x192.svg",
     "assets/brand/favicons/favicon-512x512.svg",
+    "assets/brand/favicons/favicon-192x192.png",
+    "assets/brand/favicons/favicon-512x512.png",
     "fonts/akt.woff2",
     "favicon.ico",
   ]) {
@@ -168,7 +189,7 @@ test("machine services match old-site artefacts", async () => {
   assert.ok(!faviconSvg.includes("#2878ff"))
   await assert.rejects(access(new URL("../../dist/og-image.webp", import.meta.url)))
   assert.ok(
-    home.includes('<link rel="icon" href="/favicon.ico?v=5" sizes="any" type="image/x-icon">'),
+    home.includes('<link rel="icon" href="/favicon.ico?v=6" sizes="any" type="image/x-icon">'),
   )
   assert.ok(
     home.includes(
@@ -182,6 +203,97 @@ test("machine services match old-site artefacts", async () => {
   assert.ok(home.includes('<meta name="twitter:site" content="@nirjxr">'))
   assert.ok(home.includes('src="/register-sw.js"'))
   assert.ok(home.includes("script-src 'self'"))
+})
+
+test("host, legacy URLs and trailing slashes redirect permanently", () => {
+  const hostRedirect = vercel.redirects.find((redirect) =>
+    redirect.has?.some(
+      (condition) => condition.type === "host" && condition.value === "^nirjar\\.me$",
+    ),
+  )
+  assert.ok(hostRedirect)
+  assert.equal(hostRedirect.source, "/:path*")
+  assert.equal(hostRedirect.destination, "https://www.nirjar.me/:path*")
+  assert.equal(hostRedirect.permanent, true)
+  const blogRedirect = vercel.redirects.find(
+    (redirect) =>
+      redirect.source === "/:path*" &&
+      redirect.has?.some(
+        (condition) => condition.type === "host" && condition.value === "^blog\\.nirjar\\.me$",
+      ),
+  )
+  assert.ok(blogRedirect)
+  assert.equal(blogRedirect.destination, "https://www.nirjar.me/")
+
+  const redirectFor = (source) =>
+    vercel.redirects.find((redirect) => redirect.source === source && !redirect.has)
+  for (const [source, destination] of [
+    ["/projects", "/projects/"],
+    ["/resume", "/resume/"],
+    ["/notes/:slug", "/notes/:slug/"],
+    ["/sitemap", "/sitemap.xml"],
+    ["/articles", "/"],
+    ["/articles/a-100ms-rust-site-verifier", "/projects/#parapet"],
+    ["/articles/how-vaultlock-reliably-fetches-brand-logos", "/projects/#vaultlock"],
+    [
+      "/articles/coding-is-taught-wrong-and-ai-exposed-it",
+      "/notes/teaching-how-to-code-is-broken/",
+    ],
+    ["/articles/making-technical-debt-visible-with-sonarqube", "/"],
+    ["/articles/why-i-switched-to-zed", "/"],
+    ["/legal", "/"],
+    ["/works", "/projects/"],
+    ["/works/trace", "/projects/#trace"],
+    ["/works/kost", "/projects/#kost"],
+    ["/works/bastion", "/projects/#bastion"],
+    ["/works/hookdrop", "/projects/#hookdrop"],
+    ["/projects/kost/", "/projects/#kost"],
+    ["/projects/parapet/", "/projects/#parapet"],
+  ]) {
+    const redirect = redirectFor(source)
+    assert.ok(redirect, source)
+    assert.equal(redirect.destination, destination, source)
+    assert.equal(redirect.permanent, true, source)
+  }
+  const postgresSlug = "allow-remote-postgresql-without-opening-it-to-the-world"
+  assert.ok(
+    !vercel.redirects.some(
+      (redirect) =>
+        redirect.source.includes(postgresSlug) ||
+        redirect.destination.includes(postgresSlug) ||
+        redirect.source.startsWith("/articles/:"),
+    ),
+  )
+})
+
+test("installable icons, touch icon, manifest and lazy below-fold image are consistent", async () => {
+  const manifest = JSON.parse(
+    await readFile(new URL("../../dist/site.webmanifest", import.meta.url), "utf8"),
+  )
+  assert.equal(manifest.theme_color, "#ffffff")
+  assert.ok(home.includes('<meta name="theme-color" content="#ffffff">'))
+  assert.deepEqual(
+    manifest.icons.map((icon) => [icon.src, icon.sizes, icon.type]),
+    [
+      ["/assets/brand/favicons/favicon-192x192.png?v=6", "192x192", "image/png"],
+      ["/assets/brand/favicons/favicon-512x512.png?v=6", "512x512", "image/png"],
+    ],
+  )
+  assert.match(
+    home,
+    /<link rel="apple-touch-icon" href="\/assets\/brand\/apple-touch-icon\.png\?v=6" sizes="180x180" type="image\/png">/,
+  )
+  const png = await readFile(
+    new URL("../../dist/assets/brand/apple-touch-icon.png", import.meta.url),
+  )
+  assert.deepEqual([...png.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+  const toolsImg = [...home.matchAll(/<img\b[^>]*>/g)]
+    .map((match) => match[0])
+    .find((tag) => tag.includes("/_astro/tools."))
+  assert.ok(toolsImg)
+  assert.ok(toolsImg.includes('loading="lazy"'))
+  assert.ok(!toolsImg.includes('loading="eager"'))
+  await access(new URL("../../SECURITY.md", import.meta.url))
 })
 
 test("csp sync helpers hash, diff and rewrite", () => {
@@ -199,11 +311,11 @@ test("site-files helpers convert main content", () => {
   const html =
     '<main><div class="page-body"><h1>Hello</h1><p>Text <a href="/x">link</a>.</p><img src="/i.png" alt="hidden"></div><footer>Footer text</footer></main>'
   assert.ok(asSiteText(html).includes("HELLO"))
-  assert.ok(asSiteText(html).includes("https://nirjar.me/x"))
+  assert.ok(asSiteText(html).includes("https://www.nirjar.me/x"))
   assert.ok(!asSiteText(html).includes("hidden"))
   assert.ok(!asSiteText(html).includes("Footer text"))
   const markdown = asMarkdown(html)
   assert.ok(markdown.includes("# Hello"))
-  assert.ok(markdown.includes("[link](https://nirjar.me/x)"))
+  assert.ok(markdown.includes("[link](https://www.nirjar.me/x)"))
   assert.equal(escapeXml("a & <b>"), "a &amp; &lt;b&gt;")
 })

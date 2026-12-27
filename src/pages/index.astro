@@ -36,7 +36,7 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
       alt="AWS, MLflow, Grafana, Datadog and Ghidra"
       width={163}
       height={842}
-      loading="eager"
+      loading="lazy"
     >
       <p>
         I've worked with DevOps tools such as Docker, Kubernetes, Argo CD, Jenkins, GitHub Actions,
@@ -86,21 +86,21 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
     <p>These are the two projects I put the most effort into and spent most of my time on.</p>
     {featuredProjects.map((project) => (
       <p>
-        <TextLink href={`/projects#${project.anchor}`}>{project.title}</TextLink> {project.text}
+        <TextLink href={`/projects/#${project.anchor}`}>{project.title}</TextLink> {project.text}
       </p>
     ))}
     <p>
-      Besides these, <TextLink href="/projects#hookdrop">HookDrop</TextLink> is a Go webhook
-      receiver with a GitOps pipeline around it, <TextLink href="/projects#kost">Kost</TextLink>{" "}
+      Besides these, <TextLink href="/projects/#hookdrop">HookDrop</TextLink> is a Go webhook
+      receiver with a GitOps pipeline around it, <TextLink href="/projects/#kost">Kost</TextLink>{" "}
       finds over-provisioned Kubernetes workloads and tells you how to fix them,{" "}
-      <TextLink href="/projects#deploylens">DeployLens</TextLink> puts GitHub Actions and AWS
-      CodeDeploy on a single timeline, and <TextLink href="/projects#parapet">Parapet</TextLink> is
+      <TextLink href="/projects/#deploylens">DeployLens</TextLink> puts GitHub Actions and AWS
+      CodeDeploy on a single timeline, and <TextLink href="/projects/#parapet">Parapet</TextLink> is
       a Rust tool that checks a built static site for broken anchors, dead sitemap URLs and CSP hash
       mismatches.
     </p>
     <p>
-      Read about several other <TextLink href="/projects">projects</TextLink> I’ve made, or see them
-      on{" "}
+      Read about several other <TextLink href="/projects/">projects</TextLink> I’ve made, or see
+      them on{" "}
       <TextLink href="https://github.com/nirjxr26" external trailing=".">
         GitHub
       </TextLink>
@@ -111,16 +111,16 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
     <LogoText src={langsLogo.src} alt="Rust, C++, Python and Go logos" width={116} height={390}>
       <p>
         I am learning Rust at the moment and am about halfway through it; recent work such as{" "}
-        <TextLink href="/projects#parapet">Parapet</TextLink> is built around it. I taught myself Go
-        and used it for my other projects such as <TextLink href="/projects#kost">Kost</TextLink>{" "}
-        and{" "}
-        <TextLink href="/projects#hookdrop" trailing=".">
+        <TextLink href="/projects/#parapet">Parapet</TextLink> is built around it. I taught myself
+        Go and used it for my other projects such as{" "}
+        <TextLink href="/projects/#kost">Kost</TextLink> and{" "}
+        <TextLink href="/projects/#hookdrop" trailing=".">
           HookDrop
         </TextLink>
       </p>
       <p>
         At university I learnt Python for automation &amp; scripting, and I used it in{" "}
-        <TextLink href="/projects#bastion" trailing=",">
+        <TextLink href="/projects/#bastion" trailing=",">
           Bastion
         </TextLink>{" "}
         where a FastAPI service scores every login with an Isolation Forest model, and MLflow tracks
@@ -141,7 +141,7 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
     <p>
       I've been a gaming fanatic since I was a kid. We had a laptop with a GTX 960M, and I played on
       it for almost seven years. If you're curious, here's the list of{" "}
-      <TextLink href="/notes/games-ive-played" trailing=".">
+      <TextLink href="/notes/games-ive-played/" trailing=".">
         games I've played
       </TextLink>
     </p>

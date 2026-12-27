@@ -6,17 +6,17 @@
   "display": "standalone",
   "display_override": ["fullscreen", "standalone"],
   "background_color": "#000000",
-  "theme_color": "#000000",
+  "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "/assets/brand/favicons/favicon-192x192.svg",
+      "src": "/assets/brand/favicons/favicon-192x192.png?v=6",
       "sizes": "192x192",
-      "type": "image/svg+xml"
+      "type": "image/png"
     },
     {
-      "src": "/assets/brand/favicons/favicon-512x512.svg",
+      "src": "/assets/brand/favicons/favicon-512x512.png?v=6",
       "sizes": "512x512",
-      "type": "image/svg+xml"
+      "type": "image/png"
     }
   ]
 }
