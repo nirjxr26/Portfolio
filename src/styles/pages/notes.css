@@ -21,8 +21,68 @@
   color: var(--ink);
 }
 
+.note h4 {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
 .note {
   margin-top: var(--space-md);
+}
+
+.note pre {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f7f7f8;
+  color: var(--ink);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+.note pre code {
+  display: block;
+  padding: 0;
+  font-family: "TX-02-Data";
+  font-size: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note p code,
+.note li code,
+.note td code,
+.note th code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: #f3f4f6;
+  font-family: "TX-02-Data";
+  font-size: 0.85em;
+}
+
+.note table {
+  width: 100%;
+  margin: 0.75rem 0 0;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+.note th,
+.note td {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.note th {
+  background: #f7f7f8;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .note .games {
