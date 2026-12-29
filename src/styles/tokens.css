@@ -3,14 +3,14 @@
   color-scheme: light;
   --page-bg: #484848;
   --main-bg: #ffffff;
-  --ink: #1d1d1f;
+  --ink: #3e4349;
   --page-ink: #d0d2d4;
   --muted-ink: #5f6368;
   --hairline: #d8d8dc;
   --accent: #d97706;
   --link: #1a5fb4;
-  --font-body: "Akt";
-  --font-size-body: 15px;
+  --font-body: "Stilu";
+  --font-size-body: 14px;
   --side-width: 5rem;
   --main-width: 828px;
   --main-radius: 10px;
@@ -28,6 +28,6 @@
 @media (max-width: 800px) {
   :root {
     --main-radius: 8px;
-    --font-size-body: 14px;
+    --font-size-body: 13px;
   }
 }

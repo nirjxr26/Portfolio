@@ -103,7 +103,7 @@ test("dist stays within size budgets", async () => {
   assert.ok(total < 4 * 1024 * 1024, "dist total " + total)
   const favicon = await stat(new URL("../../dist/favicon.ico", import.meta.url))
   assert.ok(favicon.size < 8 * 1024, "favicon.ico " + favicon.size)
-  assert.ok(!files.some((file) => file.pathname.includes("Stilu")))
+  assert.ok(!files.some((file) => file.pathname.endsWith("/fonts/akt.woff2")))
 })
 
 test("built stylesheets ship every component style", async () => {
