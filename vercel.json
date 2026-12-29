@@ -272,16 +272,7 @@
       ]
     },
     {
-      "source": "/api/status",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/json; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/api/projects",
+      "source": "/api/(.*)",
       "headers": [
         {
           "key": "Content-Type",

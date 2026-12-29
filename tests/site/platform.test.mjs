@@ -117,16 +117,14 @@ test("machine services match old-site artefacts", async () => {
     vercel.headers.indexOf(pdfHeaders) >
       vercel.headers.findIndex((header) => header.source === "/(.*)"),
   )
-  for (const source of ["/api/status", "/api/projects"]) {
-    const apiHeaders = vercel.headers.find((header) => header.source === source)
-    assert.ok(
-      apiHeaders.headers.some(
-        (header) =>
-          header.key === "Content-Type" && header.value === "application/json; charset=utf-8",
-      ),
-      source,
-    )
-  }
+  const apiHeaders = vercel.headers.find((header) => header.source === "/api/(.*)")
+  assert.ok(
+    apiHeaders.headers.some(
+      (header) =>
+        header.key === "Content-Type" && header.value === "application/json; charset=utf-8",
+    ),
+    "/api/(.*)",
+  )
   for (const source of ["/assets/(.*)"]) {
     const cacheHeaders = vercel.headers.find((header) => header.source === source)
     assert.ok(
@@ -148,8 +146,8 @@ test("machine services match old-site artefacts", async () => {
         header.value.includes("immutable"),
     ),
   )
-  assert.match(css, /url\("\/fonts\/akt\.woff2\?v=1"\)/)
-  assert.doesNotMatch(css, /Stilu/)
+  assert.match(css, /url\("\/fonts\/Stilu-Regular\.woff2\?v=1"\)/)
+  assert.doesNotMatch(css, /akt\.woff2/)
   const serviceWorker = await readFile(new URL("../../dist/sw.js", import.meta.url), "utf8")
   assert.ok(serviceWorker.includes("nirjar-portfolio-v8"))
   assert.ok(serviceWorker.includes('"/assets/brand/favicon.svg?v=6"'))
@@ -176,7 +174,7 @@ test("machine services match old-site artefacts", async () => {
     "assets/brand/favicons/favicon-512x512.svg",
     "assets/brand/favicons/favicon-192x192.png",
     "assets/brand/favicons/favicon-512x512.png",
-    "fonts/akt.woff2",
+    "fonts/Stilu-Regular.woff2",
     "favicon.ico",
   ]) {
     await access(new URL("../../dist/" + file, import.meta.url))
@@ -193,7 +191,7 @@ test("machine services match old-site artefacts", async () => {
   )
   assert.ok(
     home.includes(
-      '<link rel="preload" href="/fonts/akt.woff2?v=1" as="font" type="font/woff2" crossorigin>',
+      '<link rel="preload" href="/fonts/Stilu-Regular.woff2?v=1" as="font" type="font/woff2" crossorigin>',
     ),
   )
   assert.doesNotMatch(home, /favicon-32x32|favicon-16x16/)

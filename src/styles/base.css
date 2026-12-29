@@ -1,7 +1,10 @@
 @font-face {
-  font-family: "Akt";
-  src: url("/fonts/akt.woff2?v=1") format("woff2");
-  font-weight: 100 900;
+  font-family: "Stilu";
+  src:
+    local("Stilu"),
+    local("Stilu-Regular"),
+    url("/fonts/Stilu-Regular.woff2?v=1") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
