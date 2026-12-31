@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro"
 import { notes } from "../data/notes"
-import { pageTitle } from "../data/site"
+import { formatPageTitle } from "../data/site"
 import { formatDate } from "../lib/date"
 import "../styles/pages/notes.css"
 
@@ -11,7 +11,7 @@ if (!note) throw new Error(`No note metadata for "${slug}".`)
 ---
 
 <BaseLayout
-  title={pageTitle(note.title)}
+  title={formatPageTitle(note.title)}
   description={note.description}
   schemaType="BlogPosting"
   headline={note.title}

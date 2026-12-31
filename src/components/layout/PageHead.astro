@@ -1,18 +1,7 @@
 ---
-import { SITE_NAME, SOCIAL_LINKS } from "../../data/site"
-import { structuredDataHash } from "../../lib/structured-data"
-
-interface Props {
-  title: string
-  description: string
-  canonicalURL: URL | string
-  structuredData: string
-  robots?: string
-  ogType?: "website" | "article"
-  datePublished?: string
-  dateModified?: string
-  withFeeds?: boolean
-}
+import { SITE_NAME, TWITTER_HANDLE } from "../../data/site"
+import { hashStructuredData } from "../../lib/structured-data"
+import type { PageHeadProps } from "../../lib/page"
 
 const {
   title,
@@ -24,10 +13,9 @@ const {
   datePublished,
   dateModified,
   withFeeds = false,
-} = Astro.props
+} = Astro.props as PageHeadProps
 
-const twitterHandle = "@" + new URL(SOCIAL_LINKS.x).pathname.replace(/^\//, "")
-const cspHash = structuredDataHash(structuredData)
+const cspHash = hashStructuredData(structuredData)
 ---
 
 <meta charset="UTF-8" />
@@ -68,8 +56,8 @@ const cspHash = structuredDataHash(structuredData)
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:site" content={twitterHandle} />
-<meta name="twitter:creator" content={twitterHandle} />
+<meta name="twitter:site" content={TWITTER_HANDLE} />
+<meta name="twitter:creator" content={TWITTER_HANDLE} />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#ffffff" />
 <title>{title}</title>

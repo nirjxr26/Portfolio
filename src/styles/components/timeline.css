@@ -37,12 +37,12 @@
   background: var(--timeline-dot);
 }
 
-.block .degree {
+.timeline .timeline-degree {
   margin: 0 0 var(--space-xs);
   font-size: calc(var(--font-size-body) + 1px);
 }
 
-.current-status {
+.timeline-status {
   display: inline-block;
   margin-left: 0;
   color: inherit;
@@ -52,8 +52,8 @@
   white-space: nowrap;
 }
 
-.school,
-.cgpa {
+.timeline-school,
+.timeline-cgpa {
   display: block;
   margin-top: 0;
   color: var(--muted-ink);
@@ -61,7 +61,7 @@
   letter-spacing: normal;
 }
 
-.school-separator {
+.timeline-school-separator {
   margin-inline: 0.35rem;
 }
 

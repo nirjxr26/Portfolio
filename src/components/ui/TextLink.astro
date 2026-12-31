@@ -1,22 +1,23 @@
 ---
-import "../../styles/components/links.css"
+import { getExternalLinkAttributes } from "../../lib/url"
+import "../../styles/components/text-link.css"
 
 interface Props {
   href: string
-  external?: boolean
+  plain?: boolean
   ariaLabel?: string
   trailing?: string
 }
 
-const { href, external = false, ariaLabel, trailing = "" } = Astro.props
+const { href, plain = false, ariaLabel, trailing = "" } = Astro.props
 ---
 
 <a
   href={href}
-  class={trailing ? "text-link link-with-punctuation" : "text-link"}
+  class:list={["text-link", plain && "text-link-plain", trailing && "text-link-nowrap"]}
   aria-label={ariaLabel}
-  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+  {...getExternalLinkAttributes(href)}
 >
   <slot />
-  {trailing && <span class="link-trailing-punctuation">{trailing}</span>}
+  {trailing && <span class="text-link-punctuation">{trailing}</span>}
 </a>

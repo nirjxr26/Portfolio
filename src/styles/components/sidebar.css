@@ -1,4 +1,4 @@
-.side {
+.sidebar {
   position: sticky;
   top: 0;
   z-index: 20;
@@ -14,8 +14,7 @@
   color: var(--page-ink);
 }
 
-.home-link,
-.socials a {
+.sidebar-home {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -24,33 +23,19 @@
   color: var(--page-ink);
 }
 
-.home-link svg {
+.sidebar-home svg {
   display: block;
   width: 1.5rem;
   height: 1.5rem;
   fill: currentColor;
 }
 
-.socials {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-top: auto;
-}
-
-.socials svg {
-  display: block;
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: currentColor;
-}
-
-.side a:focus-visible {
+.sidebar a:focus-visible {
   outline-color: #fff;
 }
 
 @media (max-width: 800px) {
-  .side {
+  .sidebar {
     position: relative;
     z-index: 20;
     height: auto;
@@ -61,28 +46,8 @@
     gap: 0.5rem;
   }
 
-  .home-link svg {
+  .sidebar-home svg {
     width: 1.125rem;
     height: 1.125rem;
   }
-
-  .socials {
-    flex-direction: row;
-    gap: 0;
-    margin-top: 0;
-    margin-left: auto;
-  }
-
-  .socials svg {
-    width: 1.125rem;
-    height: 1.125rem;
-  }
-}
-
-.icon-outline svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
 }

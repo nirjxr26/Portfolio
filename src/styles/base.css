@@ -9,14 +9,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "TX-02-Data";
-  src: url("/fonts/TX-02-Data.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 *,
 *::before,
 *::after {
@@ -43,6 +35,37 @@ body {
   line-height: 1.5;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  background: var(--main-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  text-decoration: none;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  transform: translateY(0);
+}
+
+main:focus {
+  outline: none;
 }
 
 @media (max-width: 800px) {

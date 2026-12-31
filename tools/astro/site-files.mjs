@@ -64,14 +64,14 @@ export const asMarkdown = (html) =>
     .replace(/ +\](?=\()/g, "]")
     .replace(/ +([.,])/g, "$1")
 
-const latestModified = () =>
+const getLatestModifiedDate = () =>
   notesData
     .map((note) => note.modifiedDate)
     .sort()
     .at(-1) ?? new Date().toISOString().slice(0, 10)
 
 const buildSitemap = (paths) => {
-  const modified = latestModified()
+  const modified = getLatestModifiedDate()
   const noteLastModified = Object.fromEntries(
     notesData.map((note) => ["/notes/" + note.slug + "/", note.modifiedDate]),
   )
@@ -158,13 +158,11 @@ ${asMarkdown(homeHtml).trim()}
   }
 }
 
-const listPagePaths = async (dir = new URL("src/pages/", projectRoot), prefix = "") => {
+const getPagePaths = async (dir = new URL("src/pages/", projectRoot), prefix = "") => {
   const paths = []
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
-      paths.push(
-        ...(await listPagePaths(new URL(entry.name + "/", dir), prefix + entry.name + "/")),
-      )
+      paths.push(...(await getPagePaths(new URL(entry.name + "/", dir), prefix + entry.name + "/")))
     } else if (entry.name.endsWith(".astro")) {
       const name = entry.name.slice(0, -".astro".length)
       if (name === "404" || name === "500") continue
@@ -203,7 +201,7 @@ export function siteFilesDevPlugin() {
       }
       server.middlewares.use(
         "/sitemap.xml",
-        serve("application/xml; charset=utf-8", async () => buildSitemap(await listPagePaths())),
+        serve("application/xml; charset=utf-8", async () => buildSitemap(await getPagePaths())),
       )
     },
   }

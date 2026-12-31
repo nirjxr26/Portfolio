@@ -33,4 +33,4 @@ const validateNotes = (data: Note[]): Note[] => {
 
 export const notes: Note[] = validateNotes(notesData)
 
-export const noteHref = (note: Note) => `/notes/${note.slug}/`
+export const getNoteHref = (note: Note) => `/notes/${note.slug}/`

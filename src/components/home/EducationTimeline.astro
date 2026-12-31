@@ -1,5 +1,6 @@
 ---
 import type { EducationEntry } from "../../data/education"
+import TextLink from "../ui/TextLink.astro"
 import "../../styles/components/timeline.css"
 
 interface Props {
@@ -10,41 +11,36 @@ const { entries } = Astro.props
 ---
 
 <ol class="timeline">
-  {entries.map((item) => (
+  {entries.map((entry) => (
     <li class="timeline-item">
       <span class="timeline-dot" aria-hidden="true" />
       <div class="timeline-text">
-        <p class="degree">
-          <strong>{item.degree}</strong>
+        <p class="timeline-degree">
+          <strong>{entry.degree}</strong>
         </p>
-        <span class="school">
-          {item.school &&
-            (item.schoolUrl ? (
-              <a
-                class="text-link plain"
-                href={item.schoolUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {item.school}
-              </a>
+        <span class="timeline-school">
+          {entry.school &&
+            (entry.schoolUrl ? (
+              <TextLink href={entry.schoolUrl} plain>
+                {entry.school}
+              </TextLink>
             ) : (
-              item.school
+              entry.school
             ))}
-          {item.school && (
-            <span class="school-separator" aria-hidden="true">
+          {entry.school && (
+            <span class="timeline-school-separator" aria-hidden="true">
               |
             </span>
           )}
-          {item.isCurrent ? (
-            <span class="current-status">Currently</span>
+          {entry.isCurrent ? (
+            <span class="timeline-status">Currently</span>
           ) : (
             <span class="timeline-period">
-              {item.start}–{item.end}
+              {entry.start}–{entry.end}
             </span>
           )}
         </span>
-        {item.cgpa && <span class="cgpa">CGPA: {item.cgpa}</span>}
+        {entry.cgpa && <span class="timeline-cgpa">CGPA: {entry.cgpa}</span>}
       </div>
     </li>
   ))}

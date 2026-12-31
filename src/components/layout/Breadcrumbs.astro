@@ -1,11 +1,7 @@
 ---
+import type { BreadcrumbItem } from "../../lib/page"
 import TextLink from "../ui/TextLink.astro"
 import "../../styles/components/breadcrumbs.css"
-
-export interface BreadcrumbItem {
-  label: string
-  href?: string
-}
 
 interface Props {
   items: BreadcrumbItem[]
@@ -14,10 +10,10 @@ interface Props {
 const { items } = Astro.props
 ---
 
-<nav class="crumbs" aria-label="Breadcrumb">
-  <span class="crumbs-name">Navigation</span>
-  <div class="crumbs-path">
-    <span class="crumbs-prefix" aria-hidden="true">
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <span class="breadcrumbs-name">Navigation</span>
+  <div class="breadcrumbs-path">
+    <span class="breadcrumbs-prefix" aria-hidden="true">
       ~ /
     </span>
     <ol>
@@ -26,7 +22,7 @@ const { items } = Astro.props
         return (
           <li>
             {index > 0 && (
-              <span class="crumbs-sep" aria-hidden="true">
+              <span class="breadcrumbs-separator" aria-hidden="true">
                 /
               </span>
             )}

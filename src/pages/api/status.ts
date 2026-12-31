@@ -1,7 +1,7 @@
-import { jsonResponse } from "../../lib/json"
+import { createJsonResponse } from "../../lib/json"
 
 export async function GET() {
-  return jsonResponse({
+  return createJsonResponse({
     status: "ok",
     service: "nirjar.me",
     kind: "build-info",

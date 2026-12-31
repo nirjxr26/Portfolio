@@ -5,4 +5,8 @@ const DATE_FORMAT = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 })
 
-export const formatDate = (iso: string): string => DATE_FORMAT.format(new Date(iso + "T00:00:00Z"))
+const toDate = (iso: string) => new Date(iso + "T00:00:00Z")
+
+export const formatDate = (iso: string): string => DATE_FORMAT.format(toDate(iso))
+
+export const formatRssDate = (iso: string): string => toDate(iso).toUTCString()

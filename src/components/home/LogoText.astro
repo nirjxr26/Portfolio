@@ -13,7 +13,7 @@ interface Props {
 const { src, alt, width, height, class: className, loading = "lazy" } = Astro.props
 ---
 
-<div class={className ? `logo-text ${className}` : "logo-text"}>
+<div class:list={["logo-text", className]}>
   <div class="logo-text-logo">
     <img
       src={src}

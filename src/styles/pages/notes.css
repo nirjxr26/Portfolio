@@ -36,9 +36,9 @@
   margin: 0.75rem 0 0;
   padding: 0.75rem 1rem;
   overflow-x: auto;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
-  background: #f7f7f8;
+  background: var(--surface-subtle);
   color: var(--ink);
   font-size: 0.75rem;
   line-height: 1.7;
@@ -47,7 +47,6 @@
 .note pre code {
   display: block;
   padding: 0;
-  font-family: "TX-02-Data";
   font-size: inherit;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -59,54 +58,105 @@
 .note th code {
   padding: 0.1em 0.35em;
   border-radius: 4px;
-  background: #f3f4f6;
-  font-family: "TX-02-Data";
+  background: var(--surface-muted);
   font-size: 0.85em;
 }
 
 .note table {
   width: 100%;
   margin: 0.75rem 0 0;
-  border-collapse: collapse;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 0.95em;
+  text-align: left;
 }
 
 .note th,
 .note td {
   padding: 0.55rem 0.75rem;
-  border: 1px solid var(--hairline);
+  border: 0;
+  border-right: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   text-align: left;
   vertical-align: top;
+  overflow-wrap: anywhere;
 }
 
-.note th {
-  background: #f7f7f8;
-  font-weight: 600;
+.note th:last-child,
+.note td:last-child {
+  border-right: 0;
+}
+
+.note tbody tr:last-child th,
+.note tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.note thead th {
+  background: var(--surface-subtle);
+  border-bottom-color: color-mix(in srgb, var(--ink) 28%, transparent);
   color: var(--ink);
+  font-weight: 700;
 }
 
-.note .games {
+.note tbody th {
+  width: 32%;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.note .games-tables {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-lg);
+  align-items: stretch;
+  margin-top: 0.75rem;
+}
+
+.note .games-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: var(--space-lg);
 }
 
-.note .game-row {
+.note .games-table {
+  width: 100%;
+  margin: 0;
+}
+
+.note .game-names {
   display: grid;
-  grid-template-columns: 1fr;
   gap: 0.45rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.note .game-row li + li {
-  margin-top: 0;
-}
-
-.note .game-row li {
+.note .game-names li {
   display: flex;
   gap: 0.5rem;
   min-width: 0;
   color: var(--ink);
   line-height: 1.35;
+}
+
+@media (max-width: 800px) {
+  .note th,
+  .note td {
+    padding: 0.45rem 0.55rem;
+  }
+
+  .note tbody th {
+    width: 38%;
+  }
+
+  .note .games-tables {
+    grid-template-columns: 1fr;
+  }
+
+  .note .games-column + .games-column {
+    margin-top: var(--space-lg);
+  }
 }

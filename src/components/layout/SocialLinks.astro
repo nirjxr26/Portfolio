@@ -1,25 +1,19 @@
 ---
-import { socialIcons } from "../../data/socials"
-
-interface Props {
-  class?: string
-}
-
-const { class: className } = Astro.props
+import { socialLinks } from "../../data/socials"
+import { getExternalLinkAttributes } from "../../lib/url"
+import "../../styles/components/social-links.css"
 ---
 
-<nav class={className} aria-label="Social links">
-  {socialIcons.map((social) => (
+<nav class="social-links" aria-label="Social links">
+  {socialLinks.map((social) => (
     <a
-      class:list={[social.stroke && "icon-outline"]}
+      class:list={[social.outline && "social-link-outline"]}
       href={social.href}
-      aria-label={social.ariaLabel}
-      {...(social.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      aria-label={social.label}
+      {...getExternalLinkAttributes(social.href)}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        {social.paths.map((path) => (
-          <path d={path} />
-        ))}
+        <path d={social.iconPath} />
       </svg>
     </a>
   ))}

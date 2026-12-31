@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro"
-import { pageTitle } from "../../data/site"
+import { formatPageTitle } from "../../data/site"
 import TextLink from "../ui/TextLink.astro"
 import "../../styles/pages/error.css"
 
@@ -13,14 +13,14 @@ const { code, message } = Astro.props
 ---
 
 <BaseLayout
-  title={pageTitle(code)}
+  title={formatPageTitle(code)}
   description={message}
   variant="error"
   robots="noindex, nofollow"
 >
-  <div class="error">
+  <div class="error-content">
     <h1 class="page-title">{code}</h1>
-    <p class="intro">{message}</p>
+    <p class="page-intro">{message}</p>
     <p>
       <TextLink href="/">Go to Home</TextLink> or{" "}
       <TextLink href="/projects/" trailing=".">

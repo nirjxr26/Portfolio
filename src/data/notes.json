@@ -2,7 +2,7 @@
   {
     "slug": "games-ive-played",
     "title": "Games I've Played",
-    "description": "Here's each and every game I played.",
+    "description": "Every game I have played.",
     "publishedDate": "2026-12-19",
     "modifiedDate": "2026-12-19",
     "category": "Games"
@@ -18,7 +18,7 @@
   {
     "slug": "pretty-is-not-the-same-as-clear",
     "title": "Pretty Is Not the Same as Clear",
-    "description": "A note on why clarity matters more than visual appeal in website or portfolio.",
+    "description": "A note on why clarity matters more than visual appeal in a website or portfolio.",
     "publishedDate": "2026-12-03",
     "modifiedDate": "2026-12-06",
     "category": "Design"

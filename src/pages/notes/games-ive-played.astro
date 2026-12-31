@@ -1,94 +1,124 @@
 ---
 import NoteLayout from "../../layouts/NoteLayout.astro"
 
-interface Game {
-  title: string
-}
-
-const gameGroups: Game[][] = [
-  // Rockstar Games
+const gameColumns = [
   [
-    { title: "GTA III" },
-    { title: "GTA: Vice City" },
-    { title: "GTA: San Andreas" },
-    { title: "GTA IV" },
-    { title: "GTA Online" },
-    { title: "Red Dead Redemption 2" },
-    { title: "GTA: The Trilogy - The Definitive Edition" },
-    { title: "GTA V (Enhanced)" },
+    {
+      label: "Rockstar",
+      games: ["GTA III", "Vice City", "San Andreas", "GTA IV", "GTA V", "Red Dead Redemption 2"],
+    },
+    {
+      label: "Call of Duty",
+      games: [
+        "Modern Warfare",
+        "Modern Warfare 2",
+        "Modern Warfare 3",
+        "Black Ops",
+        "Black Ops II",
+        "Black Ops III",
+        "World at War",
+        "Ghosts",
+        "Advanced Warfare",
+      ],
+    },
+    {
+      label: "Far Cry",
+      games: ["Far Cry 3", "Far Cry 4", "Far Cry 5"],
+    },
+    {
+      label: "Just Cause",
+      games: ["Just Cause 2", "Just Cause 3"],
+    },
+    {
+      label: "Watch Dogs",
+      games: ["Watch Dogs", "Watch Dogs 2"],
+    },
+    {
+      label: "Prince of Persia",
+      games: ["Prince of Persia", "The Forgotten Sands"],
+    },
+    {
+      label: "Tomb Raider",
+      games: ["Rise of the Tomb Raider", "Shadow of the Tomb Raider"],
+    },
   ],
-  // COD
   [
-    { title: "COD 4: Modern Warfare" },
-    { title: "COD: World at War" },
-    { title: "COD: Modern Warfare 2" },
-    { title: "COD: Black Ops" },
-    { title: "COD: Modern Warfare 3" },
-    { title: "COD: Black Ops II" },
-    { title: "COD: Ghosts" },
-    { title: "COD: Advanced Warfare" },
-    { title: "COD: Black Ops III" },
-  ],
-  // Resident Evil
-  [
-    { title: "Resident Evil 5" },
-    { title: "Resident Evil: Revelations" },
-    { title: "Resident Evil 6" },
-    { title: "Resident Evil: Revelations 2" },
-    { title: "Resident Evil 7: Biohazard" },
-    { title: "Resident Evil 2 (Remake)" },
-    { title: "Resident Evil 3: Nemesis (Remake)" },
-    { title: "Resident Evil Village" },
-    { title: "Resident Evil 4 (Remake)" },
-  ],
-  // Tomb Raider
-  [{ title: "Rise of the Tomb Raider" }, { title: "Shadow of the Tomb Raider" }],
-  // Far Cry
-  [{ title: "Far Cry 3" }, { title: "Far Cry 4" }, { title: "Far Cry 5" }],
-  // The Last of Us
-  [{ title: "The Last of Us Part II" }, { title: "The Last of Us Part I" }],
-  // Racing
-  [
-    { title: "Need for Speed: Most Wanted" },
-    { title: "Forza Horizon 5" },
-    { title: "Forza Horizon 6" },
-  ],
-  // Prince of Persia
-  [{ title: "Prince of Persia" }, { title: "Prince of Persia: The Forgotten Sands" }],
-  // Watch Dogs
-  [{ title: "Watch Dogs" }, { title: "Watch Dogs 2" }],
-  // Just Cause
-  [{ title: "Just Cause 2" }, { title: "Just Cause 3" }],
-  // Open-World Action
-  [{ title: "Days Gone" }, { title: "Ghost of Tsushima" }, { title: "Dying Light: The Beast" }],
-  // Prototype
-  [{ title: "Prototype" }, { title: "Prototype 2" }],
-  // Total Overdose
-  [{ title: "Total Overdose" }],
-  // Project I.G.I.
-  [{ title: "Project I.G.I." }, { title: "Project I.G.I. 2: Covert Strike" }],
-  // Assassin's Creed
-  [
-    { title: "Assassin's Creed: Brotherhood" },
-    { title: "Assassin's Creed: Revelations" },
-    { title: "Assassin's Creed IV: Black Flag" },
-    { title: "Assassin's Creed Unity" },
-    { title: "Assassin's Creed Syndicate" },
+    {
+      label: "Resident Evil",
+      games: [
+        "2 (Remake)",
+        "3 (Remake)",
+        "4 (Remake)",
+        "5",
+        "6",
+        "7: Biohazard",
+        "Village",
+        "Revelations",
+        "Revelations 2",
+      ],
+    },
+    {
+      label: "Assassin's Creed",
+      games: ["Brotherhood", "Revelations", "IV: Black Flag", "Unity", "Syndicate"],
+    },
+    {
+      label: "The Last of Us",
+      games: ["The Last of Us Part I", "The Last of Us Part II"],
+    },
+    {
+      label: "Prototype",
+      games: ["Prototype", "Prototype 2"],
+    },
+    {
+      label: "Project I.G.I.",
+      games: ["Project I.G.I.", "I.G.I. 2: Covert Strike"],
+    },
+    {
+      label: "Forza Horizon",
+      games: ["Forza Horizon 5", "Forza Horizon 6"],
+    },
+    {
+      label: "Other",
+      games: [
+        "Ghost of Tsushima",
+        "Days Gone",
+        "Dying Light: The Beast",
+        "Total Overdose",
+        "Need for Speed: Most Wanted",
+      ],
+    },
   ],
 ]
 ---
 
 <NoteLayout>
-  <div class="games">
-    {gameGroups.map((games) => (
-      <ul class="game-row">
-        {games.map((game) => (
-          <li>
-            <span aria-hidden="true">-</span>
-            <span>{game.title}</span>
-          </li>
+  <div class="games-tables">
+    {gameColumns.map((groups) => (
+      <div class="games-column">
+        {groups.map(({ label, games }) => (
+          <table class="games-table">
+            <thead>
+              <tr>
+                <th scope="col">{label}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <ul class="game-names">
+                    {games.map((game) => (
+                      <li>
+                        <span aria-hidden="true">-</span>
+                        <span>{game}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         ))}
-      </ul>
+      </div>
     ))}
   </div>
 </NoteLayout>

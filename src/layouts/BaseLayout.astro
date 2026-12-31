@@ -2,9 +2,9 @@
 import "../styles/global.css"
 import Breadcrumbs from "../components/layout/Breadcrumbs.astro"
 import Sidebar from "../components/layout/Sidebar.astro"
-import type { BreadcrumbItem } from "../components/layout/Breadcrumbs.astro"
 import TextLink from "../components/ui/TextLink.astro"
-import { SITE_DESCRIPTION, SITE_NAME } from "../data/site"
+import { FOOTER_LINKS, SITE_DESCRIPTION, SITE_NAME } from "../data/site"
+import type { BreadcrumbItem } from "../lib/page"
 import { createStructuredData } from "../lib/structured-data"
 import DocumentLayout from "./DocumentLayout.astro"
 
@@ -17,7 +17,6 @@ interface Props {
   headline?: string
   datePublished?: string
   dateModified?: string
-  codeRepository?: string
   robots?: string
 }
 
@@ -30,29 +29,22 @@ const {
   headline,
   datePublished,
   dateModified,
-  codeRepository,
   robots,
 } = Astro.props
 const year = new Date().getFullYear()
+const isErrorPage = variant === "error"
 // Error pages have no sidebar or footer and canonicalise to the home page.
-const showRailAndFooter = variant === "page"
-const canonicalURL = new URL(showRailAndFooter ? Astro.url.pathname : "/", Astro.site)
-const siteURL = new URL("/", Astro.site).href
-const structuredData = createStructuredData(siteURL, {
+const canonicalURL = new URL(isErrorPage ? "/" : Astro.url.pathname, Astro.site).href
+const structuredData = createStructuredData({
   title,
   description,
-  url: canonicalURL.href,
+  url: canonicalURL,
   type: schemaType,
   headline,
   datePublished,
   dateModified,
-  codeRepository,
-  breadcrumbs: showRailAndFooter ? breadcrumbs : undefined,
+  breadcrumbs: isErrorPage ? undefined : breadcrumbs,
 })
-const footerLinks = [
-  { label: "Resume", href: "/resume/" },
-  { label: "RSS", href: "/rss.xml" },
-]
 ---
 
 <DocumentLayout
@@ -76,28 +68,31 @@ const footerLinks = [
     />
     <script src="/register-sw.js" defer></script>
   </Fragment>
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
   <div class="layout">
-    {showRailAndFooter && <Sidebar />}
-    <main class:list={[!showRailAndFooter && "page-error"]}>
+    {!isErrorPage && <Sidebar />}
+    <main id="main-content" tabindex="-1" class:list={[isErrorPage && "page-error"]}>
       <div class="page-body">
         <slot />
       </div>
-      {showRailAndFooter && (
-        <footer class="crumbs-foot">
+      {!isErrorPage && (
+        <footer class="breadcrumbs-footer">
           <Breadcrumbs items={breadcrumbs} />
         </footer>
       )}
     </main>
-    {showRailAndFooter && (
-      <div class="site-foot">
-        <div class="foot-bar">
+    {!isErrorPage && (
+      <div class="site-footer">
+        <div class="footer-bar">
           <span>
             © {year} {SITE_NAME}. All rights reserved.
           </span>
           <span>
-            {footerLinks.map((link) => (
+            {FOOTER_LINKS.map((link) => (
               <>
-                <span class="foot-sep" aria-hidden="true">
+                <span class="footer-separator" aria-hidden="true">
                   |
                 </span>
                 <TextLink href={link.href}>{link.label}</TextLink>

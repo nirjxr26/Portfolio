@@ -1,12 +1,12 @@
-import { notes, noteHref, type Note } from "../data/notes"
-import { SITE_URL } from "../data/site"
+import { getNoteHref, notes, type Note } from "../data/notes"
+import { absoluteUrl } from "../data/site"
 
-export const sortedNotes = (): Note[] =>
+export const getSortedNotes = (): Note[] =>
   [...notes].sort((a, b) => b.publishedDate.localeCompare(a.publishedDate))
 
-export const noteUrl = (note: Note): string => new URL(noteHref(note), SITE_URL).href
+export const getNoteUrl = (note: Note): string => absoluteUrl(getNoteHref(note))
 
-export const latestModified = (): string | undefined =>
+export const getLatestNoteModifiedDate = (): string | undefined =>
   notes
     .map((note) => note.modifiedDate)
     .sort()

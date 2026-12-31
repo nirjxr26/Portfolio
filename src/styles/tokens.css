@@ -22,6 +22,9 @@
   --space-xl: 2.75rem;
   --line-soft: rgba(29, 29, 31, 0.12);
   --link-soft: rgba(26, 95, 180, 0.5);
+  --surface-subtle: #f7f7f8;
+  --surface-muted: #f3f4f6;
+  --border-subtle: #e5e7eb;
   --timeline-dot: #c7c7cb;
 }
 

@@ -53,6 +53,16 @@ test("production pages keep their main landmark and restrictive policy", () => {
   }
 })
 
+test("keyboard users get a skip link before the page content", () => {
+  for (const page of [home, projects, note, notFound]) {
+    const skipLink = page.indexOf('class="skip-link"')
+    const layout = page.indexOf('class="layout"')
+    assert.ok(skipLink >= 0 && skipLink < layout)
+    assert.ok(page.includes('href="#main-content"'))
+    assert.match(page, /<main id="main-content" tabindex="-1"/)
+  }
+})
+
 test("featured project links resolve to distinct project entries", () => {
   for (const name of ["Bastion", "Trace"]) {
     assert.ok(home.includes(`/projects/#${name.toLowerCase()}`))
@@ -99,9 +109,9 @@ test("SEO metadata and crawler files identify both pages", () => {
   assert.doesNotMatch(sitemap, /404|index\.md|robots\.txt/)
   assert.match(notFound, /<h1 class="page-title">404<\/h1>/)
   assert.ok(notFound.includes('href="/projects/"'))
-  assert.doesNotMatch(notFound, /<aside class="rail"/)
-  assert.ok(home.includes("socials"))
-  assert.ok(projects.includes("socials"))
+  assert.doesNotMatch(notFound, /<aside\b/)
+  assert.ok(home.includes('class="social-links"'))
+  assert.ok(projects.includes('class="social-links"'))
   assert.match(notFound, /class="layout"/)
   assert.doesNotMatch(notFound, /layout-single/)
   assert.match(notFound, /class="page-error"/)
@@ -144,8 +154,12 @@ test("resume PDF is built, shown inline on the resume page, and linked from the 
   assert.ok(projects.includes('href="/resume/"'))
   assert.ok(resumePage.includes('src="/resume.pdf"'))
   assert.ok(resumePage.includes('href="/resume.pdf"'))
+  assert.ok(resumePage.includes('href="/resume.pdf" download'))
+  assert.match(resumePage, />\s*Open PDF\s*<\/a>/)
+  assert.match(resumePage, />\s*Download PDF\s*<\/a>/)
+  assert.ok(resumePage.includes("resume-bar"))
   assert.ok(resumePage.includes("resume-frame"))
-  assert.doesNotMatch(resumePage, /page-title|foot-bar|breadcrumbs/)
+  assert.doesNotMatch(resumePage, /page-title|footer-bar|breadcrumbs/)
 })
 
 test("education entries link to official university websites", () => {
@@ -159,6 +173,7 @@ test("unused fonts and education logos are not deployed", async () => {
     "../../dist/fonts/Teko-Bold.ttf",
     "../../dist/fonts/Teko-SemiBold.ttf",
     "../../dist/fonts/f-m100.woff2",
+    "../../dist/fonts/TX-02-Data.woff2",
     "../../dist/assets/education/charusat.png",
     "../../dist/assets/education/charusat.webp",
     "../../dist/assets/education/gls.webp",
@@ -180,66 +195,83 @@ test("home links to the standalone published note page", async () => {
     /href="\/notes\/games-ive-played"/,
   )
   assert.ok(gamesNote.includes('<h1 class="note-title">Games I&#39;ve Played</h1>'))
-  assert.doesNotMatch(gamesNote, /<h3>|Open-World Action|Survival Horror|Racing|Total:/)
+  assert.doesNotMatch(gamesNote, /<h3>|Survival Horror|Total:/)
   assert.doesNotMatch(gamesNote, /<figcaption>/)
-  assert.equal((gamesNote.match(/class="games"/g) || []).length, 1)
-  assert.equal((gamesNote.match(/class="game-row"/g) || []).length, 15)
+  assert.equal((gamesNote.match(/<table class="games-table">/g) || []).length, 14)
+  const groupHeaders = [...gamesNote.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map((match) =>
+    match[1].trim(),
+  )
+  assert.equal(groupHeaders.length, 14)
+  assert.ok(groupHeaders.includes("Rockstar"))
+  assert.ok(groupHeaders.includes("Far Cry"))
+  assert.ok(groupHeaders.includes("Forza Horizon"))
+  assert.ok(groupHeaders.includes("Other"))
+  assert.ok(groupHeaders.some((header) => header.startsWith("Assassin")))
+  assert.ok(!gamesNote.includes('<th scope="col">Games I'))
+  assert.equal((gamesNote.match(/scope="row"/g) || []).length, 0)
+  assert.equal((gamesNote.match(/<tr>/g) || []).length, 28)
+  assert.equal((gamesNote.match(/class="game-names"/g) || []).length, 14)
+  assert.equal((gamesNote.match(/class="games-column"/g) || []).length, 2)
+  const gameLists = [...gamesNote.matchAll(/<ul class="game-names">([\s\S]*?)<\/ul>/g)]
+  assert.equal(
+    gameLists.reduce((count, match) => count + (match[1].match(/<li>/g) || []).length, 0),
+    53,
+  )
+  assert.doesNotMatch(gamesNote, /game-list|game-group|GTA Online|Trilogy|GTA: Vice City/)
   const order = [
     "GTA III",
-    "GTA: Vice City",
-    "GTA: San Andreas",
+    "Vice City",
+    "San Andreas",
     "GTA IV",
-    "GTA Online",
+    "GTA V",
     "Red Dead Redemption 2",
-    "GTA: The Trilogy - The Definitive Edition",
-    "GTA V (Enhanced)",
-    "COD 4: Modern Warfare",
-    "COD: World at War",
-    "COD: Modern Warfare 2",
-    "COD: Black Ops",
-    "COD: Modern Warfare 3",
-    "COD: Black Ops II",
-    "COD: Ghosts",
-    "COD: Advanced Warfare",
-    "COD: Black Ops III",
-    "Resident Evil 5",
-    "Resident Evil: Revelations",
-    "Resident Evil 6",
-    "Resident Evil: Revelations 2",
-    "Resident Evil 7: Biohazard",
-    "Resident Evil 2 (Remake)",
-    "Resident Evil 3: Nemesis (Remake)",
-    "Resident Evil Village",
-    "Resident Evil 4 (Remake)",
-    "Rise of the Tomb Raider",
-    "Shadow of the Tomb Raider",
+    "Modern Warfare",
+    "Modern Warfare 2",
+    "Modern Warfare 3",
+    "Black Ops",
+    "Black Ops II",
+    "Black Ops III",
+    "World at War",
+    "Ghosts",
+    "Advanced Warfare",
     "Far Cry 3",
     "Far Cry 4",
     "Far Cry 5",
-    "The Last of Us Part II",
-    "The Last of Us Part I",
-    "Need for Speed: Most Wanted",
-    "Forza Horizon 5",
-    "Forza Horizon 6",
-    "Prince of Persia",
-    "Prince of Persia: The Forgotten Sands",
-    "Watch Dogs",
-    "Watch Dogs 2",
     "Just Cause 2",
     "Just Cause 3",
-    "Days Gone",
-    "Ghost of Tsushima",
-    "Dying Light: The Beast",
+    "Watch Dogs",
+    "Watch Dogs 2",
+    "Prince of Persia",
+    "The Forgotten Sands",
+    "Rise of the Tomb Raider",
+    "Shadow of the Tomb Raider",
+    "2 (Remake)",
+    "3 (Remake)",
+    "4 (Remake)",
+    "5",
+    "6",
+    "7: Biohazard",
+    "Village",
+    "Revelations",
+    "Revelations 2",
+    "Brotherhood",
+    "Revelations",
+    "IV: Black Flag",
+    "Unity",
+    "Syndicate",
+    "The Last of Us Part I",
+    "The Last of Us Part II",
     "Prototype",
     "Prototype 2",
-    "Total Overdose",
     "Project I.G.I.",
-    "Project I.G.I. 2: Covert Strike",
-    "Assassin's Creed: Brotherhood",
-    "Assassin's Creed: Revelations",
-    "Assassin's Creed IV: Black Flag",
-    "Assassin's Creed Unity",
-    "Assassin's Creed Syndicate",
+    "I.G.I. 2: Covert Strike",
+    "Forza Horizon 5",
+    "Forza Horizon 6",
+    "Ghost of Tsushima",
+    "Days Gone",
+    "Dying Light: The Beast",
+    "Total Overdose",
+    "Need for Speed: Most Wanted",
   ]
   let cursor = 0
   for (const title of order) {
@@ -259,6 +291,12 @@ test("home links to the standalone published note page", async () => {
   assert.ok(
     note.replace(/\s+/g, " ").includes("rather build something that answers their questions first"),
   )
+  const noteText = note
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,])/g, "$1")
+  assert.ok(noteText.includes("I did the same thing with my old website."))
+  assert.ok(noteText.includes("Astro, a framework designed for"))
   assert.ok(
     sitemap.includes("<loc>https://www.nirjar.me/notes/pretty-is-not-the-same-as-clear/</loc>"),
   )
@@ -267,16 +305,16 @@ test("home links to the standalone published note page", async () => {
 
 test("content pages show breadcrumbs above the shared footer separator", () => {
   for (const page of [home, projects, note]) {
-    const breadcrumbs = page.indexOf('class="crumbs"')
-    const footerBar = page.indexOf('class="foot-bar"')
+    const breadcrumbs = page.indexOf('class="breadcrumbs"')
+    const footerBar = page.indexOf('class="footer-bar"')
     assert.ok(breadcrumbs >= 0)
     assert.ok(footerBar > breadcrumbs)
     assert.ok(page.includes('aria-label="Breadcrumb"'))
-    assert.ok(page.includes('<span class="crumbs-name">Navigation</span>'))
-    assert.match(page, /<span class="crumbs-prefix" aria-hidden="true">\s*~ \/[^<]*<\/span>/)
+    assert.ok(page.includes('<span class="breadcrumbs-name">Navigation</span>'))
+    assert.match(page, /<span class="breadcrumbs-prefix" aria-hidden="true">\s*~ \/[^<]*<\/span>/)
   }
   assert.doesNotMatch(note, /href="\/notes"/)
-  assert.doesNotMatch(notFound, /breadcrumbs|foot-bar/)
+  assert.doesNotMatch(notFound, /breadcrumbs|footer-bar/)
 })
 
 test("pages expose robots meta, with noindex on the 404 page", () => {

@@ -9,6 +9,8 @@ test("every page uses the index main width token", () => {
     /\.layout\s*{[^}]*grid-template-columns:\s*var\(--side-width\) minmax\(0, var\(--main-width\)\)/,
   )
   assert.match(css, /--side-width:\s*5rem/)
+  assert.match(css, /\.page-error\s*{[^}]*grid-column:\s*2;[^}]*width:\s*100%;/)
+  assert.doesNotMatch(css, /\.page-error\s*{[^}]*width:\s*min\(100%, var\(--main-width\)\)/)
   assert.match(css, /\.page-error\s*{[^}]*height:\s*calc\(100dvh - 4rem\)/)
   assert.match(css, /body \{[^}]*padding-top: 2rem;/)
   assert.match(css, /\.layout \{[^}]*padding-bottom: 0\.25rem;/)
@@ -24,7 +26,30 @@ test("every page uses the index main width token", () => {
   assert.match(css, /body \{[^}]*overflow-x: clip;/)
   assert.doesNotMatch(css, /content:\s*attr\(href\)/)
   assert.match(css, /body \{[^}]*overflow-y: auto;/)
-  assert.match(css, /\.side \{[^}]*grid-row: 1 \/ -1;/)
+  assert.match(css, /\.sidebar \{[^}]*grid-row: 1 \/ -1;/)
+  assert.doesNotMatch(css, /TX-02-Data/)
+  assert.match(css, /--surface-subtle:\s*#f7f7f8/)
+  assert.match(css, /--surface-muted:\s*#f3f4f6/)
+  assert.match(css, /--border-subtle:\s*#e5e7eb/)
+  assert.match(css, /\.note th,\s*\.note td \{[^}]*overflow-wrap: anywhere;/)
+  assert.match(
+    css,
+    /\.note table \{[^}]*border: 1px solid color-mix\(in srgb, var\(--ink\) 28%, transparent\);[^}]*border-collapse: separate;/,
+  )
+  assert.match(
+    css,
+    /\.note thead th \{[^}]*background: var\(--surface-subtle\);[^}]*border-bottom-color: color-mix\(in srgb, var\(--ink\) 28%, transparent\);[^}]*font-weight: 700;/,
+  )
+  assert.match(css, /\.note tbody th \{[^}]*width: 32%;/)
+  assert.match(
+    css,
+    /\.note \.games-tables \{[^}]*display: grid;[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/,
+  )
+  assert.match(
+    css,
+    /\.note \.games-column \{[^}]*display: flex;[^}]*justify-content: space-between;/,
+  )
+  assert.match(css, /\.note \.game-names li \{[^}]*display: flex;/)
 })
 
 test("hover URL previews derive from href without duplicated data attributes", () => {
@@ -38,6 +63,14 @@ test("hover URL previews derive from href without duplicated data attributes", (
   assert.doesNotMatch(projects, /data-url=/)
   assert.doesNotMatch(css, /content:\s*attr\(href\)/)
   assert.doesNotMatch(css, /data-url/)
+})
+
+test("keyboard focus styles stay visible across light, dark and resume surfaces", () => {
+  assert.match(css, /a:focus-visible \{[^}]*outline: 2px solid var\(--link\);/)
+  assert.match(css, /\.skip-link:focus-visible \{[^}]*outline: 2px solid var\(--link\);/)
+  assert.match(css, /\.skip-link:focus-visible \{[^}]*transform: translateY\(0\);/)
+  assert.match(css, /\.resume-frame:focus-visible \{[^}]*outline: 2px solid var\(--link\);/)
+  assert.match(css, /\.sidebar a:focus-visible \{[^}]*outline-color: #fff;/)
 })
 
 test("built css guards against horizontal overflow", () => {
@@ -64,15 +97,15 @@ test("built css guards against horizontal overflow", () => {
   assert.match(css, /\.layout \{[^}]*min-height: 100svh;/)
   assert.match(css, /body \{[^}]*min-height: 100svh;/)
   assert.match(css, /\.layout \{[^}]*min-height: 100vh;[^}]*min-height: 100svh;/)
-  assert.match(css, /\.side \{[^}]*justify-content: space-between;/)
+  assert.match(css, /\.sidebar \{[^}]*justify-content: space-between;/)
   assert.match(css, /html \{[^}]*height: auto;/)
   assert.match(css, /main \{[^}]*padding-top: 1\.5rem;/)
-  assert.match(css, /\.side \{[^}]*padding: 0\.25rem 0\.5rem;/)
+  assert.match(css, /\.sidebar \{[^}]*padding: 0\.25rem 0\.5rem;/)
   assert.match(css, /main \{[^}]*flex: 1;/)
   assert.match(css, /\.layout \{[^}]*padding-bottom: 0;/)
   assert.match(css, /\.layout \{[^}]*align-items: stretch;/)
-  assert.match(css, /\.foot-bar \{[^}]*flex-direction: column;/)
-  assert.match(css, /\.foot-sep:first-child \{[^}]*display: none;/)
+  assert.match(css, /\.footer-bar \{[^}]*flex-direction: column;/)
+  assert.match(css, /\.footer-separator:first-child \{[^}]*display: none;/)
 })
 
 test("dist stays within size budgets", async () => {
@@ -115,7 +148,8 @@ test("built stylesheets ship every component style", async () => {
       files.map((file) => readFile(new URL("../../dist/_astro/" + file, import.meta.url), "utf8")),
     )
   ).join("\n")
-  for (const selector of [".logo-text", ".logo-text-logo", ".game-row", ".timeline"]) {
+  for (const selector of [".logo-text", ".logo-text-logo", ".note table", ".timeline"]) {
     assert.ok(built.includes(selector), selector)
   }
+  assert.ok(!built.includes("TX-02-Data"))
 })

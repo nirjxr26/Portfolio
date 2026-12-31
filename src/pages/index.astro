@@ -5,26 +5,25 @@ import LogoText from "../components/home/LogoText.astro"
 import Block from "../components/ui/Block.astro"
 import TextLink from "../components/ui/TextLink.astro"
 import { education } from "../data/education"
-import { noteHref, notes } from "../data/notes"
-import { projectAnchor, projects } from "../data/projects"
+import { getNoteHref, notes } from "../data/notes"
+import { getProjectAnchor, projects } from "../data/projects"
 import toolsLogo from "../assets/logos/tools.svg"
 import langsLogo from "../assets/logos/langs.svg"
 import { SITE_HOME_DESCRIPTION } from "../data/site"
 import "../styles/pages/notes-list.css"
 
-const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
-  const project = projects.find((candidate) => candidate.title === name)!
-  return {
+const featuredProjects = projects
+  .filter((project) => project.featured)
+  .map((project) => ({
     ...project,
-    anchor: projectAnchor(project),
-    text: project.summary.replace(new RegExp(`^${project.title}\\s+`), ""),
-  }
-})
+    anchor: getProjectAnchor(project),
+    text: project.summary.replace(`${project.title} `, ""),
+  }))
 ---
 
 <BaseLayout title="Nirjar Goswami" description={SITE_HOME_DESCRIPTION} schemaType="ProfilePage">
   <h1 class="page-title">Nirjar Goswami</h1>
-  <p class="intro">
+  <p class="page-intro">
     Based in Ahmedabad, Gujarat, India, mostly working on DevOps, cloud and cybersecurity. My
     interests are fairly broad: learning how these areas fit together rather than specializing in
     one of them.
@@ -42,11 +41,8 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
         I've worked with DevOps tools such as Docker, Kubernetes, Argo CD, Jenkins, GitHub Actions,
         Ansible and Helm. For monitoring I use Prometheus, Grafana, Datadog and OpenTelemetry, for
         logging the ELK Stack and Loki, and for supply chain security Cosign, Trivy and Renovate. On
-        the MLOps side, I've used{" "}
-        <TextLink href="https://mlflow.org" external>
-          MLflow
-        </TextLink>{" "}
-        for model tracking and automated retraining.
+        the MLOps side, I've used <TextLink href="https://mlflow.org">MLflow</TextLink> for model
+        tracking and automated retraining.
       </p>
       <p>
         In the cloud, I mainly work with AWS across compute, storage, data and delivery: EC2, S3,
@@ -54,26 +50,18 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
         it with Terraform, write YAML configurations for deployments and workloads, secure it across
         the network, data, application, container and workload layers, then validate the posture
         with
-        <TextLink href="https://aws.amazon.com/security-hub/cspm/" external trailing=".">
+        <TextLink href="https://aws.amazon.com/security-hub/cspm/" trailing=".">
           CSPM
         </TextLink>
       </p>
       <p>
         In cybersecurity, I've worked across reconnaissance, enumeration, VAPT, risk assessment and
         reporting, along with laws, regulations and compliance. I'm currently most interested in
-        reverse engineering, where I use{" "}
-        <TextLink href="https://ghidra-sre.org/" external>
-          Ghidra
-        </TextLink>{" "}
+        reverse engineering, where I use <TextLink href="https://ghidra-sre.org/">Ghidra</TextLink>{" "}
         for static analysis and am getting familiar with{" "}
-        <TextLink href="https://x64dbg.com/" external>
-          x64dbg
-        </TextLink>{" "}
-        and{" "}
-        <TextLink href="https://sourceware.org/gdb/" external>
-          GDB
-        </TextLink>{" "}
-        for dynamic analysis of Windows binaries.
+        <TextLink href="https://x64dbg.com/">x64dbg</TextLink> and{" "}
+        <TextLink href="https://sourceware.org/gdb/">GDB</TextLink> for dynamic analysis of Windows
+        binaries.
       </p>
       <p>
         Because most of this runs on Linux, I'm comfortable with the terminal, shell scripting,
@@ -90,18 +78,18 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
       </p>
     ))}
     <p>
-      Besides these, <TextLink href="/projects/#hookdrop">HookDrop</TextLink> is a Go webhook
-      receiver with a GitOps pipeline around it, <TextLink href="/projects/#kost">Kost</TextLink>{" "}
-      finds over-provisioned Kubernetes workloads and tells you how to fix them,{" "}
-      <TextLink href="/projects/#deploylens">DeployLens</TextLink> puts GitHub Actions and AWS
-      CodeDeploy on a single timeline, and <TextLink href="/projects/#parapet">Parapet</TextLink> is
-      a Rust tool that checks a built static site for broken anchors, dead sitemap URLs and CSP hash
-      mismatches.
+      Besides these, I've also built <TextLink href="/projects/#hookdrop">HookDrop</TextLink>, a Go
+      webhook receiver with a GitOps pipeline around it,{" "}
+      <TextLink href="/projects/#kost">Kost</TextLink> finds over-provisioned Kubernetes workloads
+      and tells you how to fix them, <TextLink href="/projects/#deploylens">DeployLens</TextLink>{" "}
+      puts GitHub Actions and AWS CodeDeploy on a single timeline, and{" "}
+      <TextLink href="/projects/#parapet">Parapet</TextLink> is a Rust tool that checks a built
+      static site for broken anchors, dead sitemap URLs and CSP hash mismatches.
     </p>
     <p>
       Read about several other <TextLink href="/projects/">projects</TextLink> I’ve made, or see
       them on{" "}
-      <TextLink href="https://github.com/nirjxr26" external trailing=".">
+      <TextLink href="https://github.com/nirjxr26" trailing=".">
         GitHub
       </TextLink>
     </p>
@@ -154,7 +142,7 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
       These days I like doing things that do their job without the extra weight, and this website is
       one of them. Its job is to show what I can offer, and nothing more, because lately I've become
       seriously allergic to{" "}
-      <TextLink href="https://motherfuckingwebsite.com/" external trailing=".">
+      <TextLink href="https://motherfuckingwebsite.com/" trailing=".">
         obese websites
       </TextLink>
     </p>
@@ -166,7 +154,7 @@ const featuredProjects = (["Bastion", "Trace"] as const).map((name) => {
         .filter((note) => note.slug !== "games-ive-played")
         .map((note) => (
           <p>
-            <TextLink href={noteHref(note)}>{note.title}</TextLink>
+            <TextLink href={getNoteHref(note)}>{note.title}</TextLink>
           </p>
         ))}
     </div>

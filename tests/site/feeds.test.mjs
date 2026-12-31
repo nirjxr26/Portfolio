@@ -44,7 +44,7 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
 
 test("footer mentions RSS right after Resume", () => {
   for (const page of [home, projects, note]) {
-    const footer = page.slice(page.indexOf('class="foot-bar"'))
+    const footer = page.slice(page.indexOf('class="footer-bar"'))
     assert.ok(footer.length > 0)
     const resume = footer.indexOf("Resume")
     const rss = footer.indexOf("RSS")
@@ -56,20 +56,21 @@ test("footer mentions RSS right after Resume", () => {
 
 test("footer bar ends at RSS with no connect links row", () => {
   for (const page of [home, projects, note]) {
-    const footer = page.slice(page.indexOf('class="foot-bar"'))
+    const footer = page.slice(page.indexOf('class="footer-bar"'))
     assert.ok(footer.length > 0)
     assert.doesNotMatch(footer, /footer-links/)
     assert.doesNotMatch(footer, />Email</)
   }
-  assert.ok(home.includes('class="home-link"'))
+  assert.ok(home.includes('class="sidebar-home"'))
   assert.ok(home.includes('aria-label="Home"'))
   assert.doesNotMatch(css, /\.footer-links/)
   assert.match(
     css,
-    /\.intro,\s*\.block p,\s*\.block ul,\s*\.block ol,\s*\.degree \{[^}]*font-family: var\(--font-body\);[^}]*font-size: var\(--font-size-body\);/,
+    /\.page-intro,\s*\.block p,\s*\.block ul,\s*\.block ol,\s*\.timeline-degree \{[^}]*font-family: var\(--font-body\);[^}]*font-size: var\(--font-size-body\);/,
   )
-  assert.match(css, /\.home-link,\s*\.socials a \{[^}]*width: 2\.75rem;[^}]*height: 2\.75rem;/)
+  assert.match(css, /\.sidebar-home \{[^}]*width: 2\.75rem;[^}]*height: 2\.75rem;/)
+  assert.match(css, /\.social-links a \{[^}]*width: 2\.75rem;[^}]*height: 2\.75rem;/)
   assert.match(css, /@media \(max-width: 800px\) \{[\s\S]*?width: 1\.125rem/)
-  assert.match(css, /\.side a:focus-visible \{[^}]*outline-color: #fff;/)
-  assert.match(css, /\.side \{[^}]*padding: 0\.25rem 0\.5rem;/)
+  assert.match(css, /\.sidebar a:focus-visible \{[^}]*outline-color: #fff;/)
+  assert.match(css, /\.sidebar \{[^}]*padding: 0\.25rem 0\.5rem;/)
 })

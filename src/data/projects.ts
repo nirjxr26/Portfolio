@@ -2,6 +2,7 @@ export interface Project {
   title: string
   summary: string
   repo: string
+  featured?: boolean
 }
 
 export const projects: Project[] = [
@@ -10,12 +11,14 @@ export const projects: Project[] = [
     summary:
       "Bastion was specifically made because I wanted to understand how an IAM system works. It is a self-hosted identity & access platform with auth, policy enforcement, MFA, session control and audit logging, backed by an MLOps pipeline for real-time threat detection and automated model retraining, alongside a complete DevSecOps pipeline.",
     repo: "https://github.com/nirjxr26/Bastion",
+    featured: true,
   },
   {
     title: "Trace",
     summary:
       "Trace is a local-first TUI forensic tool for data imaging and retrieval, currently in development, and also my master's project. Evidence is only as useful as the record of who handled it, when, where and why. In our research we did not find a tool that keeps that record in one place with a tamper-evident audit trail, and that is the gap we want to fill.",
     repo: "https://github.com/nirjxr26/Trace",
+    featured: true,
   },
   {
     title: "HookDrop",
@@ -67,5 +70,5 @@ export const projects: Project[] = [
   },
 ]
 
-export const projectAnchor = (project: Project): string =>
+export const getProjectAnchor = (project: Project): string =>
   project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")
