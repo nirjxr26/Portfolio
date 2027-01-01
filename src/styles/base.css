@@ -21,6 +21,10 @@ html {
   background: var(--page-bg);
 }
 
+.no-break {
+  white-space: nowrap;
+}
+
 body {
   height: 100%;
   overflow-y: auto;

@@ -4,6 +4,7 @@ import EducationTimeline from "../components/home/EducationTimeline.astro"
 import LogoText from "../components/home/LogoText.astro"
 import Block from "../components/ui/Block.astro"
 import TextLink from "../components/ui/TextLink.astro"
+import NoBreakText from "../components/ui/NoBreakText.astro"
 import { education } from "../data/education"
 import { getNoteHref, notes } from "../data/notes"
 import { getProjectAnchor, projects } from "../data/projects"
@@ -74,17 +75,19 @@ const featuredProjects = projects
     <p>These are the two projects I put the most effort into and spent most of my time on.</p>
     {featuredProjects.map((project) => (
       <p>
-        <TextLink href={`/projects/#${project.anchor}`}>{project.title}</TextLink> {project.text}
+        <TextLink href={`/projects/#${project.anchor}`}>{project.title}</TextLink>{" "}
+        <NoBreakText text={project.text} />
       </p>
     ))}
     <p>
       Besides these, I've also built <TextLink href="/projects/#hookdrop">HookDrop</TextLink>, a Go
       webhook receiver with a GitOps pipeline around it,{" "}
-      <TextLink href="/projects/#kost">Kost</TextLink> finds over-provisioned Kubernetes workloads
-      and tells you how to fix them, <TextLink href="/projects/#deploylens">DeployLens</TextLink>{" "}
-      puts GitHub Actions and AWS CodeDeploy on a single timeline, and{" "}
-      <TextLink href="/projects/#parapet">Parapet</TextLink> is a Rust tool that checks a built
-      static site for broken anchors, dead sitemap URLs and CSP hash mismatches.
+      <TextLink href="/projects/#kost">Kost</TextLink> finds{" "}
+      <span class="no-break">over-provisioned</span> Kubernetes workloads and tells you how to fix
+      them, <TextLink href="/projects/#deploylens">DeployLens</TextLink> puts GitHub Actions and AWS
+      CodeDeploy on a single timeline, and <TextLink href="/projects/#parapet">Parapet</TextLink> is
+      a Rust tool that checks a built static site for broken anchors, dead sitemap URLs and CSP hash
+      mismatches.
     </p>
     <p>
       Read about several other <TextLink href="/projects/">projects</TextLink> I’ve made, or see
@@ -116,7 +119,8 @@ const featuredProjects = projects
       </p>
       <p>
         I also learnt Bash for scripting, YAML for configuration, while C, C++, C#, Java, &amp; PHP
-        were part of the bachelor syllabus, so I have hands-on experience with all of them.
+        were part of the bachelor syllabus, so I have <span class="no-break">hands-on</span>{" "}
+        experience with all of them.
       </p>
     </LogoText>
   </Block>
