@@ -64,6 +64,6 @@ describe("notes feed helpers", () => {
 
   it("builds absolute note URLs and latest modified date", () => {
     assert.equal(getNoteUrl(notes[0]), "https://www.nirjar.me/notes/" + notes[0].slug + "/")
-    assert.equal(getLatestNoteModifiedDate(), "2026-12-19")
+    assert.equal(getLatestNoteModifiedDate(), "2027-01-01")
   })
 })

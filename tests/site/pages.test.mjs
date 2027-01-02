@@ -5,6 +5,7 @@ import {
   projects,
   note,
   gamesNote,
+  shiftsNote,
   sitemap,
   robots,
   llms,
@@ -184,6 +185,8 @@ test("unused fonts and education logos are not deployed", async () => {
 
 test("home links to the standalone published note page", async () => {
   assert.match(home, /<h2>Notes<\/h2>/)
+  assert.ok(home.includes('href="/notes/eight-shifts-to-watch-in-2027/"'))
+  assert.ok(home.includes("Eight shifts to watch in 2027"))
   assert.ok(home.includes('href="/notes/pretty-is-not-the-same-as-clear/"'))
   assert.ok(home.includes("Pretty Is Not the Same as Clear"))
   assert.ok(home.includes('href="/notes/games-ive-played/"'))
@@ -303,6 +306,77 @@ test("home links to the standalone published note page", async () => {
   assert.ok(llms.includes("Pretty Is Not the Same as Clear"))
 })
 
+test("eight shifts note publishes the article with its sources", () => {
+  assert.ok(shiftsNote.includes('<h1 class="note-title">Eight shifts to watch in 2027</h1>'))
+  assert.ok(!shiftsNote.includes("Nirjar Goswami, January 2027"))
+  assert.ok(shiftsNote.includes('datetime="2027-01-01"'))
+  const shiftsText = shiftsNote.replace(/<[^>]+>/g, "").replace(/\s+/g, " ")
+  assert.ok(
+    shiftsText.includes(
+      "I study computer science, so I did not expect to spend time on interest rates and birth rates.",
+    ),
+  )
+  assert.ok(
+    shiftsText.includes(
+      "These are the eight shifts I am watching, some already here and some only starting.",
+    ),
+  )
+  for (const heading of [
+    "Money costs more",
+    "Degrees are being judged on return",
+    "Families are getting smaller and later",
+    "Weight loss is turning to muscle care",
+    "Smart glasses are challenging the phone",
+    "AI is making proof of authorship matter",
+    "Digital payments need an offline backup",
+    "Globalisation is turning selective",
+    "What I take from it",
+  ]) {
+    assert.ok(
+      [...shiftsNote.matchAll(/<h3>([\s\S]*?)<\/h3>/g)].some(
+        (match) =>
+          match[1]
+            .replace(/<[^>]+>/g, "")
+            .replace(/\s+/g, " ")
+            .trim() === heading,
+      ),
+      heading,
+    )
+  }
+  for (const url of [
+    "https://www.business-standard.com/s/2gBUiTS",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2282525",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2288850",
+    "https://doi.org/10.1016/S2213-8587(23)00119-5",
+    "https://www.nature.com/articles/s41366-026-02118-y",
+    "https://www.counterpointresearch.com/research_portal/global-smart-glasses-model-shipments-tracker-h1-2026-update/",
+    "https://www.nationthailand.com/news/world/40075038",
+    "https://www.wionews.com/world/digital-banking-under-attack-global-central-banks-urge-households-to-keep-emergency-cash-amid-cyber-threats-1798031774290",
+    "https://www.npci.org.in/product/upi/product-statistics",
+  ]) {
+    assert.ok(shiftsNote.includes(`href="${url}"`), url)
+  }
+  assert.doesNotMatch(
+    shiftsText,
+    /\b(?:United States|USA|American|Pew|Federal Reserve|Trump|European Central Bank)\b/i,
+  )
+  for (const evidence of [
+    "4.50 crore students were in higher education in 2023-24",
+    "total fertility rate is 2.0",
+    "11.4% of adults",
+    "UPI processed 25.85 billion transactions in December 2026",
+  ]) {
+    assert.ok(shiftsText.includes(evidence), evidence)
+  }
+  assert.ok(
+    shiftsText.includes("A backup you have never restored is not necessarily a reliable backup."),
+  )
+  assert.ok(
+    sitemap.includes("<loc>https://www.nirjar.me/notes/eight-shifts-to-watch-in-2027/</loc>"),
+  )
+  assert.ok(llms.includes("Eight shifts to watch in 2027"))
+})
+
 test("content pages show breadcrumbs above the shared footer separator", () => {
   for (const page of [home, projects, note]) {
     const breadcrumbs = page.indexOf('class="breadcrumbs"')
@@ -394,7 +468,7 @@ test("every built page keeps one h1 and accessible images and links", async () =
     }
   }
   await walk(new URL("../../dist/", import.meta.url))
-  assert.equal(pages.length, 8)
+  assert.equal(pages.length, 9)
   for (const [path, page] of pages) {
     const headings = (page.match(/<h1\b/g) || []).length
     assert.equal(headings, 1, path)

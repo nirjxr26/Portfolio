@@ -24,6 +24,7 @@ import {
 test("machine services match old-site artefacts", async () => {
   for (const url of [
     "https://www.nirjar.me/",
+    "https://www.nirjar.me/notes/eight-shifts-to-watch-in-2027/",
     "https://www.nirjar.me/notes/games-ive-played/",
     "https://www.nirjar.me/notes/pretty-is-not-the-same-as-clear/",
     "https://www.nirjar.me/notes/teaching-how-to-code-is-broken/",
@@ -32,17 +33,19 @@ test("machine services match old-site artefacts", async () => {
   ]) {
     assert.ok(sitemap.includes("<loc>" + url + "</loc>"), url)
   }
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 6)
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 7)
   for (const url of ["/feed.json", "/rss.xml", "/resume.json", "/api/status", "/api/projects"]) {
     assert.ok(!sitemap.includes("<loc>https://www.nirjar.me" + url + "</loc>"), url)
   }
   assert.doesNotMatch(sitemap, /<changefreq>hourly<\/changefreq>/)
   assert.ok(rss.includes("<generator>nirjar.me prerender</generator>"))
+  assert.ok(rss.includes("<category>Society</category>"))
   assert.ok(rss.includes("<category>Design</category>"))
   assert.equal(feedJson.favicon, "https://www.nirjar.me/favicon.ico?v=6")
-  assert.deepEqual(feedJson.items[0].tags, ["Games"])
-  assert.deepEqual(feedJson.items[1].tags, ["Education"])
-  assert.deepEqual(feedJson.items[2].tags, ["Design"])
+  assert.deepEqual(feedJson.items[0].tags, ["Society"])
+  assert.deepEqual(feedJson.items[1].tags, ["Games"])
+  assert.deepEqual(feedJson.items[2].tags, ["Education"])
+  assert.deepEqual(feedJson.items[3].tags, ["Design"])
   assert.ok(llms.startsWith("# Nirjar Goswami\n"))
   assert.ok(llms.includes("- Email: nirjargoswami2626@gmail.com"))
   assert.ok(llms.includes("- RSS feed: https://www.nirjar.me/rss.xml"))
