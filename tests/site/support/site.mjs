@@ -21,6 +21,10 @@ const gamesNote = await readFile(
   new URL("../../../dist/notes/games-ive-played/index.html", import.meta.url),
   "utf8",
 )
+const teachingNote = await readFile(
+  new URL("../../../dist/notes/teaching-how-to-code-is-broken/index.html", import.meta.url),
+  "utf8",
+)
 const sitemap = await readFile(new URL("../../../dist/sitemap.xml", import.meta.url), "utf8")
 const robots = await readFile(new URL("../../../dist/robots.txt", import.meta.url), "utf8")
 const llms = await readFile(new URL("../../../dist/llms.txt", import.meta.url), "utf8")
@@ -66,6 +70,7 @@ export {
   projects,
   note,
   gamesNote,
+  teachingNote,
   sitemap,
   robots,
   llms,

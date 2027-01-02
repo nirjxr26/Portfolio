@@ -1,6 +1,15 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { home, projects, css, readFile, readdir, stat } from "./support/site.mjs"
+import {
+  home,
+  projects,
+  note,
+  teachingNote,
+  css,
+  readFile,
+  readdir,
+  stat,
+} from "./support/site.mjs"
 
 test("every page uses the index main width token", () => {
   assert.match(css, /--main-width:\s*828px/)
@@ -50,6 +59,22 @@ test("every page uses the index main width token", () => {
     /\.note \.games-column \{[^}]*display: flex;[^}]*justify-content: space-between;/,
   )
   assert.match(css, /\.note \.game-names li \{[^}]*display: flex;/)
+})
+
+test("content is justified and hyphenated words never break at the hyphen", () => {
+  assert.match(css, /\.no-break \{[^}]*white-space: nowrap;/)
+  assert.match(css, /\.page-intro \{[^}]*text-align: justify;/)
+  assert.match(css, /\.block p \{[^}]*text-align: justify;/)
+  assert.match(css, /\.block li:not\(\.timeline-item\) \{[^}]*text-align: justify;/)
+  assert.match(css, /\.note p,\s*\.note li \{[^}]*text-align: justify;[^}]*hyphens: none;/)
+  assert.match(
+    css,
+    /\.project p:not\(\.project-links\) \{[^}]*text-align: justify;[^}]*hyphens: none;/,
+  )
+  assert.match(home, /<span class="no-break">hands-on<\/span>/)
+  assert.match(projects, /<span class="no-break">local-first<\/span> TUI forensic tool/)
+  assert.match(note, /<span class="no-break">AI-slop<\/span>/)
+  assert.match(teachingNote, /<span class="no-break">real-world<\/span>/)
 })
 
 test("hover URL previews derive from href without duplicated data attributes", () => {

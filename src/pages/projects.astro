@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import TextLink from "../components/ui/TextLink.astro"
+import NoBreakText from "../components/ui/NoBreakText.astro"
 import { getProjectAnchor, projects } from "../data/projects"
 import { formatPageTitle } from "../data/site"
 import "../styles/components/project-list.css"
@@ -22,7 +23,9 @@ import "../styles/components/project-list.css"
       {projects.map((project) => (
         <article class="project" id={getProjectAnchor(project)}>
           <h2 class="project-name">{project.title}</h2>
-          <p>{project.summary}</p>
+          <p>
+            <NoBreakText text={project.summary} />
+          </p>
           <p class="project-links">
             <TextLink href={project.repo} ariaLabel={`View source code: ${project.title}`}>
               View source code
