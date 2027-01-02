@@ -4,6 +4,7 @@ import {
   home,
   projects,
   note,
+  shiftsNote,
   teachingNote,
   css,
   readFile,
@@ -75,6 +76,7 @@ test("content is justified and hyphenated words never break at the hyphen", () =
   assert.match(projects, /<span class="no-break">local-first<\/span> TUI forensic tool/)
   assert.match(note, /<span class="no-break">AI-slop<\/span>/)
   assert.match(teachingNote, /<span class="no-break">real-world<\/span>/)
+  assert.match(shiftsNote, /<span class="no-break">weight-loss<\/span>/)
 })
 
 test("hover URL previews derive from href without duplicated data attributes", () => {

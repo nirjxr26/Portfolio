@@ -15,10 +15,15 @@
 }
 
 .note h3 {
-  margin: var(--space-md) 0 0.5rem;
-  font-size: 1.0625rem;
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.125rem;
   font-weight: 700;
+  line-height: 1.3;
   color: var(--ink);
+}
+
+.note > h3:first-child {
+  margin-top: 0;
 }
 
 .note h4 {
@@ -30,6 +35,34 @@
 
 .note {
   margin-top: var(--space-md);
+  display: flow-root;
+}
+
+.note figure {
+  float: right;
+  width: min(42%, 320px);
+  margin: 0.25rem 0 0.5rem 1.5rem;
+}
+
+.note h3,
+.note h4 {
+  clear: both;
+}
+
+.note figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+}
+
+.note figcaption {
+  margin-top: 0.35rem;
+  color: var(--muted-ink);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  text-align: left;
 }
 
 .note p,
@@ -156,6 +189,12 @@
 
   .note tbody th {
     width: 38%;
+  }
+
+  .note figure {
+    float: none;
+    width: 100%;
+    margin: 1rem 0;
   }
 
   .note .games-tables {

@@ -21,6 +21,10 @@ const gamesNote = await readFile(
   new URL("../../../dist/notes/games-ive-played/index.html", import.meta.url),
   "utf8",
 )
+const shiftsNote = await readFile(
+  new URL("../../../dist/notes/eight-shifts-to-watch-in-2027/index.html", import.meta.url),
+  "utf8",
+)
 const teachingNote = await readFile(
   new URL("../../../dist/notes/teaching-how-to-code-is-broken/index.html", import.meta.url),
   "utf8",
@@ -70,6 +74,7 @@ export {
   projects,
   note,
   gamesNote,
+  shiftsNote,
   teachingNote,
   sitemap,
   robots,

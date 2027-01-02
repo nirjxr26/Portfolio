@@ -31,6 +31,7 @@ const PAGES = [
   "/notes/pretty-is-not-the-same-as-clear/",
   "/notes/teaching-how-to-code-is-broken/",
   "/notes/games-ive-played/",
+  "/notes/eight-shifts-to-watch-in-2027/",
   "/resume/",
   "/404.html",
   "/500.html",

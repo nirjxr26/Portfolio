@@ -16,11 +16,12 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
     )
   }
   assert.match(rss, /<rss version="2.0"/)
+  assert.ok(rss.includes("<link>https://www.nirjar.me/notes/eight-shifts-to-watch-in-2027/</link>"))
   assert.ok(
     rss.includes("<link>https://www.nirjar.me/notes/pretty-is-not-the-same-as-clear/</link>"),
   )
   assert.ok(rss.includes("<pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>"))
-  assert.ok(rss.includes("<lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>"))
+  assert.ok(rss.includes("<lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>"))
   assert.ok(
     rss.includes(
       '<atom:link href="https://www.nirjar.me/rss.xml" rel="self" type="application/rss+xml" />',
@@ -28,17 +29,19 @@ test("pages advertise RSS and JSON feeds and the feeds list published notes", ()
   )
   assert.equal(feedJson.version, "https://jsonfeed.org/version/1.1")
   assert.equal(feedJson.feed_url, "https://www.nirjar.me/feed.json")
-  assert.equal(feedJson.items.length, 3)
-  assert.equal(feedJson.items[0].url, "https://www.nirjar.me/notes/games-ive-played/")
-  assert.equal(feedJson.items[0].date_published, "2026-12-19T00:00:00Z")
-  assert.equal(feedJson.items[1].url, "https://www.nirjar.me/notes/teaching-how-to-code-is-broken/")
-  assert.equal(feedJson.items[1].date_published, "2026-12-13T00:00:00Z")
+  assert.equal(feedJson.items.length, 4)
+  assert.equal(feedJson.items[0].url, "https://www.nirjar.me/notes/eight-shifts-to-watch-in-2027/")
+  assert.equal(feedJson.items[0].date_published, "2027-01-01T00:00:00Z")
+  assert.equal(feedJson.items[1].url, "https://www.nirjar.me/notes/games-ive-played/")
+  assert.equal(feedJson.items[1].date_published, "2026-12-19T00:00:00Z")
+  assert.equal(feedJson.items[2].url, "https://www.nirjar.me/notes/teaching-how-to-code-is-broken/")
+  assert.equal(feedJson.items[2].date_published, "2026-12-13T00:00:00Z")
   assert.equal(
-    feedJson.items[2].url,
+    feedJson.items[3].url,
     "https://www.nirjar.me/notes/pretty-is-not-the-same-as-clear/",
   )
-  assert.equal(feedJson.items[2].date_published, "2026-12-03T00:00:00Z")
-  assert.equal(feedJson.items[2].date_modified, "2026-12-06T00:00:00Z")
+  assert.equal(feedJson.items[3].date_published, "2026-12-03T00:00:00Z")
+  assert.equal(feedJson.items[3].date_modified, "2026-12-06T00:00:00Z")
   assert.doesNotMatch(sitemap, /<loc>https:\/\/www\.nirjar\.me\/(rss\.xml|feed\.json)<\/loc>/)
 })
 
